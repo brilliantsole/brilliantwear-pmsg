@@ -2,343 +2,484 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>BrilliantWear x PMSG</title>
+    <title>BrilliantWear × PMSG — Studio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
     <script src="./src/exif-reader/exif-reader.js"></script>
     <style>
       :root {
-        --bg: #e9ecf0;
-        --surface: #f8f9fb;
-        --surface-2: #eceff3;
-        --ink: #171c24;
-        --ink-2: #4a5362;
-        --ink-3: #7a8392;
-        --line: #d3d8e0;
-        --track: #b9c0cb;
-        --accent: #2f45ee;
-        --accent-ink: #fff;
-        --rec: #d92d20;
-        --ok: #1c9a5f;
-        --warn: #b7791f;
-        --stage: #12151a;
-        --stage-accent: #8c9bff;
+        --bg: #0a0c0f;
+        --bg-glow: #0f1a1c;
+        --panel: #12151a;
+        --panel-2: #181c22;
+        --panel-3: #1f242b;
+        --line: #262c35;
+        --line-2: #313844;
+        --text: #e9ecf1;
+        --muted: #8a93a2;
+        --faint: #5b6372;
+        --accent: #5eead4;
+        --accent-ink: #052e2a;
+        --accent-soft: rgba(94, 234, 212, 0.12);
+        --blue: #7cb4ff;
+        --ok: #4ade80;
+        --warn: #fbbf24;
+        --danger: #f87171;
+        --rec: #ff4d4f;
+        --radius: 16px;
+        --radius-sm: 10px;
+        --shadow:
+          0 1px 0 rgba(255, 255, 255, 0.03) inset,
+          0 20px 40px -24px rgba(0, 0, 0, 0.6);
         --font:
-          "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
           sans-serif;
-        --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+        --mono:
+          ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0f1216;
-          --surface: #171b21;
-          --surface-2: #1f242c;
-          --ink: #e8ebf0;
-          --ink-2: #a6aebb;
-          --ink-3: #7c8594;
-          --line: #2b323c;
-          --track: #3a424e;
-          --accent: #7788ff;
-          --accent-ink: #0e1120;
-          --rec: #ff5a4d;
-          --ok: #3ccb86;
-          --warn: #e0a33a;
-          --stage: #0a0c0f;
-        }
-      }
+
       * {
         box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        font-family: var(--font);
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--text);
+        background:
+          radial-gradient(
+            1200px 600px at 15% -10%,
+            var(--bg-glow),
+            transparent 60%
+          ),
+          var(--bg);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
       }
       [hidden] {
         display: none !important;
       }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font: 400 15px/1.5 var(--font);
-        font-optical-sizing: auto;
-        -webkit-font-smoothing: antialiased;
-      }
-      .app {
-        max-width: 1180px;
-        margin: 0 auto;
-        padding: 0 24px 48px;
+      svg {
+        flex: none;
       }
 
-      /* header */
-      .top {
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
         gap: 16px;
-        padding: 20px 0;
+        padding: 14px 28px;
+        background: rgba(10, 12, 15, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
       }
       .brand {
         display: flex;
-        align-items: baseline;
-        gap: 16px;
-      }
-      h1 {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 650;
-        letter-spacing: -0.01em;
-      }
-      .github {
-        color: var(--ink-2);
-        font-size: 14px;
-      }
-      .github:hover {
-        color: var(--ink);
-      }
-      .conn {
-        display: flex;
         align-items: center;
         gap: 12px;
+        min-width: 0;
+      }
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #1c2b2c, #12171b);
+        border: 1px solid var(--line-2);
+        color: var(--accent);
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+      .brand p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .topbar-spacer {
+        flex: 1;
       }
       .pill {
         display: inline-flex;
         align-items: center;
         gap: 8px;
         padding: 6px 12px;
-        border: 1px solid var(--line);
         border-radius: 999px;
-        background: var(--surface);
-        color: var(--ink-2);
-        font-size: 13px;
+        border: 1px solid var(--line-2);
+        background: var(--panel-2);
+        color: var(--muted);
+        font-size: 12.5px;
+        white-space: nowrap;
       }
       .dot {
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: var(--ink-3);
-        flex: none;
+        background: var(--faint);
       }
-      body[data-connected="true"] .pill .dot {
+      .pill[data-state="connected"] {
+        color: var(--text);
+        border-color: rgba(74, 222, 128, 0.35);
+      }
+      .pill[data-state="connected"] .dot {
         background: var(--ok);
+        box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15);
       }
-      .pill .text::before {
-        content: "No device";
+      .pill[data-state="connecting"] .dot {
+        background: var(--warn);
+        animation: pulse 1s ease-in-out infinite;
       }
-      body[data-connected="true"] .pill .text::before {
-        content: "Connected";
+      .pill[data-state="unsupported"] .dot {
+        background: var(--danger);
+      }
+      .icon-link {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        color: var(--muted);
+        border: 1px solid transparent;
+        transition: 0.15s;
+      }
+      .icon-link:hover {
+        color: var(--text);
+        border-color: var(--line-2);
+        background: var(--panel-2);
       }
 
-      /* buttons */
-      button,
+      /* ---------- Buttons ---------- */
       .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        min-height: 44px;
-        padding: 0 18px;
-        border: 1px solid var(--line);
+        gap: 8px;
+        height: 38px;
+        padding: 0 16px;
         border-radius: 10px;
-        background: var(--surface);
-        color: var(--ink);
-        font: 600 15px var(--font);
+        border: 1px solid var(--line-2);
+        background: var(--panel-3);
+        font-weight: 550;
         cursor: pointer;
-        text-decoration: none;
+        white-space: nowrap;
         transition:
           background 0.15s,
-          border-color 0.15s;
+          border-color 0.15s,
+          transform 0.08s,
+          opacity 0.15s;
       }
-      button:hover:not(:disabled),
-      .btn:hover {
-        border-color: var(--ink-3);
+      .btn:hover:not(:disabled) {
+        background: #262c35;
+        border-color: #3b4350;
       }
-      button:disabled {
-        opacity: 0.45;
+      .btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+      .btn:disabled {
+        opacity: 0.42;
         cursor: not-allowed;
       }
-      button:focus-visible,
-      a:focus-visible,
-      select:focus-visible,
-      input:focus-visible,
-      summary:focus-visible,
-      audio:focus-visible {
+      .btn:focus-visible,
+      .select:focus-visible,
+      .switch input:focus-visible + .track,
+      .thumb:focus-visible,
+      .tick:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
       }
-      #addDevice,
-      #takePicture,
-      #toggleMicrophone {
+      .btn-primary {
         background: var(--accent);
         border-color: var(--accent);
         color: var(--accent-ink);
       }
-      #addDevice.secondary,
-      #toggleMicrophone[data-active="true"] {
-        background: var(--surface);
-        border-color: var(--line);
-        color: var(--ink);
+      .btn-primary:hover:not(:disabled) {
+        background: #7ff0de;
+        border-color: #7ff0de;
+      }
+      .btn-lg {
+        height: 46px;
+        padding: 0 20px;
+        font-size: 15px;
+        border-radius: 12px;
+      }
+      .btn-sm {
+        height: 30px;
+        padding: 0 10px;
+        font-size: 12.5px;
+        border-radius: 8px;
+      }
+      .btn-ghost {
+        background: transparent;
+        border-color: transparent;
+        color: var(--muted);
+      }
+      .btn-ghost:hover:not(:disabled) {
+        color: var(--text);
+      }
+      .btn.is-active {
+        background: rgba(255, 77, 79, 0.14);
+        border-color: rgba(255, 77, 79, 0.55);
+        color: #ffd4d4;
+      }
+      .btn.is-active:hover:not(:disabled) {
+        background: rgba(255, 77, 79, 0.22);
+        border-color: rgba(255, 77, 79, 0.7);
+      }
+      .btn.is-streaming {
+        background: var(--accent-soft);
+        border-color: rgba(94, 234, 212, 0.5);
+        color: var(--accent);
       }
 
-      /* layout */
-      .layout {
+      /* ---------- Layout ---------- */
+      main {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 24px 28px 64px;
         display: grid;
-        gap: 24px;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        grid-template-areas:
+          "camera side"
+          "mic recording";
+        gap: 20px;
         align-items: start;
-        grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
       }
-      @media (max-width: 920px) {
-        .layout {
+      .area-camera {
+        grid-area: camera;
+      }
+      .area-side {
+        grid-area: side;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-width: 0;
+      }
+      .area-mic {
+        grid-area: mic;
+      }
+      .area-recording {
+        grid-area: recording;
+      }
+      @media (max-width: 980px) {
+        main {
           grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "side" "camera" "mic" "recording";
+          padding: 16px 14px 48px;
+        }
+        .topbar {
+          padding: 12px 14px;
+        }
+        .brand p,
+        .pill .pill-text-long {
+          display: none;
         }
       }
-      .panel {
-        background: var(--surface);
+
+      .card {
+        background: linear-gradient(180deg, var(--panel), #101318);
         border: 1px solid var(--line);
-        border-radius: 16px;
-        overflow: hidden;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        min-width: 0;
       }
-      .pad {
-        padding: 20px;
+      .card-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
       }
-      .pad + .pad,
-      .panel > section + section {
-        border-top: 1px solid var(--line);
-      }
-      h2 {
-        margin: 0 0 14px;
-        font-size: 16px;
+      .card-head h2 {
+        margin: 0;
+        font-size: 15px;
         font-weight: 650;
         letter-spacing: -0.005em;
       }
-      .head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      /* viewfinder */
-      .viewfinder {
-        position: relative;
-        aspect-ratio: 4 / 3;
+      .card-head .card-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
         display: grid;
         place-items: center;
-        background: var(--stage);
-        color: #aab2bf;
-        text-align: center;
-        padding: 32px;
+        background: var(--panel-3);
+        color: var(--muted);
       }
-      .viewfinder img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        display: none;
+      .card-head .spacer {
+        flex: 1;
       }
-      .viewfinder.has-image img {
-        display: block;
-      }
-      .viewfinder.has-image .empty {
-        display: none;
-      }
-      .empty span {
-        display: none;
-        max-width: 28ch;
-      }
-      body[data-connected="false"] .empty-offline,
-      body[data-connected="true"] .empty-ready {
-        display: block;
-      }
-      .corner {
-        position: absolute;
-        width: 22px;
-        height: 22px;
-        pointer-events: none;
-        border: 2px solid rgba(255, 255, 255, 0.7);
-      }
-      .tl {
-        top: 16px;
-        left: 16px;
-        border-right: 0;
-        border-bottom: 0;
-      }
-      .tr {
-        top: 16px;
-        right: 16px;
-        border-left: 0;
-        border-bottom: 0;
-      }
-      .bl {
-        bottom: 16px;
-        left: 16px;
-        border-right: 0;
-        border-top: 0;
-      }
-      .br {
-        bottom: 16px;
-        right: 16px;
-        border-left: 0;
-        border-top: 0;
-      }
-      progress {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        height: 3px;
-        appearance: none;
-        border: 0;
-        background: rgba(255, 255, 255, 0.12);
-        transition: opacity 0.3s;
-      }
-      progress::-webkit-progress-bar {
-        background: transparent;
-      }
-      progress::-webkit-progress-value {
-        background: var(--stage-accent);
-      }
-      progress::-moz-progress-bar {
-        background: var(--stage-accent);
-      }
-      progress[value="0"],
-      progress[value="1"] {
-        opacity: 0;
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--faint);
+        margin: 0 0 8px;
       }
 
-      .shutter-bar {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
+      .chip {
+        display: inline-flex;
         align-items: center;
-        gap: 16px;
+        gap: 6px;
+        height: 24px;
+        padding: 0 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 550;
+        background: var(--panel-3);
+        color: var(--muted);
+        border: 1px solid var(--line-2);
+        white-space: nowrap;
       }
-      .shutter-bar .btn {
-        justify-self: end;
-      }
-      #takePicture {
-        min-width: 11em;
-      }
-      #takePicture::before {
+      .chip::before {
         content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.9;
+      }
+      .chip[data-kind="ok"] {
+        color: var(--ok);
+        border-color: rgba(74, 222, 128, 0.3);
+        background: rgba(74, 222, 128, 0.08);
+      }
+      .chip[data-kind="live"] {
+        color: var(--accent);
+        border-color: rgba(94, 234, 212, 0.35);
+        background: var(--accent-soft);
+      }
+      .chip[data-kind="live"]::before,
+      .chip[data-kind="rec"]::before,
+      .chip[data-kind="busy"]::before {
+        animation: pulse 1.1s ease-in-out infinite;
+      }
+      .chip[data-kind="busy"] {
+        color: var(--blue);
+        border-color: rgba(124, 180, 255, 0.35);
+        background: rgba(124, 180, 255, 0.08);
+      }
+      .chip[data-kind="warn"] {
+        color: var(--warn);
+        border-color: rgba(251, 191, 36, 0.35);
+        background: rgba(251, 191, 36, 0.08);
+      }
+      .chip[data-kind="rec"] {
+        color: var(--rec);
+        border-color: rgba(255, 77, 79, 0.4);
+        background: rgba(255, 77, 79, 0.1);
+      }
+
+      /* ---------- Controls ---------- */
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+      .field-label {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .field-label output {
+        font-family: var(--mono);
+        color: var(--text);
+        font-size: 12px;
+      }
+      .select {
+        appearance: none;
+        -webkit-appearance: none;
+        height: 38px;
+        width: 100%;
+        padding: 0 34px 0 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line-2);
+        background: var(--panel-2)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a93a2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+          no-repeat right 12px center;
+        cursor: pointer;
+      }
+      .select:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .select option,
+      .select optgroup {
+        background: #181c22;
+        color: var(--text);
+      }
+
+      .range {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 38px;
+        background: transparent;
+        cursor: pointer;
+        --fill: 61%;
+      }
+      .range:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .range::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          var(--accent) var(--fill),
+          var(--panel-3) var(--fill)
+        );
+      }
+      .range::-moz-range-track {
+        height: 6px;
+        border-radius: 999px;
+        background: var(--panel-3);
+      }
+      .range::-moz-range-progress {
+        height: 6px;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+      .range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        margin-top: -6px;
+        border-radius: 50%;
+        background: #fff;
+        border: 3px solid var(--accent);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      }
+      .range::-moz-range-thumb {
         width: 14px;
         height: 14px;
         border-radius: 50%;
-        border: 2px solid currentColor;
-      }
-      @media (max-width: 560px) {
-        .shutter-bar {
-          grid-template-columns: 1fr 1fr;
-        }
-        #takePicture {
-          grid-column: 1 / -1;
-          grid-row: 1;
-        }
+        background: #fff;
+        border: 3px solid var(--accent);
       }
 
       .switch {
@@ -346,20 +487,24 @@
         align-items: center;
         gap: 10px;
         cursor: pointer;
-        font-size: 14px;
+        user-select: none;
+        height: 38px;
       }
       .switch input {
-        appearance: none;
-        position: relative;
-        width: 38px;
-        height: 22px;
-        margin: 0;
-        border-radius: 999px;
-        background: var(--track);
-        cursor: pointer;
-        transition: background 0.15s;
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
       }
-      .switch input::after {
+      .switch .track {
+        position: relative;
+        width: 40px;
+        height: 24px;
+        border-radius: 999px;
+        background: var(--panel-3);
+        border: 1px solid var(--line-2);
+        transition: 0.18s;
+      }
+      .switch .track::after {
         content: "";
         position: absolute;
         top: 3px;
@@ -367,221 +512,917 @@
         width: 16px;
         height: 16px;
         border-radius: 50%;
-        background: #fff;
-        transition: transform 0.15s;
+        background: var(--muted);
+        transition: 0.18s;
       }
-      .switch input:checked {
+      .switch input:checked + .track {
         background: var(--accent);
+        border-color: var(--accent);
       }
-      .switch input:checked::after {
-        transform: translateX(16px);
+      .switch input:checked + .track::after {
+        left: 19px;
+        background: var(--accent-ink);
       }
-      .switch input:disabled {
+      .switch input:disabled + .track {
         opacity: 0.45;
-        cursor: not-allowed;
       }
-
-      details {
-        margin-top: 16px;
-      }
-      summary {
-        cursor: pointer;
-        font-size: 14px;
-        color: var(--ink-2);
-      }
-      pre {
-        margin: 10px 0 0;
-        padding: 12px;
-        border-radius: 10px;
-        background: var(--surface-2);
-        font: 400 12px/1.6 var(--mono);
-        overflow-x: auto;
-      }
-      pre:empty::before {
-        content: "No metadata yet";
-        color: var(--ink-3);
-      }
-
-      /* forms */
-      .field {
-        display: grid;
-        gap: 6px;
-      }
-      .field + .field {
-        margin-top: 14px;
-      }
-      .field > label,
-      .row {
-        font-size: 13px;
-        font-weight: 550;
-        color: var(--ink-2);
-      }
-      .row {
-        display: flex;
-        justify-content: space-between;
-      }
-      .hint {
-        margin: 0;
-        font-size: 13px;
-        color: var(--ink-3);
-      }
-      select {
-        appearance: none;
-        width: 100%;
-        padding: 10px 36px 10px 12px;
-        font: inherit;
-        color: var(--ink);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: var(--surface-2) no-repeat right 12px center
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%237A8392' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
-      }
-      select:disabled,
-      input:disabled {
+      .switch input:disabled ~ .switch-label {
         opacity: 0.5;
-        cursor: not-allowed;
       }
-      input[type="range"] {
-        appearance: none;
-        width: 100%;
-        height: 22px;
-        margin: 0;
-        background: transparent;
-        --p: 61%;
+      .switch-label {
+        font-weight: 550;
       }
-      input[type="range"]::-webkit-slider-runnable-track {
-        height: 4px;
-        border-radius: 2px;
-        background: linear-gradient(
-          to right,
-          var(--accent) var(--p),
-          var(--track) var(--p)
-        );
-      }
-      input[type="range"]::-webkit-slider-thumb {
-        appearance: none;
-        width: 18px;
-        height: 18px;
-        margin-top: -7px;
-        border-radius: 50%;
-        background: var(--surface);
-        border: 2px solid var(--accent);
-      }
-      input[type="range"]::-moz-range-track {
-        height: 4px;
-        border-radius: 2px;
-        background: var(--track);
-      }
-      input[type="range"]::-moz-range-progress {
-        height: 4px;
-        border-radius: 2px;
-        background: var(--accent);
-      }
-      input[type="range"]::-moz-range-thumb {
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        background: var(--surface);
-        border: 2px solid var(--accent);
-      }
-      audio {
-        width: 100%;
-      }
-      #cameraQuality {
-        font-variant-numeric: tabular-nums;
-        color: var(--ink);
+      .switch-label small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 11.5px;
+        line-height: 1.2;
       }
 
-      /* device facts */
-      dl {
-        margin: 0;
+      kbd {
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 1px 6px;
+        border-radius: 5px;
+        border: 1px solid var(--line-2);
+        border-bottom-width: 2px;
+        color: var(--muted);
+        background: var(--panel-2);
+      }
+      .btn kbd {
+        background: rgba(0, 0, 0, 0.15);
+        border-color: rgba(0, 0, 0, 0.25);
+        color: inherit;
+        opacity: 0.7;
+      }
+
+      /* Both labels share one grid cell so the button keeps the width of the longer one */
+      .swap-label {
+        display: inline-grid;
+      }
+      .swap-label > span {
+        grid-area: 1 / 1;
+        text-align: center;
+      }
+      .swap-label .swap-busy,
+      .is-capturing .swap-label .swap-idle {
+        visibility: hidden;
+      }
+      .is-capturing .swap-label .swap-busy {
+        visibility: visible;
+      }
+
+      /* ---------- Device card ---------- */
+      .device-hero {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        border-radius: 12px;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        margin-bottom: 14px;
+      }
+      .device-glyph {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
         display: grid;
+        place-items: center;
+        background: var(--panel-3);
+        color: var(--faint);
+        transition: 0.3s;
+      }
+      body[data-connected="true"] .device-glyph {
+        color: var(--accent);
+        background: linear-gradient(145deg, #173133, #13201f);
+        box-shadow:
+          0 0 0 1px rgba(94, 234, 212, 0.25),
+          0 0 30px -6px rgba(94, 234, 212, 0.35);
+      }
+      .device-name {
+        font-size: 17px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .device-sub {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .caps {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 10px;
       }
-      dl div {
+      .cap {
         display: flex;
-        justify-content: space-between;
-        gap: 12px;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        color: var(--faint);
       }
-      dt {
-        color: var(--ink-2);
+      .cap-text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
       }
-      dd {
-        margin: 0;
-        text-align: right;
-        font-weight: 550;
+      .cap-name {
+        font-weight: 600;
+        color: var(--text);
       }
-      .tag {
+      .cap-state {
+        font-size: 12px;
+      }
+      .cap[data-state="ready"] {
+        color: var(--ok);
+        border-color: rgba(74, 222, 128, 0.25);
+      }
+      .cap[data-state="disabled"] {
         color: var(--warn);
-        font-weight: 500;
-        margin-left: 6px;
+        border-color: rgba(251, 191, 36, 0.3);
+      }
+      .cap[data-state="absent"] .cap-name {
+        color: var(--muted);
+        text-decoration: line-through;
+      }
+      .connect-hint {
+        margin: 12px 0 0;
+        font-size: 12.5px;
+        color: var(--warn);
       }
 
-      /* recording */
+      /* ---------- Camera ---------- */
+      .viewfinder {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        border-radius: 14px;
+        overflow: hidden;
+        background:
+          repeating-linear-gradient(
+            0deg,
+            transparent 0 31px,
+            rgba(255, 255, 255, 0.025) 31px 32px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            transparent 0 31px,
+            rgba(255, 255, 255, 0.025) 31px 32px
+          ),
+          #07090b;
+        border: 1px solid var(--line);
+      }
+      .viewfinder img.frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #000;
+      }
+      .viewfinder img.frame:not([src]),
+      .viewfinder img.frame[src=""] {
+        display: none;
+      }
+      .vf-empty {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: var(--faint);
+        text-align: center;
+        padding: 24px;
+      }
+      .vf-empty strong {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .vf-overlay {
+        position: absolute;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .vf-tl {
+        top: 20px;
+        left: 22px;
+      }
+      .vf-tr {
+        top: 20px;
+        right: 22px;
+      }
+      .vf-bl {
+        bottom: 20px;
+        left: 22px;
+      }
+      .vf-br {
+        bottom: 18px;
+        right: 22px;
+      }
+      .glass {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 8px;
+        background: rgba(8, 10, 12, 0.62);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 12px;
+        font-weight: 550;
+        color: #dfe4ea;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      a.glass:hover {
+        background: rgba(20, 24, 28, 0.85);
+      }
+      .rec-badge {
+        color: #fff;
+        background: rgba(200, 30, 35, 0.75);
+        border-color: rgba(255, 120, 120, 0.5);
+        font-family: var(--mono);
+      }
+      .rec-badge::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fff;
+        animation: pulse 1s ease-in-out infinite;
+      }
+      .privacy-badge[data-state="clear"] {
+        color: var(--ok);
+      }
+      .privacy-badge[data-state="dnr"] {
+        color: #1a1200;
+        background: var(--warn);
+        border-color: var(--warn);
+      }
+      .privacy-badge[data-state="unknown"],
+      .privacy-badge[data-state="none"] {
+        color: var(--muted);
+      }
+      .viewfinder.is-dnr {
+        box-shadow:
+          0 0 0 2px var(--warn),
+          0 0 40px -10px var(--warn);
+      }
+      .vf-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: var(--accent);
+        box-shadow: 0 0 10px var(--accent);
+        transform-origin: left;
+        transform: scaleX(0);
+        z-index: 4;
+        transition:
+          transform 0.12s linear,
+          opacity 0.3s;
+      }
+      .viewfinder:not(.has-progress) .vf-bar {
+        opacity: 0;
+      }
+
+      .camera-controls {
+        display: grid;
+        grid-template-columns: auto auto minmax(140px, 1fr) minmax(160px, 1.2fr);
+        gap: 14px;
+        align-items: end;
+        margin-top: 16px;
+      }
+      @media (max-width: 720px) {
+        .camera-controls {
+          grid-template-columns: 1fr 1fr;
+        }
+        .camera-controls .btn-lg {
+          grid-column: 1 / -1;
+        }
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+      @media (max-width: 560px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .stat {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        min-width: 0;
+      }
+      .stat-label {
+        font-size: 11px;
+        color: var(--faint);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 600;
+      }
+      .stat-value {
+        font-family: var(--mono);
+        font-size: 17px;
+        font-weight: 600;
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .stat-value small {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 500;
+        margin-left: 2px;
+      }
+
+      .gallery-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+        margin-bottom: 8px;
+      }
+      .gallery-head .eyebrow {
+        margin: 0;
+      }
+      .gallery-head .spacer {
+        flex: 1;
+      }
+      .gallery {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 2px 8px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line-2) transparent;
+      }
+      .gallery-empty {
+        color: var(--faint);
+        font-size: 12.5px;
+        padding: 18px 0 10px;
+      }
+      .thumb {
+        position: relative;
+        flex: none;
+        width: 92px;
+        aspect-ratio: 4 / 3;
+        padding: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        background: #000;
+        cursor: pointer;
+        opacity: 0.72;
+        transition: 0.15s;
+      }
+      .thumb:hover {
+        opacity: 1;
+      }
+      .thumb.is-selected {
+        border-color: var(--accent);
+        opacity: 1;
+      }
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .thumb-num {
+        position: absolute;
+        left: 4px;
+        bottom: 3px;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: #fff;
+        text-shadow: 0 1px 2px #000;
+      }
+      .thumb::after {
+        content: "";
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5);
+      }
+      .thumb[data-state="clear"]::after {
+        background: var(--ok);
+      }
+      .thumb[data-state="dnr"]::after {
+        background: var(--warn);
+      }
+      .thumb[data-state="unknown"]::after,
+      .thumb[data-state="none"]::after {
+        background: var(--faint);
+      }
+
+      /* ---------- Privacy ---------- */
+      .privacy-hero {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        transition: 0.25s;
+      }
+      .shield {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: var(--panel-3);
+        color: var(--faint);
+        flex: none;
+        transition: 0.25s;
+      }
+      .privacy-title {
+        font-size: 15.5px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+      }
+      .privacy-desc {
+        color: var(--muted);
+        font-size: 12.5px;
+        margin-top: 2px;
+      }
+      #privacyCard[data-state="clear"] .privacy-hero {
+        border-color: rgba(74, 222, 128, 0.3);
+        background: linear-gradient(
+          135deg,
+          rgba(74, 222, 128, 0.08),
+          var(--panel-2)
+        );
+      }
+      #privacyCard[data-state="clear"] .shield {
+        color: var(--ok);
+        background: rgba(74, 222, 128, 0.12);
+      }
+      #privacyCard[data-state="dnr"] .privacy-hero {
+        border-color: rgba(251, 191, 36, 0.5);
+        background: linear-gradient(
+          135deg,
+          rgba(251, 191, 36, 0.14),
+          var(--panel-2)
+        );
+      }
+      #privacyCard[data-state="dnr"] .shield {
+        color: #1a1200;
+        background: var(--warn);
+      }
+      #privacyCard[data-state="unknown"] .shield {
+        color: var(--blue);
+      }
+      .kv {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0;
+        margin: 14px 0 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .kv dt,
+      .kv dd {
+        margin: 0;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .kv dt:last-of-type,
+      .kv dd:last-of-type {
+        border-bottom: 0;
+      }
+      .kv dt {
+        color: var(--muted);
+        font-size: 12.5px;
+        background: var(--panel-2);
+        font-family: var(--mono);
+      }
+      .kv dd {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        text-align: right;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        word-break: break-all;
+      }
+      .verified {
+        color: var(--ok);
+        display: inline-flex;
+      }
+      .timeline-wrap {
+        margin-top: 16px;
+      }
+      .timeline {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 40px;
+        padding: 6px;
+        border-radius: 10px;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+      }
+      .timeline-empty {
+        color: var(--faint);
+        font-size: 12px;
+        margin: auto;
+        align-self: center;
+      }
+      .tick {
+        flex: 1 1 0;
+        max-width: 14px;
+        height: 100%;
+        border-radius: 3px;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        background: var(--faint);
+        opacity: 0.75;
+        transition: 0.12s;
+      }
+      .tick:hover {
+        opacity: 1;
+        transform: scaleY(1.06);
+      }
+      .tick[data-state="clear"] {
+        background: var(--ok);
+      }
+      .tick[data-state="dnr"] {
+        background: var(--warn);
+      }
+      .tick.is-selected {
+        outline: 2px solid #fff;
+        outline-offset: 1px;
+        opacity: 1;
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        margin-top: 8px;
+        font-size: 11.5px;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legend i {
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+      details.raw {
+        margin-top: 14px;
+      }
+      details.raw summary {
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 12.5px;
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      details.raw summary::-webkit-details-marker {
+        display: none;
+      }
+      details.raw summary::before {
+        content: "▸";
+        transition: transform 0.15s;
+      }
+      details.raw[open] summary::before {
+        transform: rotate(90deg);
+      }
+      pre.code {
+        margin: 8px 0 0;
+        padding: 12px;
+        border-radius: 10px;
+        background: #0b0d10;
+        border: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 12px;
+        color: #b9f5e9;
+        overflow: auto;
+        max-height: 200px;
+      }
+
+      /* ---------- Microphone ---------- */
+      .scope {
+        position: relative;
+        height: 180px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #07090b;
+        border: 1px solid var(--line);
+      }
+      .scope canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .scope-label {
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        font-size: 11px;
+        font-family: var(--mono);
+        color: var(--faint);
+        z-index: 1;
+      }
+      .scope-idle {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--faint);
+        font-size: 12.5px;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .meter {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .meter-track {
+        position: relative;
+        flex: 1;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--panel-3);
+        overflow: hidden;
+      }
+      .meter-fill {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          var(--accent) 0%,
+          var(--accent) 65%,
+          var(--warn) 85%,
+          var(--danger) 100%
+        );
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path 0.05s linear;
+      }
+      .meter-peak {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #fff;
+        left: 0;
+        opacity: 0.8;
+      }
+      .meter-db {
+        font-family: var(--mono);
+        font-size: 12px;
+        min-width: 64px;
+        text-align: right;
+        color: var(--muted);
+      }
+      .mic-controls {
+        display: grid;
+        grid-template-columns: auto 1fr 1fr;
+        gap: 12px;
+        align-items: end;
+        margin-top: 16px;
+      }
+      @media (max-width: 560px) {
+        .mic-controls {
+          grid-template-columns: 1fr 1fr;
+        }
+        .mic-controls .btn {
+          grid-column: 1 / -1;
+        }
+      }
+      .gain-row {
+        margin-top: 14px;
+      }
+      .gain-control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .monitor-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .monitor-row .spacer {
+        flex: 1;
+      }
+      .muted-note {
+        color: var(--faint);
+        font-size: 12px;
+      }
+
+      /* ---------- Recording ---------- */
       .rec-buttons {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        gap: 10px;
       }
-      .rec {
-        justify-content: flex-start;
-        padding: 0 16px;
-        min-height: 56px;
+      .rec-btn {
+        height: auto;
+        padding: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        text-align: left;
+        border-radius: 12px;
+        white-space: normal;
       }
-      .rec::before {
-        content: "";
+      .rec-btn .rec-btn-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+      }
+      .rec-btn .rec-dot {
         width: 12px;
         height: 12px;
         border-radius: 50%;
-        flex: none;
         border: 2px solid var(--rec);
+        flex: none;
       }
-      .rec[data-active="true"] {
+      .rec-btn.is-active .rec-dot {
         background: var(--rec);
-        border-color: var(--rec);
-        color: #fff;
+        border-radius: 3px;
+        animation: pulse 1s ease-in-out infinite;
       }
-      .rec[data-active="true"]::before {
-        background: #fff;
-        border-color: #fff;
-        animation: blink 1.2s ease-in-out infinite;
+      .rec-btn small {
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 12px;
       }
-      @keyframes blink {
-        50% {
-          opacity: 0.25;
-        }
+      .rec-btn.is-active small {
+        color: #ffc2c2;
       }
-      .outputs {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+      .rec-timer {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 12.5px;
       }
-      @media (max-width: 600px) {
-        .outputs,
-        .rec-buttons {
-          grid-template-columns: 1fr;
-        }
+      .source-row {
+        margin-top: 14px;
       }
-      figure {
-        margin: 0;
-        display: grid;
+      .host-preview {
+        width: 100%;
+        height: 34px;
+        margin-top: 8px;
+      }
+      .rec-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .rec-empty {
+        border: 1px dashed var(--line-2);
+        border-radius: 12px;
+        padding: 22px;
+        text-align: center;
+        color: var(--faint);
+        font-size: 12.5px;
+      }
+      .rec-item {
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        border-radius: 12px;
+        padding: 10px;
+        animation: rise 0.25s ease-out;
+      }
+      .rec-item-head {
+        display: flex;
+        align-items: center;
         gap: 8px;
-        align-content: start;
+        margin-bottom: 8px;
       }
-      figcaption {
-        font-size: 13px;
-        font-weight: 550;
-        color: var(--ink-2);
+      .rec-item-head .title {
+        font-weight: 600;
       }
-      video {
+      .rec-item-head .meta {
+        color: var(--muted);
+        font-size: 12px;
+        font-family: var(--mono);
+      }
+      .rec-item-head .spacer {
+        flex: 1;
+      }
+      .rec-item video {
         width: 100%;
         aspect-ratio: 4 / 3;
+        border-radius: 8px;
+        background: #000;
         display: block;
-        border-radius: 10px;
-        background: var(--stage);
+      }
+      .rec-item audio {
+        width: 100%;
+        height: 36px;
+        display: block;
+      }
+
+      /* ---------- Toasts ---------- */
+      .toasts {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 50;
+        pointer-events: none;
+      }
+      .toast {
+        max-width: 340px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        background: #1b2027;
+        border: 1px solid var(--line-2);
+        box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.7);
+        font-size: 13px;
+        animation: rise 0.22s ease-out;
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+        border-left: 3px solid var(--accent);
+      }
+      .toast.warn {
+        border-left-color: var(--warn);
+      }
+      .toast.error {
+        border-left-color: var(--danger);
+      }
+      .toast.out {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      footer {
+        text-align: center;
+        color: var(--faint);
+        font-size: 12px;
+        padding: 0 20px 32px;
+      }
+      footer a {
+        color: var(--muted);
+      }
+
+      @keyframes pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
       }
       @media (prefers-reduced-motion: reduce) {
-        * {
+        *,
+        *::before,
+        *::after {
           animation: none !important;
           transition: none !important;
         }
@@ -589,914 +1430,1975 @@
     </style>
   </head>
   <body data-connected="false">
-    <div class="app">
-      <header class="top">
-        <div class="brand">
-          <h1>BrilliantWear x PMSG</h1>
-          <a
-            class="github"
-            href="https://github.com/brilliantsole/brilliantwear-pmsg"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
+    <!-- ================= TOP BAR ================= -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           >
+            <circle cx="6.5" cy="14" r="3.5" />
+            <circle cx="17.5" cy="14" r="3.5" />
+            <path d="M10 14h4M3 14V9.5L5 6M21 14V9.5L19 6" />
+          </svg>
         </div>
-        <div class="conn">
-          <span class="pill"
-            ><i class="dot"></i><span class="text"></span
-          ></span>
-          <button id="addDevice">Connect device</button>
+        <div>
+          <h1>BrilliantWear × PMSG</h1>
+          <p>Smart-glasses camera &amp; microphone studio</p>
         </div>
-      </header>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span
+        class="pill"
+        id="connectionPill"
+        data-state="disconnected"
+        role="status"
+        aria-live="polite"
+      >
+        <span class="dot"></span><span id="connectionText">Not connected</span>
+      </span>
+      <button class="btn btn-primary" id="connect" disabled>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m7 7 10 10-5 5V2l5 5L7 17" />
+        </svg>
+        <span id="connectLabel">Connect glasses</span>
+      </button>
+      <a
+        class="icon-link"
+        href="https://github.com/brilliantsole/brilliantwear-pmsg"
+        target="_blank"
+        rel="noopener"
+        title="View on GitHub"
+        aria-label="View on GitHub"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"
+          />
+        </svg>
+      </a>
+    </header>
 
-      <main class="layout">
-        <div class="panel">
-          <div class="viewfinder" id="viewfinder">
-            <img id="cameraImage" alt="Latest picture from the device camera" />
-            <div class="empty">
-              <span class="empty-offline"
-                >Connect a device to see its camera here.</span
-              >
-              <span class="empty-ready"
-                >Take a picture and it will show up here.</span
-              >
-            </div>
-            <i class="corner tl"></i><i class="corner tr"></i
-            ><i class="corner bl"></i><i class="corner br"></i>
-            <progress id="cameraImageProgress" value="0"></progress>
-          </div>
-
-          <section class="pad">
-            <div class="shutter-bar">
-              <label class="switch"
-                ><input type="checkbox" id="autoPicture" /> Auto picture</label
-              >
-              <button id="takePicture" disabled>Take picture</button>
-              <a class="btn" id="downloadPicture" hidden>Save picture</a>
-            </div>
-            <details open>
-              <summary>Image metadata</summary>
-              <pre id="cameraImageMetadata"></pre>
-            </details>
-          </section>
-
-          <section class="pad">
-            <h2>Recording</h2>
-            <div class="rec-buttons">
-              <button class="rec" id="toggleCameraRecording" disabled>
-                Record video
-              </button>
-              <button class="rec" id="toggleMicrophoneRecording" disabled>
-                Record audio
-              </button>
-            </div>
-            <div class="field" style="margin: 16px 0 20px">
-              <label for="selectMicrophone">Audio for video recordings</label>
-              <select id="selectMicrophone">
-                <optgroup label="Select a microphone"></optgroup>
-              </select>
-              <audio id="microphoneAudio" controls hidden></audio>
-            </div>
-            <div class="outputs">
-              <figure>
-                <figcaption>Latest video</figcaption>
-                <video controls playsinline id="cameraRecording"></video>
-              </figure>
-              <figure>
-                <figcaption>Latest audio</figcaption>
-                <audio id="microphoneRecording" controls></audio>
-              </figure>
-            </div>
-          </section>
-        </div>
-
-        <aside class="panel">
-          <section class="pad">
-            <h2>Device</h2>
-            <dl>
-              <div>
-                <dt>Name</dt>
-                <dd id="name">—</dd>
-              </div>
-              <div>
-                <dt>Camera</dt>
-                <dd>
-                  <span id="hasCamera">—</span
-                  ><span class="tag" id="isCameraDisabled"></span>
-                </dd>
-              </div>
-              <div>
-                <dt>Microphone</dt>
-                <dd>
-                  <span id="hasMicrophone">—</span
-                  ><span class="tag" id="isMicrophoneDisabled"></span>
-                </dd>
-              </div>
-            </dl>
-          </section>
-
-          <section class="pad">
-            <h2>Camera settings</h2>
-            <div class="field">
-              <label for="setCameraResolution">Resolution</label>
-              <select id="setCameraResolution">
-                <optgroup label="Select resolution"></optgroup>
-              </select>
-            </div>
-            <div class="field">
-              <div class="row">
-                <label for="setCameraQuality">Quality</label
-                ><span id="cameraQuality">61%</span>
-              </div>
-              <input
-                id="setCameraQuality"
-                type="range"
-                step="1"
-                value="61"
-                min="0"
-                max="100"
+    <main>
+      <!-- ================= CAMERA ================= -->
+      <section class="card area-camera" aria-labelledby="cameraHeading">
+        <div class="card-head">
+          <span class="card-icon"
+            ><svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"
               />
-            </div>
-          </section>
+              <circle cx="12" cy="13" r="3" /></svg
+          ></span>
+          <h2 id="cameraHeading">Camera</h2>
+          <span class="chip" id="cameraChip" data-kind="off">Offline</span>
+        </div>
 
-          <section class="pad">
-            <h2>Microphone</h2>
-            <button id="toggleMicrophone" disabled style="width: 100%">
-              Start microphone
+        <div class="viewfinder" id="viewfinder">
+          <img
+            class="frame"
+            id="cameraImage"
+            alt="Latest frame from the glasses camera"
+          />
+          <div class="vf-empty" id="vfEmpty">
+            <svg
+              width="44"
+              height="44"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"
+              />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+            <strong id="vfEmptyTitle">No frames yet</strong>
+            <span id="vfEmptyText"
+              >Connect your glasses, then take a picture or turn on auto
+              capture.</span
+            >
+          </div>
+          <div class="vf-overlay vf-tl">
+            <span class="glass rec-badge" id="vfRec" hidden
+              >REC <span id="vfRecTime">00:00</span></span
+            >
+          </div>
+          <div class="vf-overlay vf-tr">
+            <span
+              class="glass privacy-badge"
+              id="vfPrivacy"
+              data-state="none"
+              hidden
+            >
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              </svg>
+              <span id="vfPrivacyText">—</span>
+            </span>
+          </div>
+          <div class="vf-overlay vf-bl">
+            <span class="glass" id="vfCaption" hidden></span>
+          </div>
+          <div class="vf-overlay vf-br">
+            <a
+              class="glass"
+              id="vfDownload"
+              hidden
+              download
+              title="Download this frame"
+            >
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16" />
+              </svg>
+              Save
+            </a>
+          </div>
+          <div class="vf-bar" id="vfBar"></div>
+        </div>
+
+        <div class="camera-controls">
+          <button class="btn btn-primary btn-lg" id="takePicture" disabled>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+            </svg>
+            <span class="swap-label" id="takePictureLabel"
+              ><span class="swap-idle">Take picture</span
+              ><span class="swap-busy" aria-hidden="true"
+                >Capturing…</span
+              ></span
+            >
+            <kbd>P</kbd>
+          </button>
+          <label class="switch">
+            <input type="checkbox" id="autoPicture" />
+            <span class="track"></span>
+            <span class="switch-label"
+              >Auto capture<small>Continuous frames</small></span
+            >
+          </label>
+          <label class="field">
+            <span class="field-label">Resolution</span>
+            <select class="select" id="setCameraResolution"></select>
+          </label>
+          <label class="field">
+            <span class="field-label"
+              >JPEG quality <output id="cameraQuality">61%</output></span
+            >
+            <input
+              class="range"
+              id="setCameraQuality"
+              type="range"
+              step="1"
+              value="61"
+              min="0"
+              max="100"
+            />
+          </label>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Frames</div>
+            <div class="stat-value" id="statFrames">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Last size</div>
+            <div class="stat-value" id="statSize">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Transfer</div>
+            <div class="stat-value" id="statLatency">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Frame rate</div>
+            <div class="stat-value" id="statFps">—</div>
+          </div>
+        </div>
+
+        <div class="gallery-head">
+          <p class="eyebrow">Frame history</p>
+          <span class="muted-note" id="galleryCount"></span>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm" id="clearGallery" hidden>
+            Clear
+          </button>
+        </div>
+        <div class="gallery" id="gallery"></div>
+        <div class="gallery-empty" id="galleryEmpty">
+          Captured frames will collect here. Click one to inspect it.
+        </div>
+      </section>
+
+      <div class="area-side">
+        <!-- ================= DEVICE ================= -->
+        <section class="card" aria-labelledby="deviceHeading">
+          <div class="card-head">
+            <span class="card-icon"
+              ><svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 20v-6M6 20V10M18 20V4" /></svg
+            ></span>
+            <h2 id="deviceHeading">Device</h2>
+          </div>
+          <div class="device-hero">
+            <div class="device-glyph" aria-hidden="true">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="6.5" cy="14" r="3.5" />
+                <circle cx="17.5" cy="14" r="3.5" />
+                <path d="M10 14h4M3 14V9.5L5 6M21 14V9.5L19 6" />
+              </svg>
+            </div>
+            <div style="min-width: 0">
+              <div class="device-name" id="deviceName">No device</div>
+              <div class="device-sub" id="deviceSub">
+                Connect over Bluetooth to get started
+              </div>
+            </div>
+          </div>
+          <div class="caps">
+            <div class="cap" id="capCamera" data-state="unknown">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"
+                />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+              <div class="cap-text">
+                <span class="cap-name">Camera</span
+                ><span class="cap-state">—</span>
+              </div>
+            </div>
+            <div class="cap" id="capMic" data-state="unknown">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="9" y="2" width="6" height="12" rx="3" />
+                <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4" />
+              </svg>
+              <div class="cap-text">
+                <span class="cap-name">Microphone</span
+                ><span class="cap-state">—</span>
+              </div>
+            </div>
+          </div>
+          <p class="connect-hint" id="connectHint" hidden>
+            Web Bluetooth isn't available in this browser. Try Chrome or Edge on
+            desktop or Android, served over HTTPS or localhost.
+          </p>
+        </section>
+
+        <!-- ================= PRIVACY ================= -->
+        <section
+          class="card"
+          id="privacyCard"
+          data-state="none"
+          aria-labelledby="privacyHeading"
+        >
+          <div class="card-head">
+            <span class="card-icon"
+              ><svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg
+            ></span>
+            <h2 id="privacyHeading">Privacy signal</h2>
+            <span class="spacer"></span>
+            <span class="muted-note" id="privacyFrameLabel"></span>
+          </div>
+          <div class="privacy-hero" role="status" aria-live="polite">
+            <div class="shield" id="privacyShield">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                <path id="shieldMark" d="M9 12h6" />
+              </svg>
+            </div>
+            <div>
+              <div class="privacy-title" id="privacyTitle">
+                Waiting for a frame
+              </div>
+              <div class="privacy-desc" id="privacyDesc">
+                Each captured image carries privacy metadata from nearby BLE
+                beacons.
+              </div>
+            </div>
+          </div>
+          <dl class="kv">
+            <dt>protocol</dt>
+            <dd id="privacyProtocol">—</dd>
+            <dt>capture_state</dt>
+            <dd id="privacyCaptureState">—</dd>
+            <dt>dnr_present</dt>
+            <dd id="privacyDnr">—</dd>
+          </dl>
+          <div class="timeline-wrap">
+            <p class="eyebrow">Signal timeline · oldest → newest</p>
+            <div class="timeline" id="timeline">
+              <span class="timeline-empty">No frames yet</span>
+            </div>
+            <div class="legend">
+              <span><i style="background: var(--ok)"></i>No do-not-record</span>
+              <span
+                ><i style="background: var(--warn)"></i>Do-not-record
+                present</span
+              >
+              <span><i style="background: var(--faint)"></i>No metadata</span>
+            </div>
+          </div>
+          <details class="raw">
+            <summary>Raw image metadata</summary>
+            <pre class="code" id="cameraImageMetadata">{}</pre>
+          </details>
+        </section>
+      </div>
+
+      <!-- ================= MICROPHONE ================= -->
+      <section class="card area-mic" aria-labelledby="micHeading">
+        <div class="card-head">
+          <span class="card-icon"
+            ><svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4" /></svg
+          ></span>
+          <h2 id="micHeading">Microphone</h2>
+          <span class="chip" id="micChip" data-kind="off">Offline</span>
+        </div>
+        <div class="scope">
+          <span class="scope-label" id="scopeLabel">waveform</span>
+          <canvas id="scope"></canvas>
+          <div class="scope-idle" id="scopeIdle">
+            Start the microphone to see live audio
+          </div>
+        </div>
+        <div class="meter" aria-hidden="true">
+          <div class="meter-track">
+            <div class="meter-fill" id="meterFill"></div>
+            <div class="meter-peak" id="meterPeak"></div>
+          </div>
+          <span class="meter-db" id="meterDb">−∞ dB</span>
+        </div>
+        <div class="mic-controls">
+          <button class="btn btn-lg" id="toggleMicrophone" disabled>
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4" />
+            </svg>
+            <span id="toggleMicrophoneLabel">Start microphone</span>
+            <kbd>M</kbd>
+          </button>
+          <label class="field">
+            <span class="field-label">Sample rate</span>
+            <select class="select" id="setMicrophoneSampleRate"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">Bit depth</span>
+            <select class="select" id="setMicrophoneBitDepth"></select>
+          </label>
+        </div>
+        <label class="field gain-row">
+          <span class="field-label"
+            >Gain <output id="microphoneGainValue">100% · 0.0 dB</output></span
+          >
+          <span class="gain-control">
+            <input
+              class="range"
+              id="setMicrophoneGain"
+              type="range"
+              min="0"
+              max="400"
+              step="1"
+              value="100"
+              list="gainMarks"
+            />
+            <button
+              type="button"
+              class="btn btn-sm btn-ghost"
+              id="resetMicrophoneGain"
+              title="Reset gain to 100%"
+            >
+              Reset
             </button>
-            <div class="field" style="margin-top: 16px">
-              <label for="setMicrophoneSampleRate">Sample rate</label>
-              <select id="setMicrophoneSampleRate">
-                <optgroup label="Select sample rate"></optgroup>
-              </select>
-            </div>
-            <div class="field">
-              <label for="setMicrophoneBitDepth">Bit depth</label>
-              <select id="setMicrophoneBitDepth">
-                <optgroup label="Select bit depth"></optgroup>
-              </select>
-            </div>
-            <div class="field">
-              <label>Live audio</label>
-              <audio id="microphoneStream" controls autoplay></audio>
-            </div>
-          </section>
-        </aside>
-      </main>
-    </div>
-  </body>
-  <script type="module">
-    import * as BW from "./src/brilliantwear/brilliantwear.module.min.js";
+          </span>
+          <datalist id="gainMarks"><option value="100"></option></datalist>
+        </label>
+        <div class="monitor-row">
+          <label class="switch">
+            <input type="checkbox" id="monitorToggle" checked />
+            <span class="track"></span>
+            <span class="switch-label"
+              >Listen live<small
+                >Play glasses audio through this computer</small
+              ></span
+            >
+          </label>
+          <span class="spacer"></span>
+          <span class="muted-note" id="micConfigNote"></span>
+        </div>
+        <audio id="microphoneStream" autoplay hidden></audio>
+      </section>
 
-    window.BW = BW;
+      <!-- ================= RECORDING ================= -->
+      <section class="card area-recording" aria-labelledby="recHeading">
+        <div class="card-head">
+          <span class="card-icon"
+            ><svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" fill="currentColor" /></svg
+          ></span>
+          <h2 id="recHeading">Recording</h2>
+          <span class="chip" id="recChip" data-kind="off">Idle</span>
+        </div>
+        <div class="rec-buttons">
+          <button class="btn rec-btn" id="toggleCameraRecording" disabled>
+            <span class="rec-btn-top"
+              ><span class="rec-dot"></span
+              ><span id="toggleCameraRecordingLabel">Record video</span
+              ><span class="rec-timer" id="videoTimer" hidden>00:00</span></span
+            >
+            <small>Camera frames + chosen audio source</small>
+          </button>
+          <button class="btn rec-btn" id="toggleMicrophoneRecording" disabled>
+            <span class="rec-btn-top"
+              ><span class="rec-dot"></span
+              ><span id="toggleMicrophoneRecordingLabel">Record audio</span
+              ><span class="rec-timer" id="audioTimer" hidden>00:00</span></span
+            >
+            <small>Glasses microphone only</small>
+          </button>
+        </div>
+        <label class="field source-row">
+          <span class="field-label">Audio for video recordings</span>
+          <select class="select" id="selectMicrophone"></select>
+        </label>
+        <audio
+          id="microphoneAudio"
+          class="host-preview"
+          controls
+          hidden
+        ></audio>
+        <div class="rec-list" id="recList">
+          <div class="rec-empty" id="recEmpty">
+            Finished recordings show up here, ready to play and download.
+          </div>
+        </div>
+      </section>
+    </main>
 
-    // DEVICE HELPERS
+    <footer>
+      Built on the BrilliantWear SDK ·
+      <a href="./index-minimal.html">minimal page</a> ·
+      <a
+        href="https://github.com/brilliantsole/brilliantwear-pmsg"
+        target="_blank"
+        rel="noopener"
+        >source</a
+      >
+    </footer>
 
-    /** @typedef {import("./brilliantwear/brilliantwear.module.min.js").Device} Device */
+    <div class="toasts" id="toasts" aria-live="polite"></div>
 
-    /** @param {boolean?} requireCamera */
-    const getAVDevice = (requireCamera) =>
-      BW.DeviceManager.connectedDevices.find((device) => {
-        if (!device.hasCamera && !device.hasMicrophone) {
-          return false;
-        }
-        if (requireCamera && !device.hasCamera) {
-          return false;
-        }
-        return true;
-      });
+    <script type="module">
+      import * as BW from "./src/brilliantwear/brilliantwear.module.min.js";
 
-    /**
-     * @param {(device: Device) => void} callback
-     * @param {boolean?} requireCamera
-     */
-    const onAVDeviceConnected = (callback, requireCamera) => {
-      BW.DeviceManager.addEventListener("deviceConnected", (event) => {
-        const { device } = event.message;
-        if (device.hasCamera || device.hasMicrophone) {
-          if (!requireCamera || device.hasCamera) {
+      window.BW = BW;
+
+      /** @typedef {import("./src/brilliantwear/brilliantwear.module.min.js").Device} Device */
+
+      // ------------------------------------------------------------------
+      // UTILITIES
+      // ------------------------------------------------------------------
+      const $ = (id) => document.getElementById(id);
+      const PRIVACY_KEYS = ["protocol", "capture_state", "dnr_present"];
+      const MAX_FRAMES = 40;
+
+      const pretty = (s) =>
+        s == null
+          ? "—"
+          : String(s)
+              .replace(/([a-z])([A-Z])/g, "$1 $2")
+              .replace(/_/g, " ")
+              .replace(/^./, (c) => c.toUpperCase());
+      const formatBytes = (b) =>
+        b == null
+          ? "—"
+          : b < 1024
+            ? `${b} B`
+            : b < 1048576
+              ? `${(b / 1024).toFixed(1)} KB`
+              : `${(b / 1048576).toFixed(2)} MB`;
+      const formatClock = (d) =>
+        d.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+      const formatDuration = (ms) => {
+        const s = Math.max(0, Math.floor(ms / 1000));
+        return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      };
+      const formatValue = (v) => {
+        if (v == null) return "—";
+        if (Array.isArray(v)) return v.join(", ");
+        return String(v);
+      };
+      const isTruthy = (v) => {
+        if (Array.isArray(v)) v = v[0];
+        if (typeof v === "boolean") return v;
+        if (typeof v === "number") return v !== 0;
+        return /^(1|true|yes|on|present)$/i.test(String(v ?? "").trim());
+      };
+      const fileStamp = (d) =>
+        d.toISOString().replace(/[:.]/g, "-").slice(0, 19);
+      const setChip = (el, kind, text) => {
+        el.dataset.kind = kind;
+        el.textContent = text;
+      };
+
+      const toast = (message, kind = "info") => {
+        const el = document.createElement("div");
+        el.className = `toast ${kind}`;
+        el.textContent = message;
+        const host = $("toasts");
+        host.append(el);
+        while (host.children.length > 3) host.firstElementChild.remove();
+        setTimeout(() => {
+          el.classList.add("out");
+          setTimeout(() => el.remove(), 320);
+        }, 3400);
+      };
+
+      // ------------------------------------------------------------------
+      // DEVICE HELPERS
+      // ------------------------------------------------------------------
+
+      /** @param {boolean?} requireCamera */
+      const getAVDevice = (requireCamera) =>
+        BW.DeviceManager.connectedDevices.find((device) => {
+          if (!device.hasCamera && !device.hasMicrophone) return false;
+          if (requireCamera && !device.hasCamera) return false;
+          return true;
+        });
+
+      /**
+       * @param {(device: Device) => void} callback
+       * @param {boolean?} requireCamera
+       */
+      const onAVDeviceConnected = (callback, requireCamera) => {
+        BW.DeviceManager.addEventListener("deviceConnected", (event) => {
+          const { device } = event.message;
+          if (device.hasCamera || device.hasMicrophone) {
+            if (!requireCamera || device.hasCamera) callback(device);
+          }
+        });
+      };
+      /** @param {(device: Device) => void} callback */
+      const onAVDeviceNotConnected = (callback) => {
+        BW.DeviceManager.addEventListener("deviceNotConnected", (event) => {
+          const { device } = event.message;
+          if ((device.hasCamera || device.hasMicrophone) && !getAVDevice()) {
             callback(device);
           }
+        });
+      };
+      /**
+       * @param {(device: Device, isConnected: boolean) => void} callback
+       * @param {boolean?} requireCamera
+       */
+      const onAVDeviceIsConnected = (callback, requireCamera) => {
+        onAVDeviceConnected((device) => callback(device, true), requireCamera);
+        onAVDeviceNotConnected((device) => callback(device, false));
+      };
+
+      // ------------------------------------------------------------------
+      // CONNECTION
+      // ------------------------------------------------------------------
+      const connectButton = $("connect");
+      const connectLabel = $("connectLabel");
+      const setConnectionState = (state, text) => {
+        $("connectionPill").dataset.state = state;
+        $("connectionText").textContent = text;
+        document.body.dataset.connected = String(state === "connected");
+      };
+
+      Promise.resolve(BW.Device.CanConnect)
+        .then((canConnect) => {
+          connectButton.disabled = !canConnect;
+          if (!canConnect) {
+            setConnectionState("unsupported", "Bluetooth unavailable");
+            $("connectHint").hidden = false;
+          }
+        })
+        .catch(() => {
+          setConnectionState("unsupported", "Bluetooth unavailable");
+          $("connectHint").hidden = false;
+        });
+
+      connectButton.addEventListener("click", async () => {
+        let device = getAVDevice();
+        if (device) {
+          connectButton.disabled = true;
+          connectLabel.textContent = "Disconnecting…";
+          setConnectionState("connecting", "Disconnecting…");
+          await device.disconnect();
+          return;
         }
-      });
-    };
-    /** @param {(device: Device) => void} callback */
-    const onAVDeviceNotConnected = (callback) => {
-      BW.DeviceManager.addEventListener("deviceNotConnected", (event) => {
-        const { device } = event.message;
-        if ((device.hasCamera || device.hasMicrophone) && !getAVDevice()) {
-          callback(device);
+
+        connectButton.disabled = true;
+        connectLabel.textContent = "Connecting…";
+        setConnectionState("connecting", "Connecting…");
+        try {
+          device = await BW.Device.Connect();
+        } catch (error) {
+          console.warn(error);
+          device = undefined;
         }
-      });
-    };
-    /**
-     * @param {(device: Device, isConnected: boolean) => void} callback
-     * @param {boolean?} requireCamera
-     */
-    const onAVDeviceIsConnected = (callback, requireCamera) => {
-      onAVDeviceConnected((device) => callback(device, true), requireCamera);
-      onAVDeviceNotConnected(
-        (device) => callback(device, false),
-        requireCamera,
-      );
-    };
-
-    // CONNECTION
-
-    /** @type {HTMLButtonElement} */
-    const addDeviceButton = document.getElementById("addDevice");
-    addDeviceButton.disabled = !(await BW.Device.CanConnect);
-    addDeviceButton.addEventListener("click", async () => {
-      let device = getAVDevice();
-      if (device) {
-        addDeviceButton.disabled = true;
-        addDeviceButton.innerText = "Disconnecting…";
-        await device.disconnect();
-        return;
-      }
-
-      addDeviceButton.disabled = true;
-      addDeviceButton.innerText = "Connecting…";
-      device = await BW.Device.Connect();
-      if (device) {
-        if (!device.hasCamera && !device.hasMicrophone) {
-          window.alert(
-            "device doesn't have a camera or microphone - disconnecting now",
+        if (device && !device.hasCamera && !device.hasMicrophone) {
+          toast(
+            "That device has no camera or microphone — disconnecting.",
+            "warn",
           );
           await device.disconnect();
         }
-      }
-      if (!device?.isConnected) {
-        addDeviceButton.innerText = "Connect device";
-      }
-      addDeviceButton.disabled = false;
-    });
-
-    onAVDeviceIsConnected((device, isConnected) => {
-      const hasDevice = Boolean(getAVDevice());
-      addDeviceButton.innerText = hasDevice ? "Disconnect" : "Connect device";
-      addDeviceButton.classList.toggle("secondary", hasDevice);
-      document.body.dataset.connected = hasDevice;
-      addDeviceButton.disabled = false;
-    });
-
-    // DEVICE INFO
-
-    /** @type {HTMLSpanElement} */
-    const nameSpan = document.getElementById("name");
-
-    onAVDeviceIsConnected((device, isConnected) => {
-      nameSpan.innerText = isConnected ? device.name : "—";
-    });
-
-    /** @type {HTMLSpanElement} */
-    const hasCameraSpan = document.getElementById("hasCamera");
-    onAVDeviceIsConnected((device, isConnected) => {
-      hasCameraSpan.innerText = isConnected
-        ? device.hasCamera
-          ? "Yes"
-          : "No"
-        : "—";
-    });
-
-    /** @type {HTMLSpanElement} */
-    const isCameraDisabledSpan = document.getElementById("isCameraDisabled");
-    onAVDeviceConnected((device) => {
-      const updateIsCameraDisabledSpan = () => {
-        isCameraDisabledSpan.innerText =
-          device.isConnected && device.isCameraDisabled ? "(disabled)" : "";
-      };
-      const { connectionAbortSignal: signal } = device;
-      device.addEventListener(
-        "cameraStatus",
-        () => {
-          updateIsCameraDisabledSpan();
-        },
-        { signal },
-      );
-      device.addEventListener(
-        "notConnected",
-        () => {
-          updateIsCameraDisabledSpan();
-        },
-        { signal },
-      );
-    });
-
-    /** @type {HTMLSpanElement} */
-    const hasMicrophoneSpan = document.getElementById("hasMicrophone");
-    onAVDeviceIsConnected((device, isConnected) => {
-      hasMicrophoneSpan.innerText = isConnected
-        ? device.hasMicrophone
-          ? "Yes"
-          : "No"
-        : "—";
-    });
-
-    /** @type {HTMLSpanElement} */
-    const isMicrophoneDisabledSpan = document.getElementById(
-      "isMicrophoneDisabled",
-    );
-    onAVDeviceConnected((device) => {
-      const updateIsMicrophoneDisabledSpan = () => {
-        isMicrophoneDisabledSpan.innerText =
-          device.isConnected && device.isMicrophoneDisabled ? "(disabled)" : "";
-      };
-      const { connectionAbortSignal: signal } = device;
-      device.addEventListener(
-        "microphoneStatus",
-        () => {
-          updateIsMicrophoneDisabledSpan();
-        },
-        { signal },
-      );
-      device.addEventListener(
-        "notConnected",
-        () => {
-          updateIsMicrophoneDisabledSpan();
-        },
-        { signal },
-      );
-    });
-
-    // CAMERA
-    const takePictureButton = document.getElementById("takePicture");
-    takePictureButton.addEventListener("click", async () => {
-      const device = getAVDevice();
-      if (device) {
-        device.takePicture();
-      }
-    });
-    const updateTakePictureButton = () => {
-      const device = getAVDevice();
-
-      let disabled = true;
-      let innerText = "Take picture";
-      if (device) {
-        switch (device.cameraStatus) {
-          case "idle":
-            disabled = false;
-            break;
-          case "takingPicture":
-            innerText = "Taking picture…";
-            break;
+        if (!device?.isConnected) {
+          connectLabel.textContent = "Connect glasses";
+          setConnectionState("disconnected", "Not connected");
         }
-      }
-      takePictureButton.disabled = disabled;
-      takePictureButton.innerText = innerText;
-    };
-    onAVDeviceIsConnected((device, isConnected) => {
-      updateTakePictureButton();
-      if (isConnected) {
+        connectButton.disabled = false;
+      });
+
+      onAVDeviceIsConnected((device, isConnected) => {
+        const current = getAVDevice();
+        if (current) {
+          connectLabel.textContent = "Disconnect";
+          setConnectionState("connected", "Connected");
+          if (isConnected) toast(`Connected to ${device.name || "glasses"}`);
+        } else {
+          connectLabel.textContent = "Connect glasses";
+          setConnectionState("disconnected", "Not connected");
+          toast("Glasses disconnected", "warn");
+        }
+        connectButton.disabled = false;
+      });
+
+      // ------------------------------------------------------------------
+      // DEVICE INFO
+      // ------------------------------------------------------------------
+      const setCapability = (el, device, has, disabled) => {
+        let state = "unknown";
+        let text = "—";
+        if (device) {
+          if (!has) [state, text] = ["absent", "Not available"];
+          else if (disabled) [state, text] = ["disabled", "Disabled on device"];
+          else [state, text] = ["ready", "Ready"];
+        }
+        el.dataset.state = state;
+        el.querySelector(".cap-state").textContent = text;
+      };
+      const renderDeviceInfo = () => {
+        const device = getAVDevice();
+        $("deviceName").textContent = device
+          ? device.name || "Unnamed device"
+          : "No device";
+        $("deviceSub").textContent = device
+          ? [device.hasCamera && "camera", device.hasMicrophone && "microphone"]
+              .filter(Boolean)
+              .join(" · ")
+          : "Connect over Bluetooth to get started";
+        setCapability(
+          $("capCamera"),
+          device,
+          device?.hasCamera,
+          device?.isCameraDisabled,
+        );
+        setCapability(
+          $("capMic"),
+          device,
+          device?.hasMicrophone,
+          device?.isMicrophoneDisabled,
+        );
+      };
+      onAVDeviceIsConnected((device, isConnected) => {
+        renderDeviceInfo();
+        if (isConnected) {
+          const opts = device.connectionAbortSignalObject;
+          device.addEventListener("cameraStatus", renderDeviceInfo, opts);
+          device.addEventListener("microphoneStatus", renderDeviceInfo, opts);
+        }
+      });
+
+      // ------------------------------------------------------------------
+      // CAMERA
+      // ------------------------------------------------------------------
+      const viewfinder = $("viewfinder");
+      const cameraImage = $("cameraImage");
+      const takePictureButton = $("takePicture");
+      const autoPictureCheckbox = $("autoPicture");
+      const resolutionSelect = $("setCameraResolution");
+      const qualityInput = $("setCameraQuality");
+      const qualityOutput = $("cameraQuality");
+
+      const takePicture = () => {
+        const device = getAVDevice(true);
+        if (device && device.cameraStatus === "idle") device.takePicture();
+      };
+      takePictureButton.addEventListener("click", takePicture);
+
+      const updateCameraUI = () => {
+        const device = getAVDevice();
+        const hasCamera = Boolean(device?.hasCamera);
+        const status = hasCamera ? device.cameraStatus : null;
+
+        takePictureButton.disabled = !(hasCamera && status === "idle");
+        const capturing = status === "takingPicture";
+        takePictureButton.classList.toggle("is-capturing", capturing);
+        takePictureButton
+          .querySelector(".swap-idle")
+          .setAttribute("aria-hidden", String(capturing));
+        takePictureButton
+          .querySelector(".swap-busy")
+          .setAttribute("aria-hidden", String(!capturing));
+
+        let chip = ["off", "Offline"];
+        if (device && !hasCamera) chip = ["off", "No camera"];
+        else if (hasCamera && device.isCameraDisabled)
+          chip = ["warn", "Disabled"];
+        else if (hasCamera && device.isRecordingCamera)
+          chip = ["rec", "Recording"];
+        else if (hasCamera && device.autoPicture)
+          chip = ["live", "Auto capture"];
+        else if (status === "takingPicture") chip = ["busy", "Capturing"];
+        else if (hasCamera) chip = ["ok", pretty(status)];
+        setChip($("cameraChip"), ...chip);
+
+        const locked = Boolean(device) && !hasCamera;
+        autoPictureCheckbox.disabled = locked;
+        resolutionSelect.disabled = locked;
+        qualityInput.disabled = locked;
+
+        if (!frames.length) {
+          $("vfEmptyTitle").textContent = hasCamera
+            ? "Ready to capture"
+            : "No frames yet";
+          $("vfEmptyText").textContent = hasCamera
+            ? "Press Take picture, hit P, or turn on auto capture."
+            : "Connect your glasses, then take a picture or turn on auto capture.";
+        }
+      };
+      onAVDeviceIsConnected((device, isConnected) => {
+        updateCameraUI();
+        if (isConnected) {
+          const opts = device.connectionAbortSignalObject;
+          device.addEventListener("cameraStatus", updateCameraUI, opts);
+          device.addEventListener("isRecordingCamera", updateCameraUI, opts);
+        }
+      });
+
+      // auto picture
+      autoPictureCheckbox.addEventListener("input", () => {
+        const device = getAVDevice(true);
+        if (device) device.autoPicture = autoPictureCheckbox.checked;
+        updateCameraUI();
+      });
+      onAVDeviceConnected((device) => {
+        device.autoPicture = autoPictureCheckbox.checked;
         device.addEventListener(
-          "cameraStatus",
+          "autoPicture",
           () => {
-            updateTakePictureButton();
+            autoPictureCheckbox.checked = device.autoPicture;
+            recentFrameTimes.length = 0;
+            updateCameraUI();
           },
           device.connectionAbortSignalObject,
         );
-      }
-    });
+      }, true);
 
-    /** @type {HTMLInputElement} */
-    const autoPictureCheckbox = document.getElementById("autoPicture");
-    autoPictureCheckbox.addEventListener("input", () => {
-      const device = getAVDevice();
-      if (device) {
-        device.autoPicture = autoPictureCheckbox.checked;
-      }
-    });
-    onAVDeviceIsConnected((device, isConnected) => {
-      autoPictureCheckbox.disabled = isConnected && !device.hasCamera;
-    });
-    onAVDeviceConnected((device) => {
-      device.autoPicture = autoPictureCheckbox.checked;
-      device.addEventListener(
-        "autoPicture",
-        () => {
-          autoPictureCheckbox.checked = device.autoPicture;
-        },
-        device.connectionAbortSignalObject,
+      // progress
+      const setProgress = (p) => {
+        p = Math.max(0, Math.min(1, Number(p) || 0));
+        $("vfBar").style.transform = `scaleX(${p})`;
+        viewfinder.classList.toggle("has-progress", p > 0 && p < 1);
+      };
+      setProgress(0);
+
+      // resolution
+      const cameraResolutions = [
+        96, 160, 200, 260, 320, 416, 480, 640, 800, 1024,
+      ];
+      const resolutionGroup = document.createElement("optgroup");
+      resolutionGroup.label = "Width × height";
+      cameraResolutions.forEach((r) =>
+        resolutionGroup.appendChild(
+          new Option(`${r} × ${Math.round((r * 3) / 4)}`, r),
+        ),
       );
-    });
-
-    /** @type {HTMLProgressElement} */
-    const cameraImageProgress = document.getElementById("cameraImageProgress");
-    onAVDeviceConnected((device) => {
-      cameraImageProgress.value = 0;
-
-      device.addEventListener(
-        "cameraImageProgress",
-        (event) => {
-          if (event.message.type == "image") {
-            cameraImageProgress.value = event.message.progress;
-          }
-        },
-        device.connectionAbortSignalObject,
-      );
-    });
-
-    /** @type {HTMLPreElement} */
-    const cameraImageMetadataPre = document.getElementById(
-      "cameraImageMetadata",
-    );
-    /** @type {HTMLImageElement} */
-    const cameraImage = document.getElementById("cameraImage");
-    onAVDeviceConnected((device) => {
-      device.addEventListener("cameraImage", async (event) => {
-        if (cameraImage.src) {
-          URL.revokeObjectURL(cameraImage.src);
-        }
-        cameraImage.src = event.message.url;
-        document.getElementById("viewfinder").classList.add("has-image");
-        const save = document.getElementById("downloadPicture");
-        save.href = event.message.url;
-        save.download = `brilliantwear-${Date.now()}.jpg`;
-        save.hidden = false;
-
-        const tags = await ExifReader.load(event.message.arrayBuffer);
-
-        const cameraImageMetadata = {};
-        ["protocol", "capture_state", "dnr_present"].forEach((key) => {
-          if (!tags[key]) {
-            return;
-          }
-          cameraImageMetadata[key] = tags[key].value;
+      resolutionSelect.appendChild(resolutionGroup);
+      resolutionSelect.value = cameraResolutions[2];
+      resolutionSelect.addEventListener("input", () => {
+        getAVDevice(true)?.setCameraConfiguration({
+          resolution: +resolutionSelect.value,
         });
+      });
 
-        cameraImageMetadataPre.textContent = JSON.stringify(
-          cameraImageMetadata,
+      // quality
+      const paintQuality = () => {
+        qualityOutput.textContent = `${qualityInput.value}%`;
+        qualityInput.style.setProperty("--fill", `${qualityInput.value}%`);
+      };
+      paintQuality();
+      qualityInput.addEventListener("input", paintQuality);
+      qualityInput.addEventListener("change", () => {
+        getAVDevice(true)?.setCameraConfiguration({
+          qualityFactor: +qualityInput.value,
+        });
+      });
+
+      onAVDeviceConnected((device) => {
+        device.setCameraConfiguration({
+          resolution: +resolutionSelect.value,
+          qualityFactor: +qualityInput.value,
+        });
+        device.addEventListener(
+          "getCameraConfiguration",
+          () => {
+            const { qualityFactor, resolution } =
+              device.cameraConfiguration ?? {};
+            if (qualityFactor != null) {
+              qualityInput.value = qualityFactor;
+              paintQuality();
+            }
+            if (resolution != null && cameraResolutions.includes(+resolution)) {
+              resolutionSelect.value = +resolution;
+            }
+          },
+          device.connectionAbortSignalObject,
+        );
+      }, true);
+
+      // frames
+      /** @type {{id:number, number:number, url:string, size:number, time:Date, latency?:number, meta:object|null}[]} */
+      const frames = []; // newest first
+      let frameCounter = 0;
+      let selectedFrameId = null;
+      let captureStartedAt = 0;
+      const recentFrameTimes = [];
+      let lastFrameState = "none";
+
+      const readMetadata = async (arrayBuffer) => {
+        if (!arrayBuffer || !window.ExifReader) return null;
+        try {
+          const tags = await ExifReader.load(arrayBuffer);
+          const meta = {};
+          PRIVACY_KEYS.forEach((key) => {
+            if (tags[key]) meta[key] = tags[key].value;
+          });
+          return meta;
+        } catch (error) {
+          console.warn("Could not read image metadata", error);
+          return null;
+        }
+      };
+
+      const privacyState = (meta) => {
+        if (!meta || !Object.keys(meta).length) return "none";
+        if (meta.dnr_present === undefined) return "unknown";
+        return isTruthy(meta.dnr_present) ? "dnr" : "clear";
+      };
+
+      onAVDeviceConnected((device) => {
+        const opts = device.connectionAbortSignalObject;
+        setProgress(0);
+        device.addEventListener(
+          "cameraImageProgress",
+          (event) => {
+            if (event.message.type != "image") return;
+            if (!captureStartedAt) captureStartedAt = performance.now();
+            setProgress(event.message.progress);
+          },
+          opts,
+        );
+        device.addEventListener(
+          "cameraImage",
+          async (event) => {
+            const { url, arrayBuffer } = event.message;
+            const now = performance.now();
+            const frame = {
+              id: ++frameCounter,
+              number: frameCounter,
+              url,
+              size: arrayBuffer?.byteLength,
+              time: new Date(),
+              latency: captureStartedAt ? now - captureStartedAt : undefined,
+              meta: null,
+            };
+            captureStartedAt = 0;
+            setProgress(0);
+
+            recentFrameTimes.push(now);
+            while (recentFrameTimes.length > 8) recentFrameTimes.shift();
+
+            frame.meta = await readMetadata(arrayBuffer);
+            addFrame(frame);
+          },
+          opts,
+        );
+      }, true);
+
+      const addFrame = (frame) => {
+        frames.unshift(frame);
+        while (frames.length > MAX_FRAMES) {
+          const old = frames.pop();
+          URL.revokeObjectURL(old.url);
+        }
+
+        const state = privacyState(frame.meta);
+        if (state === "dnr" && lastFrameState !== "dnr") {
+          toast("Do-not-record signal detected nearby", "warn");
+        }
+        lastFrameState = state;
+
+        showFrame(frame);
+        renderStats(frame);
+      };
+
+      const showFrame = (frame) => {
+        selectedFrameId = frame?.id ?? null;
+        const hasFrame = Boolean(frame);
+        $("vfEmpty").hidden = hasFrame;
+        $("vfCaption").hidden = !hasFrame;
+        $("vfDownload").hidden = !hasFrame;
+        $("vfPrivacy").hidden = !hasFrame;
+
+        if (hasFrame) {
+          cameraImage.src = frame.url;
+          $("vfCaption").textContent =
+            `#${frame.number} · ${formatClock(frame.time)} · ${formatBytes(frame.size)}`;
+          $("vfDownload").href = frame.url;
+          $("vfDownload").download =
+            `brilliantwear-${fileStamp(frame.time)}.jpg`;
+        } else {
+          cameraImage.removeAttribute("src");
+        }
+        renderPrivacy(frame);
+        renderGallery();
+        renderTimeline();
+      };
+
+      const renderStats = (frame) => {
+        $("statFrames").textContent = frameCounter;
+        $("statSize").textContent = formatBytes(frame?.size);
+        $("statLatency").innerHTML =
+          frame?.latency != null
+            ? `${(frame.latency / 1000).toFixed(2)}<small>s</small>`
+            : "—";
+        const auto = getAVDevice()?.autoPicture;
+        if (auto && recentFrameTimes.length >= 2) {
+          const span = recentFrameTimes.at(-1) - recentFrameTimes[0];
+          const fps = ((recentFrameTimes.length - 1) / span) * 1000;
+          $("statFps").innerHTML =
+            `${fps.toFixed(fps < 1 ? 2 : 1)}<small>fps</small>`;
+        } else {
+          $("statFps").textContent = "—";
+        }
+      };
+
+      const renderGallery = () => {
+        const gallery = $("gallery");
+        gallery.replaceChildren(
+          ...frames.map((frame) => {
+            const button = document.createElement("button");
+            button.className = "thumb";
+            button.dataset.state = privacyState(frame.meta);
+            button.classList.toggle(
+              "is-selected",
+              frame.id === selectedFrameId,
+            );
+            button.title = `Frame #${frame.number} · ${formatClock(frame.time)}`;
+            const img = new Image();
+            img.src = frame.url;
+            img.alt = `Frame ${frame.number}`;
+            const label = document.createElement("span");
+            label.className = "thumb-num";
+            label.textContent = `#${frame.number}`;
+            button.append(img, label);
+            button.addEventListener("click", () => showFrame(frame));
+            return button;
+          }),
+        );
+        $("galleryEmpty").hidden = frames.length > 0;
+        $("clearGallery").hidden = frames.length === 0;
+        $("galleryCount").textContent = frames.length
+          ? `${frames.length}${frameCounter > frames.length ? ` of ${frameCounter}` : ""}`
+          : "";
+      };
+
+      $("clearGallery").addEventListener("click", () => {
+        frames.splice(0).forEach((f) => URL.revokeObjectURL(f.url));
+        lastFrameState = "none";
+        showFrame(null);
+        updateCameraUI();
+      });
+
+      // ------------------------------------------------------------------
+      // PRIVACY SIGNAL
+      // ------------------------------------------------------------------
+      const PRIVACY_COPY = {
+        none: [
+          "No privacy metadata",
+          "This frame didn't include ble-privacy-signal tags.",
+        ],
+        unknown: [
+          "Signal present, status unknown",
+          "Privacy metadata found, but no dnr_present field.",
+        ],
+        clear: [
+          "No do-not-record signal",
+          "No nearby beacon asked not to be recorded when this frame was taken.",
+        ],
+        dnr: [
+          "Do-not-record signal nearby",
+          "Someone nearby is broadcasting a request not to be recorded.",
+        ],
+      };
+      const renderPrivacy = (frame) => {
+        const meta = frame?.meta ?? null;
+        const card = $("privacyCard");
+        const state = frame ? privacyState(meta) : "idle";
+        card.dataset.state = state;
+
+        const [title, desc] = frame
+          ? PRIVACY_COPY[state]
+          : [
+              "Waiting for a frame",
+              "Each captured image carries privacy metadata from nearby BLE beacons.",
+            ];
+        $("privacyTitle").textContent = title;
+        $("privacyDesc").textContent = desc;
+        $("privacyFrameLabel").textContent = frame
+          ? `Frame #${frame.number}`
+          : "";
+        $("shieldMark").setAttribute(
+          "d",
+          state === "clear"
+            ? "m9 12 2 2 4-4"
+            : state === "dnr"
+              ? "M12 8v4m0 4h.01"
+              : "M9 12h6",
+        );
+
+        const protocol = meta?.protocol;
+        const protocolEl = $("privacyProtocol");
+        protocolEl.textContent = formatValue(protocol);
+        if (
+          protocol != null &&
+          /ble-privacy-signal/i.test(formatValue(protocol))
+        ) {
+          const check = document.createElement("span");
+          check.className = "verified";
+          check.title = "Recognized protocol";
+          check.innerHTML =
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+          protocolEl.prepend(check);
+        }
+        $("privacyCaptureState").textContent = formatValue(meta?.capture_state);
+        $("privacyDnr").textContent =
+          meta?.dnr_present === undefined
+            ? "—"
+            : `${formatValue(meta.dnr_present)} (${isTruthy(meta.dnr_present) ? "present" : "absent"})`;
+        $("cameraImageMetadata").textContent = JSON.stringify(
+          meta ?? {},
           null,
           2,
         );
-      });
-    });
 
-    /** @type {HTMLSelectElement} */
-    const setCameraResolutionSelect = document.getElementById(
-      "setCameraResolution",
-    );
-    const setCameraResolutionOptgroup =
-      setCameraResolutionSelect.querySelector("optgroup");
-    const cameraResolutions = [
-      96, 160, 200, 260, 320, 416, 480, 640, 800, 1024,
-    ];
-    cameraResolutions.forEach((cameraResolution) => {
-      setCameraResolutionOptgroup.appendChild(
-        new Option(
-          `${cameraResolution} x ${Math.round((cameraResolution * 3) / 4)}`,
-          cameraResolution,
-        ),
+        const badge = $("vfPrivacy");
+        badge.dataset.state = state;
+        $("vfPrivacyText").textContent =
+          state === "dnr"
+            ? "Do not record"
+            : state === "clear"
+              ? "Clear"
+              : state === "unknown"
+                ? "Signal"
+                : "No signal";
+        viewfinder.classList.toggle("is-dnr", state === "dnr");
+      };
+
+      const renderTimeline = () => {
+        const timeline = $("timeline");
+        if (!frames.length) {
+          timeline.innerHTML =
+            '<span class="timeline-empty">No frames yet</span>';
+          return;
+        }
+        timeline.replaceChildren(
+          ...frames
+            .slice()
+            .reverse()
+            .map((frame) => {
+              const tick = document.createElement("button");
+              tick.className = "tick";
+              const state = privacyState(frame.meta);
+              tick.dataset.state = state;
+              tick.classList.toggle(
+                "is-selected",
+                frame.id === selectedFrameId,
+              );
+              tick.title = `#${frame.number} · ${formatClock(frame.time)} · ${PRIVACY_COPY[state][0]}`;
+              tick.setAttribute("aria-label", tick.title);
+              tick.addEventListener("click", () => showFrame(frame));
+              return tick;
+            }),
+        );
+      };
+
+      // ------------------------------------------------------------------
+      // MICROPHONE
+      // ------------------------------------------------------------------
+      const toggleMicrophoneButton = $("toggleMicrophone");
+      toggleMicrophoneButton.addEventListener("click", () =>
+        getAVDevice()?.toggleMicrophone(),
       );
-    });
-    setCameraResolutionSelect.value = cameraResolutions[2];
 
-    setCameraResolutionSelect.addEventListener("input", (event) => {
-      const resolution = +setCameraResolutionSelect.value;
-      const device = getAVDevice();
-      device?.setCameraConfiguration({ resolution });
-    });
-    onAVDeviceIsConnected((device, isConnected) => {
-      setCameraResolutionSelect.disabled = isConnected && !device.hasCamera;
-    });
-    onAVDeviceConnected((device) => {
-      device.setCameraConfiguration({
-        resolution: setCameraResolutionSelect.value,
-      });
-    }, true);
-
-    /** @type {HTMLSpanElement} */
-    const cameraQualitySpan = document.getElementById("cameraQuality");
-
-    /** @type {HTMLInputElement} */
-    const cameraQualityInput = document.getElementById("setCameraQuality");
-    cameraQualityInput.addEventListener(
-      "change",
-      () => {
+      const updateMicUI = () => {
         const device = getAVDevice();
-        const qualityFactor = +cameraQualityInput.value;
-        if (device) {
-          device.setCameraConfiguration({
-            qualityFactor,
-          });
-        } else {
-          cameraQualitySpan.innerText = `${qualityFactor}%`;
-        }
-      },
-      true,
-    );
-    onAVDeviceIsConnected((device, isConnected) => {
-      cameraQualityInput.disabled = isConnected && !device.hasCamera;
-    });
+        const hasMic = Boolean(device?.hasMicrophone);
+        const status = hasMic ? device.microphoneStatus : null;
 
-    onAVDeviceConnected((device) => {
-      const qualityFactor = +cameraQualityInput.value;
-      device.setCameraConfiguration({
-        qualityFactor,
+        let disabled = true;
+        let label = "Start microphone";
+        if (status === "idle") disabled = false;
+        if (status === "streaming") {
+          disabled = false;
+          label = "Stop microphone";
+        }
+        toggleMicrophoneButton.disabled = disabled;
+        toggleMicrophoneButton.classList.toggle(
+          "is-streaming",
+          status === "streaming",
+        );
+        $("toggleMicrophoneLabel").textContent = label;
+
+        let chip = ["off", "Offline"];
+        if (device && !hasMic) chip = ["off", "No microphone"];
+        else if (hasMic && device.isMicrophoneDisabled)
+          chip = ["warn", "Disabled"];
+        else if (status === "streaming") chip = ["live", "Streaming"];
+        else if (hasMic) chip = ["ok", pretty(status)];
+        setChip($("micChip"), ...chip);
+
+        $("scopeIdle").hidden = status === "streaming";
+        $("scopeLabel").textContent =
+          status === "streaming"
+            ? `live · ${+sampleRateSelect.value / 1000} kHz · ${bitDepthSelect.value}-bit`
+            : "waveform";
+      };
+      onAVDeviceIsConnected((device, isConnected) => {
+        updateMicUI();
+        if (isConnected) {
+          device.addEventListener(
+            "microphoneStatus",
+            updateMicUI,
+            device.connectionAbortSignalObject,
+          );
+        }
       });
-      device.addEventListener(
-        "getCameraConfiguration",
-        () => {
-          const { qualityFactor } = device.cameraConfiguration;
-          cameraQualitySpan.innerText = `${qualityFactor}%`;
-          cameraQualityInput.value = qualityFactor;
-          cameraQualityInput.style.setProperty("--p", `${qualityFactor}%`);
-        },
-        device.connectionAbortSignalObject,
+
+      // sample rate
+      const sampleRateSelect = $("setMicrophoneSampleRate");
+      BW.MicrophoneSampleRates.forEach((rate) =>
+        sampleRateSelect.appendChild(new Option(`${+rate / 1000} kHz`, rate)),
       );
-    }, true);
+      sampleRateSelect.value = BW.MicrophoneSampleRates[1];
+      sampleRateSelect.addEventListener("input", () => {
+        getAVDevice()?.setMicrophoneConfiguration({
+          sampleRate: sampleRateSelect.value,
+        });
+        updateMicNote();
+      });
 
-    cameraQualityInput.addEventListener("input", () => {
-      cameraQualityInput.style.setProperty(
-        "--p",
-        `${cameraQualityInput.value}%`,
+      // bit depth
+      const bitDepthSelect = $("setMicrophoneBitDepth");
+      BW.MicrophoneBitDepths.forEach((depth) =>
+        bitDepthSelect.appendChild(new Option(`${depth}-bit`, depth)),
       );
-      cameraQualitySpan.innerText = `${cameraQualityInput.value}%`;
-    });
+      bitDepthSelect.value = BW.MicrophoneBitDepths[0];
+      bitDepthSelect.addEventListener("input", () => {
+        getAVDevice()?.setMicrophoneConfiguration({
+          bitDepth: bitDepthSelect.value,
+        });
+        updateMicNote();
+      });
 
-    // MICROPHONE
+      const updateMicNote = () => {
+        const device = getAVDevice();
+        const locked =
+          device?.hasMicrophone && device.microphoneStatus != "idle";
+        $("micConfigNote").textContent = locked
+          ? "Stop the mic to change format"
+          : "";
+      };
 
-    /** @type {HTMLButtonElement} */
-    const toggleMicrophoneButton = document.getElementById("toggleMicrophone");
-    toggleMicrophoneButton.addEventListener("click", () => {
-      const device = getAVDevice();
-      device?.toggleMicrophone();
-    });
-    const updateToggleMicrophoneButton = () => {
-      const device = getAVDevice();
-
-      let disabled = true;
-      let innerText = "Start microphone";
-      if (device?.hasMicrophone) {
-        switch (device.microphoneStatus) {
-          case "idle":
-            disabled = false;
-            break;
-          case "streaming":
-            disabled = false;
-            innerText = "Stop microphone";
-            break;
-        }
-      }
-      toggleMicrophoneButton.dataset.active =
-        device?.microphoneStatus == "streaming";
-      toggleMicrophoneButton.disabled = disabled;
-      toggleMicrophoneButton.innerText = innerText;
-    };
-    onAVDeviceIsConnected((device, isConnected) => {
-      updateToggleMicrophoneButton();
-      if (isConnected) {
+      onAVDeviceConnected((device) => {
+        sampleRateSelect.disabled = !device.hasMicrophone;
+        bitDepthSelect.disabled = !device.hasMicrophone;
+        if (!device.hasMicrophone) return;
+        device.setMicrophoneConfiguration({
+          sampleRate: sampleRateSelect.value,
+          bitDepth: bitDepthSelect.value,
+        });
         device.addEventListener(
           "microphoneStatus",
           () => {
-            updateToggleMicrophoneButton();
-          },
-          device.connectionAbortSignalObject,
-        );
-      }
-    });
-
-    /** @type {HTMLSelectElement} */
-    const setMicrophoneSampleRateSelect = document.getElementById(
-      "setMicrophoneSampleRate",
-    );
-    const setMicrophoneSampleRateOptgroup =
-      setMicrophoneSampleRateSelect.querySelector("optgroup");
-    BW.MicrophoneSampleRates.forEach((sampleRate) => {
-      setMicrophoneSampleRateOptgroup.appendChild(
-        new Option(`${+sampleRate / 1000} kHz`, sampleRate),
-      );
-    });
-    setMicrophoneSampleRateSelect.addEventListener("input", () => {
-      const device = getAVDevice();
-      const sampleRate = setMicrophoneSampleRateSelect.value;
-      device?.setMicrophoneConfiguration({
-        sampleRate,
-      });
-    });
-    onAVDeviceConnected((device) => {
-      setMicrophoneSampleRateSelect.disabled = !device.hasMicrophone;
-      if (device.hasMicrophone) {
-        device.setMicrophoneConfiguration({
-          sampleRate: setMicrophoneSampleRateSelect.value,
-        });
-        device.addEventListener(
-          "microphoneStatus",
-          (event) => {
-            setMicrophoneSampleRateSelect.disabled =
-              device.microphoneStatus != "idle";
+            const locked = device.microphoneStatus != "idle";
+            sampleRateSelect.disabled = locked;
+            bitDepthSelect.disabled = locked;
+            updateMicNote();
           },
           { ...device.connectionAbortSignalObject, immediate: true },
         );
-      }
-    });
-    setMicrophoneSampleRateSelect.value = BW.MicrophoneSampleRates[1];
-
-    /** @type {HTMLSelectElement} */
-    const setMicrophoneBitDepthSelect = document.getElementById(
-      "setMicrophoneBitDepth",
-    );
-    const setMicrophoneBitDepthOptgroup =
-      setMicrophoneBitDepthSelect.querySelector("optgroup");
-    BW.MicrophoneBitDepths.forEach((bitDepth) => {
-      setMicrophoneBitDepthOptgroup.appendChild(
-        new Option(`${bitDepth}-bit`, bitDepth),
-      );
-    });
-    setMicrophoneBitDepthSelect.addEventListener("input", () => {
-      const device = getAVDevice();
-      const bitDepth = setMicrophoneBitDepthSelect.value;
-      device?.setMicrophoneConfiguration({
-        bitDepth,
       });
-    });
-    onAVDeviceConnected((device) => {
-      setMicrophoneBitDepthSelect.disabled = !device.hasMicrophone;
-      if (device.hasMicrophone) {
-        device.setMicrophoneConfiguration({
-          bitDepth: setMicrophoneBitDepthSelect.value,
-        });
-        device.addEventListener(
-          "microphoneStatus",
-          (event) => {
-            setMicrophoneBitDepthSelect.disabled =
-              device.microphoneStatus != "idle";
-          },
-          { ...device.connectionAbortSignalObject, immediate: true },
-        );
-      }
-    });
-    setMicrophoneBitDepthSelect.value = BW.MicrophoneBitDepths[0];
+      onAVDeviceNotConnected(() => {
+        sampleRateSelect.disabled = false;
+        bitDepthSelect.disabled = false;
+        updateMicNote();
+      });
 
-    const audioContext = new (window.AudioContext || window.webkitAudioContext)(
-      {
+      // audio context, monitor & analyser
+      const audioContext = new (
+        window.AudioContext || window.webkitAudioContext
+      )({
         sampleRate: 16_000,
         latencyHint: "interactive",
-      },
-    );
-    const checkAudioContextState = () => {
-      const { state } = audioContext;
-      //   console.log({ audioContextState: state });
-      if (state != "running") {
-        document.addEventListener("click", () => audioContext.resume(), {
-          once: true,
-        });
-      }
-    };
-    audioContext.addEventListener("statechange", () => {
+      });
+      const checkAudioContextState = () => {
+        if (audioContext.state != "running") {
+          document.addEventListener("click", () => audioContext.resume(), {
+            once: true,
+          });
+        }
+      };
+      audioContext.addEventListener("statechange", checkAudioContextState);
       checkAudioContextState();
-    });
-    checkAudioContextState();
 
-    /** @type {HTMLAudioElement} */
-    const microphoneStreamAudioElement =
-      document.getElementById("microphoneStream");
-    onAVDeviceConnected((device) => {
-      device.audioContext = audioContext;
-      microphoneStreamAudioElement.srcObject =
-        device.microphoneMediaStreamDestination.stream;
-    });
+      const analyser = audioContext.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = 0.2;
+      const silentSink = audioContext.createGain();
+      silentSink.gain.value = 0;
+      analyser.connect(silentSink).connect(audioContext.destination);
+      /** @type {MediaStreamAudioSourceNode?} */
+      let analyserSource = null;
 
-    // RECORDING
-
-    /** @type {HTMLButtonElement} */
-    const toggleCameraRecordingButton = document.getElementById(
-      "toggleCameraRecording",
-    );
-    toggleCameraRecordingButton.addEventListener("click", async () => {
-      const device = getAVDevice(true);
-      if (!device) {
-        return;
-      }
-      device.toggleCameraRecording(microphoneStream);
-      if (device.isRecordingCamera) {
-        device.autoPicture = true;
-        if (selectMicrophoneSelect.value == "device") {
-          device.startMicrophone(undefined, false);
+      const attachAnalyser = (stream) => {
+        try {
+          analyserSource?.disconnect();
+        } catch {}
+        analyserSource = null;
+        if (stream && stream.getAudioTracks().length) {
+          analyserSource = audioContext.createMediaStreamSource(stream);
+          analyserSource.connect(analyser);
         }
-        device.takePicture();
-      } else {
-        device.autoPicture = false;
-        if (selectMicrophoneSelect.value == "device") {
-          device.stopMicrophone();
+      };
+
+      // gain (device.microphoneGainNode is a WebAudio GainNode)
+      const gainInput = $("setMicrophoneGain");
+      const gainOutput = $("microphoneGainValue");
+      const GAIN_MAX = +gainInput.max;
+      const paintGain = () => {
+        const gain = +gainInput.value / 100;
+        const db = gain > 0 ? 20 * Math.log10(gain) : -Infinity;
+        gainOutput.textContent = `${gainInput.value}% · ${
+          isFinite(db)
+            ? `${db >= 0 ? "+" : "−"}${Math.abs(db).toFixed(1)} dB`
+            : "muted"
+        }`;
+        gainInput.style.setProperty(
+          "--fill",
+          `${(+gainInput.value / GAIN_MAX) * 100}%`,
+        );
+      };
+      const applyGain = (device = getAVDevice()) => {
+        const node = device?.microphoneGainNode;
+        if (!node) return;
+        const gain = +gainInput.value / 100;
+        const ctx = node.context;
+        // ramp briefly to avoid zipper noise / clicks while dragging
+        node.gain.cancelScheduledValues(ctx.currentTime);
+        if (ctx.state === "running") {
+          node.gain.setTargetAtTime(gain, ctx.currentTime, 0.015);
+        } else {
+          node.gain.value = gain;
         }
-      }
-    });
-
-    const toggleMicrophoneRecordingButton = document.getElementById(
-      "toggleMicrophoneRecording",
-    );
-    toggleMicrophoneRecordingButton.addEventListener("click", async () => {
-      const device = getAVDevice();
-      if (!device) {
-        return;
-      }
-      device.toggleMicrophoneRecording();
-      if (device.isRecordingMicrophone) {
-        device.startMicrophone();
-      } else {
-        device.stopMicrophone();
-      }
-    });
-
-    const updateToggleRecordingButtons = () => {
-      const device = getAVDevice();
-
-      const isRecording =
-        device?.isConnected &&
-        (device.isRecordingCamera || device.isRecordingMicrophone);
-
-      toggleCameraRecordingButton.innerText = device?.isRecordingCamera
-        ? "Stop recording"
-        : "Record video";
-      toggleMicrophoneRecordingButton.innerText = device?.isRecordingMicrophone
-        ? "Stop recording"
-        : "Record audio";
-
-      toggleCameraRecordingButton.dataset.active = Boolean(
-        device?.isRecordingCamera,
+      };
+      const updateGainUI = () => {
+        const device = getAVDevice();
+        gainInput.disabled =
+          Boolean(device) &&
+          !(device.hasMicrophone && device.microphoneGainNode);
+        $("resetMicrophoneGain").disabled =
+          gainInput.disabled || +gainInput.value === 100;
+      };
+      gainInput.addEventListener("input", () => {
+        paintGain();
+        applyGain();
+        updateGainUI();
+      });
+      gainInput.addEventListener("dblclick", () =>
+        $("resetMicrophoneGain").click(),
       );
-      toggleMicrophoneRecordingButton.dataset.active = Boolean(
-        device?.isRecordingMicrophone,
-      );
-      toggleCameraRecordingButton.disabled =
-        !device?.hasCamera || device.isRecordingMicrophone;
-      toggleMicrophoneRecordingButton.disabled =
-        !device?.hasMicrophone || device.isRecordingCamera;
-    };
-    onAVDeviceIsConnected((device, isConnected) => {
-      updateToggleRecordingButtons();
-      if (isConnected) {
-        device.addEventListener(
-          "isRecordingCamera",
-          () => {
-            updateToggleRecordingButtons();
-          },
-          device.connectionAbortSignalObject,
-        );
-        device.addEventListener(
-          "isRecordingMicrophone",
-          () => {
-            updateToggleRecordingButtons();
-          },
-          device.connectionAbortSignalObject,
-        );
-      }
-    });
-
-    /** @type {HTMLSelectElement} */
-    const selectMicrophoneSelect = document.getElementById("selectMicrophone");
-    /** @type {HTMLOptGroupElement} */
-    const selectMicrophoneOptgroup =
-      selectMicrophoneSelect.querySelector("optgroup");
-    selectMicrophoneSelect.addEventListener("input", () => {
-      selectMicrophone(selectMicrophoneSelect.value);
-    });
-
-    selectMicrophoneSelect.addEventListener("click", async () => {
-      if (!navigator.mediaDevices) {
-        return;
-      }
-      const devices = await navigator.mediaDevices.enumerateDevices();
-      const audioDevices = devices.filter(
-        (device) => device.kind == "audioinput",
-      );
-      if (audioDevices.length == 1 && audioDevices[0].deviceId == "") {
-        const microphoneStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-        });
-        microphoneStream.getAudioTracks().forEach((track) => track.stop());
-        updateMicrophoneSources();
-      }
-    });
-    const updateMicrophoneSources = async () => {
-      selectMicrophoneOptgroup.innerHTML = "";
-      selectMicrophoneOptgroup.appendChild(
-        new Option("None (silent video)", "none"),
-      );
-      selectMicrophoneOptgroup.appendChild(
-        new Option("Device microphone", "device"),
-      );
-
-      if (navigator.mediaDevices) {
-        const mediaDevices = await navigator.mediaDevices.enumerateDevices();
-        const audioDevices = mediaDevices.filter(
-          (device) => device.kind == "audioinput",
-        );
-        audioDevices.forEach((audioInputDevice) => {
-          selectMicrophoneOptgroup.appendChild(
-            new Option(audioInputDevice.label, audioInputDevice.deviceId),
+      $("resetMicrophoneGain").addEventListener("click", () => {
+        gainInput.value = 100;
+        paintGain();
+        applyGain();
+        updateGainUI();
+      });
+      onAVDeviceIsConnected((device, isConnected) => {
+        // set after audioContext is assigned (handled by the listener below on connect)
+        if (isConnected) {
+          queueMicrotask(() => applyGain(device));
+          // re-apply when streaming starts, in case the SDK rebuilds its audio graph
+          device.addEventListener(
+            "microphoneStatus",
+            () => {
+              if (device.microphoneStatus === "streaming") applyGain(device);
+              updateGainUI();
+            },
+            device.connectionAbortSignalObject,
           );
-        });
-      }
-      selectMicrophoneSelect.value = "none";
-      selectMicrophone(selectMicrophoneSelect.value);
-    };
-    /** @type {MediaStream?} */
-    let microphoneStream;
-    const selectMicrophone = async (deviceId) => {
-      const device = getAVDevice();
+        }
+        updateGainUI();
+      });
+      paintGain();
+      updateGainUI();
 
-      stopMicrophoneStream();
-      if (deviceId == "none") {
-        microphoneAudio.setAttribute("hidden", "");
-      } else if (deviceId == "device") {
-        microphoneStream = device?.microphoneMediaStreamDestination?.stream;
-      } else {
-        microphoneStream = await navigator.mediaDevices?.getUserMedia({
-          audio: {
-            deviceId: { exact: deviceId },
-            noiseSuppression: false,
-            echoCancellation: false,
-            autoGainControl: false,
+      const monitorAudio = $("microphoneStream");
+      const monitorToggle = $("monitorToggle");
+      monitorToggle.addEventListener("input", () => {
+        monitorAudio.muted = !monitorToggle.checked;
+        if (monitorToggle.checked) monitorAudio.play?.().catch(() => {});
+      });
+      onAVDeviceConnected((device) => {
+        device.audioContext = audioContext;
+        const stream = device.microphoneMediaStreamDestination?.stream;
+        monitorAudio.srcObject = stream ?? null;
+        monitorAudio.muted = !monitorToggle.checked;
+        attachAnalyser(stream);
+      });
+      onAVDeviceNotConnected(() => {
+        attachAnalyser(null);
+        monitorAudio.srcObject = null;
+      });
+
+      // scope drawing
+      const scope = $("scope");
+      const ctx = scope.getContext("2d");
+      const timeData = new Float32Array(analyser.fftSize);
+      const levelHistory = [];
+      let peakHold = -120;
+      let peakHoldAt = 0;
+
+      const resizeScope = () => {
+        const dpr = window.devicePixelRatio || 1;
+        const { width, height } = scope.getBoundingClientRect();
+        scope.width = Math.max(1, Math.round(width * dpr));
+        scope.height = Math.max(1, Math.round(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      new ResizeObserver(resizeScope).observe(scope);
+      resizeScope();
+
+      const css = getComputedStyle(document.documentElement);
+      const ACCENT = css.getPropertyValue("--accent").trim() || "#5eead4";
+      const dbToUnit = (db) => Math.max(0, Math.min(1, (db + 60) / 60));
+
+      const drawScope = () => {
+        const { width: w, height: h } = scope.getBoundingClientRect();
+        const device = getAVDevice();
+        const streaming =
+          device?.hasMicrophone && device.microphoneStatus === "streaming";
+
+        let rms = 0;
+        let peak = 0;
+        if (streaming && analyserSource) {
+          analyser.getFloatTimeDomainData(timeData);
+          let sum = 0;
+          for (let i = 0; i < timeData.length; i++) {
+            const v = timeData[i];
+            sum += v * v;
+            const a = Math.abs(v);
+            if (a > peak) peak = a;
+          }
+          rms = Math.sqrt(sum / timeData.length);
+        } else {
+          timeData.fill(0);
+        }
+
+        const barW = 3;
+        const maxBars = Math.ceil(w / barW);
+        levelHistory.push(streaming ? rms : 0);
+        while (levelHistory.length > maxBars) levelHistory.shift();
+
+        ctx.clearRect(0, 0, w, h);
+
+        // center line & grid
+        ctx.strokeStyle = "rgba(255,255,255,0.05)";
+        ctx.lineWidth = 1;
+        for (let y = 0.25; y < 1; y += 0.25) {
+          ctx.beginPath();
+          ctx.moveTo(0, Math.round(h * y) + 0.5);
+          ctx.lineTo(w, Math.round(h * y) + 0.5);
+          ctx.stroke();
+        }
+
+        // loudness history (background)
+        ctx.fillStyle = "rgba(94, 234, 212, 0.13)";
+        const offset = w - levelHistory.length * barW;
+        levelHistory.forEach((level, i) => {
+          const db = 20 * Math.log10(level || 1e-6);
+          const bh = dbToUnit(db) * h * 0.9;
+          ctx.fillRect(offset + i * barW, (h - bh) / 2, barW - 1, bh);
+        });
+
+        // waveform
+        const gain = 3;
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = streaming ? ACCENT : "rgba(255,255,255,0.15)";
+        ctx.shadowColor = streaming ? ACCENT : "transparent";
+        ctx.shadowBlur = streaming ? 8 : 0;
+        ctx.beginPath();
+        const step = timeData.length / w;
+        for (let x = 0; x < w; x++) {
+          const v = timeData[Math.floor(x * step)] * gain;
+          const y = h / 2 - Math.max(-1, Math.min(1, v)) * (h / 2 - 6);
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // meter
+        const rmsDb = 20 * Math.log10(rms || 1e-6);
+        const peakDb = 20 * Math.log10(peak || 1e-6);
+        const now = performance.now();
+        if (peakDb > peakHold || now - peakHoldAt > 1200) {
+          peakHold = peakDb;
+          peakHoldAt = now;
+        }
+        $("meterFill").style.clipPath =
+          `inset(0 ${100 - dbToUnit(rmsDb) * 100}% 0 0)`;
+        $("meterPeak").hidden = !streaming;
+        $("meterPeak").style.left = `calc(${dbToUnit(peakHold) * 100}% - 2px)`;
+        $("meterDb").textContent =
+          streaming && rms > 1e-5 ? `${rmsDb.toFixed(1)} dB` : "−∞ dB";
+
+        requestAnimationFrame(drawScope);
+      };
+      requestAnimationFrame(drawScope);
+
+      // ------------------------------------------------------------------
+      // RECORDING
+      // ------------------------------------------------------------------
+      const toggleCameraRecordingButton = $("toggleCameraRecording");
+      const toggleMicrophoneRecordingButton = $("toggleMicrophoneRecording");
+      const selectMicrophoneSelect = $("selectMicrophone");
+      const microphoneAudio = $("microphoneAudio");
+
+      /** @type {MediaStream?} */
+      let microphoneStream;
+
+      toggleCameraRecordingButton.addEventListener("click", () => {
+        const device = getAVDevice(true);
+        if (!device) return;
+        device.toggleCameraRecording(microphoneStream);
+        if (device.isRecordingCamera) {
+          device.autoPicture = true;
+          if (selectMicrophoneSelect.value == "device") {
+            device.startMicrophone(undefined, false);
+          }
+          device.takePicture();
+        } else {
+          device.autoPicture = false;
+          if (selectMicrophoneSelect.value == "device") {
+            device.stopMicrophone();
+          }
+        }
+      });
+
+      toggleMicrophoneRecordingButton.addEventListener("click", () => {
+        const device = getAVDevice();
+        if (!device) return;
+        device.toggleMicrophoneRecording();
+        if (device.isRecordingMicrophone) device.startMicrophone();
+        else device.stopMicrophone();
+      });
+
+      let videoStartedAt = 0;
+      let audioStartedAt = 0;
+      let timerInterval = 0;
+      const tickTimers = () => {
+        const now = Date.now();
+        if (videoStartedAt) {
+          const t = formatDuration(now - videoStartedAt);
+          $("videoTimer").textContent = t;
+          $("vfRecTime").textContent = t;
+        }
+        if (audioStartedAt)
+          $("audioTimer").textContent = formatDuration(now - audioStartedAt);
+      };
+
+      const updateRecordingUI = () => {
+        const device = getAVDevice();
+        const recCam = Boolean(device?.isConnected && device.isRecordingCamera);
+        const recMic = Boolean(
+          device?.isConnected && device.isRecordingMicrophone,
+        );
+
+        if (recCam && !videoStartedAt) videoStartedAt = Date.now();
+        if (!recCam) videoStartedAt = 0;
+        if (recMic && !audioStartedAt) audioStartedAt = Date.now();
+        if (!recMic) audioStartedAt = 0;
+
+        clearInterval(timerInterval);
+        if (recCam || recMic) {
+          tickTimers();
+          timerInterval = setInterval(tickTimers, 250);
+        }
+
+        $("toggleCameraRecordingLabel").textContent = recCam
+          ? "Stop video"
+          : "Record video";
+        $("toggleMicrophoneRecordingLabel").textContent = recMic
+          ? "Stop audio"
+          : "Record audio";
+        toggleCameraRecordingButton.classList.toggle("is-active", recCam);
+        toggleMicrophoneRecordingButton.classList.toggle("is-active", recMic);
+        $("videoTimer").hidden = !recCam;
+        $("audioTimer").hidden = !recMic;
+        $("vfRec").hidden = !recCam;
+
+        toggleCameraRecordingButton.disabled = !device?.hasCamera || recMic;
+        toggleMicrophoneRecordingButton.disabled =
+          !device?.hasMicrophone || recCam;
+
+        const sourceLockedByDevice =
+          device && device.hasMicrophone && !device.hasCamera;
+        selectMicrophoneSelect.disabled = Boolean(
+          sourceLockedByDevice || recCam,
+        );
+
+        setChip(
+          $("recChip"),
+          ...(recCam
+            ? ["rec", "Recording video"]
+            : recMic
+              ? ["rec", "Recording audio"]
+              : device
+                ? ["ok", "Ready"]
+                : ["off", "Idle"]),
+        );
+      };
+      onAVDeviceIsConnected((device, isConnected) => {
+        updateRecordingUI();
+        if (isConnected) {
+          const opts = device.connectionAbortSignalObject;
+          device.addEventListener("isRecordingCamera", updateRecordingUI, opts);
+          device.addEventListener(
+            "isRecordingMicrophone",
+            updateRecordingUI,
+            opts,
+          );
+        }
+      });
+
+      // audio source for video recordings
+      selectMicrophoneSelect.addEventListener("input", () =>
+        selectMicrophone(selectMicrophoneSelect.value),
+      );
+      selectMicrophoneSelect.addEventListener("click", async () => {
+        if (!navigator.mediaDevices) return;
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const audioDevices = devices.filter((d) => d.kind == "audioinput");
+        if (audioDevices.length == 1 && audioDevices[0].deviceId == "") {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+              audio: true,
+            });
+            stream.getAudioTracks().forEach((track) => track.stop());
+            updateMicrophoneSources();
+          } catch (error) {
+            toast("Microphone permission was denied", "error");
+          }
+        }
+      });
+
+      const updateMicrophoneSources = async () => {
+        const previous = selectMicrophoneSelect.value;
+        selectMicrophoneSelect.innerHTML = "";
+        const builtIn = document.createElement("optgroup");
+        builtIn.label = "Source";
+        builtIn.append(
+          new Option("No audio", "none"),
+          new Option("Glasses microphone", "device"),
+        );
+        selectMicrophoneSelect.append(builtIn);
+
+        if (navigator.mediaDevices) {
+          const mediaDevices = await navigator.mediaDevices.enumerateDevices();
+          const audioDevices = mediaDevices.filter(
+            (d) => d.kind == "audioinput",
+          );
+          if (audioDevices.length) {
+            const host = document.createElement("optgroup");
+            host.label = "This computer";
+            audioDevices.forEach((d, i) =>
+              host.append(
+                new Option(d.label || `Microphone ${i + 1}`, d.deviceId),
+              ),
+            );
+            selectMicrophoneSelect.append(host);
+          }
+        }
+        const keep = [...selectMicrophoneSelect.options].some(
+          (o) => o.value === previous,
+        )
+          ? previous
+          : "none";
+        selectMicrophone(keep);
+      };
+
+      const selectMicrophone = async (deviceId) => {
+        const device = getAVDevice();
+        stopMicrophoneStream();
+        if (deviceId == "none") {
+          microphoneAudio.hidden = true;
+        } else if (deviceId == "device") {
+          microphoneStream = device?.microphoneMediaStreamDestination?.stream;
+        } else {
+          try {
+            microphoneStream = await navigator.mediaDevices?.getUserMedia({
+              audio: {
+                deviceId: { exact: deviceId },
+                noiseSuppression: false,
+                echoCancellation: false,
+                autoGainControl: false,
+              },
+            });
+            microphoneAudio.srcObject = microphoneStream;
+            microphoneAudio.hidden = false;
+          } catch (error) {
+            console.warn(error);
+            toast("Couldn't open that microphone", "error");
+            deviceId = "none";
+          }
+        }
+        selectMicrophoneSelect.value = deviceId;
+      };
+
+      const stopMicrophoneStream = () => {
+        const device = getAVDevice();
+        if (microphoneStream) {
+          if (
+            microphoneStream != device?.microphoneMediaStreamDestination?.stream
+          ) {
+            microphoneStream.getAudioTracks().forEach((track) => track.stop());
+          }
+          microphoneStream = undefined;
+        }
+        microphoneAudio.srcObject = null;
+        microphoneAudio.hidden = true;
+      };
+
+      onAVDeviceIsConnected((device, isConnected) => {
+        if (selectMicrophoneSelect.value != "device") return;
+        selectMicrophone(isConnected ? "device" : "none");
+      });
+      navigator.mediaDevices?.addEventListener("devicechange", () =>
+        updateMicrophoneSources(),
+      );
+      updateMicrophoneSources();
+
+      // recordings list
+      const recList = $("recList");
+      const EXT = {
+        "video/mp4": "mp4",
+        "video/webm": "webm",
+        "audio/wav": "wav",
+        "audio/x-wav": "wav",
+        "audio/webm": "webm",
+        "audio/ogg": "ogg",
+        "audio/mp4": "m4a",
+        "audio/mpeg": "mp3",
+      };
+
+      const addRecording = (kind, url) => {
+        const time = new Date();
+        const item = document.createElement("article");
+        item.className = "rec-item";
+
+        const head = document.createElement("div");
+        head.className = "rec-item-head";
+        const title = document.createElement("span");
+        title.className = "title";
+        title.textContent = kind === "video" ? "Video clip" : "Audio clip";
+        const meta = document.createElement("span");
+        meta.className = "meta";
+        meta.textContent = formatClock(time);
+        const spacer = document.createElement("span");
+        spacer.className = "spacer";
+        const download = document.createElement("a");
+        download.className = "btn btn-sm";
+        download.href = url;
+        download.download = `brilliantwear-${kind}-${fileStamp(time)}.${kind === "video" ? "webm" : "wav"}`;
+        download.textContent = "Download";
+        const remove = document.createElement("button");
+        remove.className = "btn btn-sm btn-ghost";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => {
+          URL.revokeObjectURL(url);
+          item.remove();
+          $("recEmpty").hidden =
+            recList.querySelectorAll(".rec-item").length > 0;
+        });
+        head.append(title, meta, spacer, download, remove);
+
+        const media = document.createElement(
+          kind === "video" ? "video" : "audio",
+        );
+        media.controls = true;
+        media.src = url;
+        if (kind === "video") media.playsInline = true;
+
+        item.append(head, media);
+        $("recEmpty").after(item);
+        $("recEmpty").hidden = true;
+
+        fetch(url)
+          .then((r) => r.blob())
+          .then((blob) => {
+            const type = blob.type.split(";")[0];
+            if (EXT[type])
+              download.download = download.download.replace(
+                /\.\w+$/,
+                `.${EXT[type]}`,
+              );
+            media.addEventListener(
+              "loadedmetadata",
+              () => {
+                const d = isFinite(media.duration)
+                  ? ` · ${formatDuration(media.duration * 1000)}`
+                  : "";
+                meta.textContent = `${formatClock(time)} · ${formatBytes(blob.size)}${d}`;
+              },
+              { once: true },
+            );
+            meta.textContent = `${formatClock(time)} · ${formatBytes(blob.size)}`;
+          })
+          .catch(() => {});
+
+        toast(
+          kind === "video" ? "Video recording saved" : "Audio recording saved",
+        );
+      };
+
+      onAVDeviceConnected((device) => {
+        const opts = device.connectionAbortSignalObject;
+        device.addEventListener(
+          "cameraRecording",
+          (event) => addRecording("video", event.message.url),
+          opts,
+        );
+        device.addEventListener(
+          "microphoneStatus",
+          () => {
+            if (
+              device.microphoneStatus == "streaming" &&
+              selectMicrophoneSelect.value == "device"
+            ) {
+              selectMicrophone("device");
+            }
           },
-        });
-        microphoneAudio.srcObject = microphoneStream;
-        microphoneAudio.removeAttribute("hidden");
-      }
+          opts,
+        );
+      }, true);
+      onAVDeviceConnected((device) => {
+        device.addEventListener(
+          "microphoneRecording",
+          (event) => addRecording("audio", event.message.url),
+          device.connectionAbortSignalObject,
+        );
+      });
 
-      selectMicrophoneSelect.value = deviceId;
-    };
-    onAVDeviceIsConnected((device, isConnected) => {
-      if (selectMicrophoneSelect.value != "device") {
-        return;
-      }
-      if (isConnected) {
-        selectMicrophone("device");
-      } else {
-        selectMicrophone("none");
-      }
-    });
-    onAVDeviceIsConnected((device, isConnected) => {
-      if (isConnected) {
-        if (device.hasMicrophone && !device.hasCamera) {
-          selectMicrophoneSelect.disabled = true;
-        }
-      } else {
-        selectMicrophoneSelect.disabled = false;
-      }
-    });
-    const stopMicrophoneStream = () => {
-      const device = getAVDevice();
-      if (microphoneStream) {
+      // ------------------------------------------------------------------
+      // KEYBOARD SHORTCUTS
+      // ------------------------------------------------------------------
+      document.addEventListener("keydown", (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.repeat)
+          return;
         if (
-          microphoneStream != device?.microphoneMediaStreamDestination?.stream
+          event.target.closest?.("input, select, textarea, [contenteditable]")
+        )
+          return;
+        const key = event.key.toLowerCase();
+        if (key === "p") {
+          takePicture();
+        } else if (key === "m" && !toggleMicrophoneButton.disabled) {
+          toggleMicrophoneButton.click();
+        } else if (
+          (key === "arrowleft" || key === "arrowright") &&
+          frames.length
         ) {
-          microphoneStream.getAudioTracks().forEach((track) => track.stop());
+          const i = frames.findIndex((f) => f.id === selectedFrameId);
+          const next =
+            frames[
+              Math.max(
+                0,
+                Math.min(frames.length - 1, i + (key === "arrowleft" ? 1 : -1)),
+              )
+            ];
+          if (next) showFrame(next);
         }
-        microphoneStream = undefined;
-      }
-      microphoneAudio.srcObject = null;
-      microphoneAudio.setAttribute("hidden", "");
-    };
-    navigator.mediaDevices?.addEventListener("devicechange", () =>
-      updateMicrophoneSources(),
-    );
-    updateMicrophoneSources();
+      });
 
-    /** @type {HTMLVideoElement} */
-    const cameraRecordingVideoElement =
-      document.getElementById("cameraRecording");
-    onAVDeviceConnected((device) => {
-      device.addEventListener(
-        "cameraRecording",
-        (event) => {
-          if (cameraRecordingVideoElement.src) {
-            URL.revokeObjectURL(cameraRecordingVideoElement.src);
-          }
-          cameraRecordingVideoElement.src = event.message.url;
-        },
-        device.connectionAbortSignalObject,
-      );
-      device.addEventListener(
-        "microphoneStatus",
-        () => {
-          if (device.microphoneStatus == "streaming") {
-            selectMicrophone("device");
-          }
-        },
-        device.connectionAbortSignalObject,
-      );
-    }, true);
-    onAVDeviceIsConnected((device, isConnected) => {
-      cameraRecordingVideoElement.hidden = isConnected && !device.hasCamera;
-    });
-
-    /** @type {HTMLAudioElement} */
-    const microphoneRecordingAudioElement = document.getElementById(
-      "microphoneRecording",
-    );
-    onAVDeviceConnected((device) => {
-      device.addEventListener(
-        "microphoneRecording",
-        (event) => {
-          if (microphoneRecordingAudioElement.src) {
-            URL.revokeObjectURL(microphoneRecordingAudioElement.src);
-          }
-          microphoneRecordingAudioElement.src = event.message.url;
-        },
-        device.connectionAbortSignalObject,
-      );
-    });
-  </script>
+      // ------------------------------------------------------------------
+      // INITIAL RENDER
+      // ------------------------------------------------------------------
+      renderDeviceInfo();
+      updateCameraUI();
+      updateMicUI();
+      updateRecordingUI();
+      showFrame(null);
+      renderStats(null);
+    </script>
+  </body>
 </html>

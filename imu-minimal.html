@@ -99,6 +99,22 @@
     </label>
     <br />
 
+    <button id="toggleButtons" disabled>enable buttons</button>
+    <br />
+    <label>
+      button data:
+      <pre id="buttonsData"></pre>
+    </label>
+    <br />
+
+    <button id="toggleTouches" disabled>enable touches</button>
+    <br />
+    <label>
+      touch data:
+      <pre id="touchesData"></pre>
+    </label>
+    <br />
+
     <button id="toggleTapDetector" disabled>enable tap detector</button>
     <br />
     <label>
@@ -368,6 +384,7 @@
         }
       });
       ledMeshes.sort((a, b) => +a.name.split("_")[1] - +b.name.split("_")[1]);
+      // console.log("ledMeshes", ledMeshes);
 
       ledMeshes.forEach((ledMesh, index) => {
         ledMaterials[index] = new THREE.MeshBasicMaterial({
@@ -648,6 +665,118 @@
               2,
             );
             updateTargetPositionEntityPosition(gravity, timestamp);
+          },
+          device.connectionAbortSignalObject,
+        );
+      }
+    });
+
+    // BUTTONS
+    /** @type {HTMLButtonElement} */
+    const toggleButtonsButton = document.getElementById("toggleButtons");
+    toggleButtonsButton.addEventListener("click", () => {
+      const device = getPMSGDevice();
+      device?.toggleSensor("buttons", 20);
+    });
+
+    /** @type {HTMLPreElement} */
+    const buttonsDataPre = document.getElementById("buttonsData");
+
+    const updateToggleButtonsButton = () => {
+      const device = getPMSGDevice();
+
+      let innerText = "enable buttons";
+      let disabled = true;
+
+      if (device?.isConnected) {
+        innerText =
+          device.sensorConfiguration.buttons > 0
+            ? "disable buttons"
+            : "enable buttons";
+        disabled = !device.hasSensorType("buttons");
+      }
+
+      toggleButtonsButton.innerText = innerText;
+      toggleButtonsButton.disabled = disabled;
+    };
+    onPMSGDeviceIsConnected((device, isConnected) => {
+      updateToggleButtonsButton();
+      if (isConnected) {
+        device.addEventListener(
+          "getSensorConfiguration",
+          () => {
+            updateToggleButtonsButton();
+          },
+          device.connectionAbortSignalObject,
+        );
+        device.addEventListener(
+          "buttons",
+          (event) => {
+            const { timestamp } = event.message;
+            // button value is ranged [0, 255]
+            /** @type {{index: number, value: number, isDown: boolean}[]} */
+            const buttons = event.message.buttons;
+            buttonsDataPre.textContent = JSON.stringify(
+              { timestamp, buttons },
+              null,
+              2,
+            );
+          },
+          device.connectionAbortSignalObject,
+        );
+      }
+    });
+
+    // TOUCHES
+    /** @type {HTMLButtonElement} */
+    const toggleTouchesButton = document.getElementById("toggleTouches");
+    toggleTouchesButton.addEventListener("click", () => {
+      const device = getPMSGDevice();
+      device?.toggleSensor("touches", 20);
+    });
+
+    /** @type {HTMLPreElement} */
+    const touchesDataPre = document.getElementById("touchesData");
+
+    const updateToggleTouchesButton = () => {
+      const device = getPMSGDevice();
+
+      let innerText = "enable touches";
+      let disabled = true;
+
+      if (device?.isConnected) {
+        innerText =
+          device.sensorConfiguration.touches > 0
+            ? "disable touches"
+            : "enable touches";
+        disabled = !device.hasSensorType("touches");
+      }
+
+      toggleTouchesButton.innerText = innerText;
+      toggleTouchesButton.disabled = disabled;
+    };
+    onPMSGDeviceIsConnected((device, isConnected) => {
+      updateToggleTouchesButton();
+      if (isConnected) {
+        device.addEventListener(
+          "getSensorConfiguration",
+          () => {
+            updateToggleTouchesButton();
+          },
+          device.connectionAbortSignalObject,
+        );
+        device.addEventListener(
+          "touches",
+          (event) => {
+            const { timestamp } = event.message;
+            // touch value is ranged [0, 255]
+            /** @type {{index: number, value: number, isDown: boolean}[]} */
+            const touches = event.message.touches;
+            touchesDataPre.textContent = JSON.stringify(
+              { timestamp, touches },
+              null,
+              2,
+            );
           },
           device.connectionAbortSignalObject,
         );
@@ -946,14 +1075,14 @@
     const updateToggleLightButton = () => {
       const device = getPMSGDevice();
 
-      let innerText = "enable light";
+      let innerText = "enable light detector";
       let disabled = true;
 
       if (device?.isConnected) {
         innerText =
           device.sensorConfiguration.light > 0
-            ? "disable detector"
-            : "enable detector";
+            ? "disable light detector"
+            : "enable light detector";
         disabled = !device.hasSensorType("light");
       }
 
@@ -974,7 +1103,6 @@
           "light",
           (event) => {
             const { timestamp } = event.message;
-            /** @type {number} */
             const light = event.message.light;
             lightDataPre.textContent = JSON.stringify(
               { light, timestamp },
@@ -1174,6 +1302,7 @@
         amplitudeInput.value = vibrationSegment.amplitude;
         amplitudeInput.addEventListener("input", (event) => {
           const amplitude = +event.target.value;
+          // console.log({ amplitude });
           vibrationSegment.amplitude = amplitude;
           onVibrationSegmentsModify();
         });
@@ -1183,6 +1312,7 @@
         durationInput.max = BW.MaxVibrationWaveformSegmentDuration;
         durationInput.addEventListener("input", (event) => {
           const duration = +event.target.value;
+          // console.log({ duration });
           vibrationSegment.duration = duration;
           onVibrationSegmentsModify();
         });
@@ -1233,6 +1363,7 @@
           vibrationSegments.push({ amplitude, duration: 0 });
         }
       });
+      // console.log("vibrationSegments", vibrationSegments);
       onVibrationSegmentsUpdate();
     });
   </script>

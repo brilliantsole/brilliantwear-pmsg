@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>BrilliantWear x PMSG | imu</title>
+    <title>BrilliantWear × PMSG | Studio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
     />
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <script>
@@ -20,425 +20,2142 @@
       THREE.Math = THREE.MathUtils;
     </script>
     <script src="https://cdn.rawgit.com/tizzle/aframe-orbit-controls-component/v0.1.14/dist/aframe-orbit-controls-component.min.js"></script>
+
     <style>
       :root {
-        --bg: #090b10;
-        --panel: #13161e;
-        --ink: #eef1f7;
-        --mute: #8a92a6;
-        --line: #232836;
-        --soft: #1b1f2b;
-        --accent: #7a86ff;
-        --accent2: #38e1c6;
-        --ok: #38e1c6;
-        --r: 18px;
-        color-scheme: dark;
+        --bg: #0b0d10;
+        --bg-2: #101318;
+        --panel: #14181e;
+        --panel-2: #1a1f27;
+        --line: #252b35;
+        --line-2: #313947;
+        --text: #e7ebf0;
+        --muted: #8b95a5;
+        --faint: #5b6473;
+        --accent: #7cf2c8;
+        --accent-dim: rgba(124, 242, 200, 0.14);
+        --warn: #ffb547;
+        --danger: #ff6b6b;
+        --x: #ff6b81;
+        --y: #7cf29a;
+        --z: #6bb6ff;
+        --radius: 14px;
+        --sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+        --mono:
+          "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       }
-      * { box-sizing: border-box; }
+      * {
+        box-sizing: border-box;
+      }
+      html,
       body {
         margin: 0;
-        background: radial-gradient(900px 500px at 12% -10%, #1b2250 0%, transparent 60%),
-          radial-gradient(700px 480px at 100% 0%, #0f3b3a 0%, transparent 55%), var(--bg);
-        background-attachment: fixed;
-        color: var(--ink);
-        font: 15px/1.45 Figtree, system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 14px;
+        -webkit-font-smoothing: antialiased;
       }
-      button, select, input { font: inherit; color: inherit; }
-      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      body {
+        background:
+          radial-gradient(
+            1200px 600px at 10% -10%,
+            rgba(124, 242, 200, 0.06),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 500px at 110% 0%,
+            rgba(107, 182, 255, 0.05),
+            transparent 60%
+          ),
+          var(--bg);
+        min-height: 100vh;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      [hidden] {
+        display: none !important;
+      }
 
-      header {
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 16px;
-        max-width: 1280px;
-        margin: 0 auto;
-        padding: 18px 24px;
+        padding: 14px 24px;
+        background: rgba(11, 13, 16, 0.82);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
       }
-      header h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px; }
-      header h1::before {
-        content: "";
-        width: 34px; height: 20px;
-        border-radius: 10px 10px 12px 12px;
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        box-shadow: 0 0 22px #7a86ff66;
-        -webkit-mask: radial-gradient(circle 6px at 9px 10px, #0000 98%, #000) , radial-gradient(circle 6px at 25px 10px, #0000 98%, #000);
-        -webkit-mask-composite: source-in;
-        mask: radial-gradient(circle 6px at 9px 10px, #0000 98%, #000), radial-gradient(circle 6px at 25px 10px, #0000 98%, #000);
-        mask-composite: intersect;
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
       }
-      header h1 span { color: var(--accent2); font-weight: 600; font-size: 13px; border: 1px solid #38e1c655; border-radius: 99px; padding: 1px 9px; }
-      header .gh { color: var(--mute); font-size: 13px; text-decoration: none; }
-      header .gh:hover { color: var(--ink); }
-      .spacer { flex: 1; }
-      .status { display: flex; align-items: center; gap: 8px; color: var(--mute); font-size: 14px; }
-      .status i { width: 9px; height: 9px; border-radius: 50%; background: #c3c9d4; }
-      body.connected .status i { background: var(--ok); box-shadow: 0 0 0 4px #38e1c61f, 0 0 14px var(--ok); }
-      body.connected .status { color: var(--ink); }
-
-      .btn {
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background:
+          radial-gradient(
+            circle at 30% 50%,
+            var(--accent) 0 5px,
+            transparent 6px
+          ),
+          radial-gradient(
+            circle at 70% 50%,
+            var(--accent) 0 5px,
+            transparent 6px
+          ),
+          linear-gradient(135deg, #1d2a27, #121820);
+        border: 1px solid #2a3a35;
+        box-shadow: 0 0 24px rgba(124, 242, 200, 0.18);
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .brand p {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
         border: 1px solid var(--line);
         background: var(--panel);
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .status .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--faint);
+      }
+      .status[data-state="connected"] {
+        color: var(--text);
+        border-color: rgba(124, 242, 200, 0.35);
+      }
+      .status[data-state="connected"] .dot {
+        background: var(--accent);
+        box-shadow: 0 0 10px var(--accent);
+      }
+      .status[data-state="busy"] .dot {
+        background: var(--warn);
+        animation: blink 0.9s infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0.25;
+        }
+      }
+      .icon-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+      }
+      .icon-link:hover {
+        color: var(--text);
+        border-color: var(--line);
+      }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        appearance: none;
+        border: 1px solid var(--line-2);
+        background: var(--panel-2);
+        color: var(--text);
         border-radius: 10px;
         padding: 8px 14px;
-        font-weight: 600;
+        font-weight: 500;
         cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          transform 0.08s;
+        white-space: nowrap;
       }
-      .btn:hover:not(:disabled) { border-color: #3a4156; background: var(--soft); }
-      .btn.primary { background: linear-gradient(135deg, #6f7dff, #4f5bf0); border-color: transparent; color: #fff; box-shadow: 0 6px 20px #5864f044; }
-      .btn.primary:hover:not(:disabled) { filter: brightness(1.1); background: linear-gradient(135deg, #6f7dff, #4f5bf0); }
-      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-      
+      .btn:hover:not(:disabled) {
+        border-color: var(--faint);
+        background: #20262f;
+      }
+      .btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+      .btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #06221a;
+        border-color: var(--accent);
+      }
+      .btn.primary:hover:not(:disabled) {
+        background: #9af7d6;
+        border-color: #9af7d6;
+      }
+      .btn.small {
+        padding: 5px 10px;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+      .btn.ghost {
+        background: rgba(20, 24, 30, 0.7);
+        backdrop-filter: blur(6px);
+      }
+      .btn.active {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-dim);
+      }
 
-      .app {
+      .banner {
+        margin: 16px 24px 0;
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 181, 71, 0.35);
+        background: rgba(255, 181, 71, 0.08);
+        color: #ffd699;
+        font-size: 13px;
+      }
+
+      /* ---------- layout ---------- */
+      .layout {
         display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
         gap: 20px;
-        max-width: 1280px;
+        padding: 20px 24px 40px;
+        max-width: 1600px;
         margin: 0 auto;
-        padding: 0 24px 40px;
-        align-items: start;
       }
       .stage {
         position: sticky;
-        top: 20px;
-        height: calc(100vh - 110px);
-        min-height: 420px;
-        border-radius: 24px;
-        overflow: hidden;
-        background: #05060a;
-        border: 1px solid #2a3046;
-        box-shadow: 0 30px 80px #0009, 0 0 80px #7a86ff1f, inset 0 0 60px #7a86ff10;
-      }
-      a-scene { width: 100%; height: 100%; }
-      .hint {
-        position: absolute;
-        left: 16px;
-        bottom: 14px;
-        z-index: 5;
-        color: #ffffffb3;
-        font-size: 12.5px;
-        background: #0008;
-        backdrop-filter: blur(8px);
-        border: 1px solid #ffffff1c;
-        border-radius: 99px;
-        padding: 5px 12px;
-        pointer-events: none;
-      }
-
-      .side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-      .panel { background: linear-gradient(180deg, #171a24, var(--panel)); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; box-shadow: 0 10px 30px #0006; }
-      .panel h2 { margin: 0 0 16px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-      .panel h2::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: linear-gradient(var(--accent), var(--accent2)); }
-      .group + .group { margin-top: 18px; }
-      .group > span { display: block; font-size: 13px; color: var(--mute); margin-bottom: 6px; }
-
-      .seg { display: flex; flex-wrap: wrap; gap: 2px; background: var(--soft); border-radius: 12px; padding: 3px; border: 1px solid var(--line); }
-      .seg label { flex: 1 1 auto; position: relative; }
-      .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-      .seg span {
-        display: block;
-        text-align: center;
-        padding: 6px 10px;
-        border-radius: 8px;
-        font-size: 13.5px;
-        font-weight: 500;
-        color: var(--mute);
-        white-space: nowrap;
-      }
-      .seg input:checked + span { background: linear-gradient(135deg, #5b66e6, #7a86ff); color: #fff; font-weight: 600; box-shadow: 0 4px 14px #5864f055; }
-      .seg input:disabled { cursor: not-allowed; }
-      .seg input:disabled + span { opacity: 0.45; }
-      .seg input:focus-visible + span { outline: 2px solid var(--accent); }
-
-      .vals {
+        top: 84px;
+        align-self: start;
         display: flex;
-        flex-wrap: wrap;
-        gap: 6px 22px;
-        margin-top: 10px;
-        min-height: 40px;
-        font-family: "Geist Mono", ui-monospace, monospace;
+        flex-direction: column;
+        gap: 16px;
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+        scrollbar-width: thin;
       }
-      .vals div { display: flex; flex-direction: column; }
-      .vals small { font-size: 11.5px; color: var(--mute); }
-      .vals b { font-weight: 500; font-size: 16px; min-width: 56px; color: var(--accent2); }
-      .vals .idle { color: var(--mute); font: 14px Figtree, sans-serif; align-self: center; }
+      .panels {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+      }
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          position: static;
+          max-height: none;
+          overflow: visible;
+        }
+      }
 
-      .row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 10px 0; }
-      .row + .row { border-top: 1px solid var(--line); }
-      .row .val { font-family: "Geist Mono", ui-monospace, monospace; font-size: 14px; color: var(--mute); text-align: right; }
-      .row .val.live { color: var(--accent2); }
-
-      input[type="checkbox"], button[role="switch"] {
-        appearance: none;
-        -webkit-appearance: none;
-        flex: none;
-        width: 36px;
-        height: 20px;
+      /* ---------- cards ---------- */
+      .card {
+        background: linear-gradient(180deg, var(--panel), var(--bg-2));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .card-head h2 {
         margin: 0;
-        padding: 0;
-        border: 0;
-        border-radius: 99px;
-        background: #2c3345;
-        position: relative;
-        cursor: pointer;
-        transition: background 0.15s;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
       }
-      input[type="checkbox"]::after, button[role="switch"]::after {
+      .card-head .meta {
+        font-size: 12px;
+        color: var(--faint);
+      }
+      .sub {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+      .section + .section {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px dashed var(--line);
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      .section-head h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      /* ---------- viewer ---------- */
+      .viewer {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        min-height: 320px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #000;
+      }
+      .viewer a-scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .viewer::after {
         content: "";
         position: absolute;
-        top: 2px; left: 2px;
-        width: 16px; height: 16px;
-        border-radius: 50%;
-        background: #fff;
-        box-shadow: 0 1px 2px #0006;
-        transition: transform 0.15s;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 55%,
+          rgba(0, 0, 0, 0.55)
+        );
       }
-      input[type="checkbox"]:checked, button[role="switch"][aria-checked="true"] { background: linear-gradient(135deg, #5b66e6, var(--accent2)); }
-      input[type="checkbox"]:checked::after, button[role="switch"][aria-checked="true"]::after { transform: translateX(16px); }
-      input:disabled, button:disabled { cursor: not-allowed; }
-      button[role="switch"]:disabled { opacity: 0.45; }
+      .overlay {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .overlay > * {
+        pointer-events: auto;
+      }
+      .overlay.top {
+        top: 12px;
+        flex-wrap: wrap;
+      }
+      .overlay.bottom {
+        bottom: 12px;
+        justify-content: space-between;
+      }
+      .chip {
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(10, 12, 15, 0.72);
+        border: 1px solid var(--line-2);
+        color: var(--muted);
+        backdrop-filter: blur(6px);
+      }
+      .chip.live {
+        color: var(--accent);
+        border-color: rgba(124, 242, 200, 0.4);
+      }
+      .hint {
+        font-size: 11px;
+        color: var(--faint);
+      }
+      .tap-ripple {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 60px;
+        height: 60px;
+        margin: -30px 0 0 -30px;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .tap-ripple.go {
+        animation: ripple 0.6s ease-out;
+      }
+      @keyframes ripple {
+        0% {
+          transform: scale(0.4);
+          opacity: 0.9;
+        }
+        100% {
+          transform: scale(5);
+          opacity: 0;
+        }
+      }
+      .toast-stack {
+        position: absolute;
+        right: 12px;
+        top: 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .toast {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: rgba(124, 242, 200, 0.15);
+        border: 1px solid rgba(124, 242, 200, 0.45);
+        color: var(--accent);
+        backdrop-filter: blur(6px);
+        animation: toast 1.4s ease forwards;
+      }
+      @keyframes toast {
+        0% {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        12% {
+          opacity: 1;
+          transform: none;
+        }
+        75% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+      }
 
-      input[type="range"] { accent-color: var(--accent); width: 100%; min-width: 0; }
-      input[type="color"] {
-        appearance: none;
-        -webkit-appearance: none;
-        width: 34px; height: 34px;
-        padding: 0;
+      /* ---------- segmented ---------- */
+      .segmented {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 10px;
+        background: var(--bg);
         border: 1px solid var(--line);
-        border-radius: 50%;
-        background: none;
-        cursor: pointer;
-        flex: none;
-        box-shadow: 0 0 0 3px #ffffff0d;
       }
-      input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
-      input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50%; }
-      input[type="color"]::-moz-color-swatch { border: 0; border-radius: 50%; }
-      input[type="color"]:disabled { cursor: default; }
+      .segmented label {
+        position: relative;
+      }
+      .segmented input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .segmented span {
+        display: block;
+        padding: 6px 11px;
+        border-radius: 7px;
+        font-size: 12px;
+        color: var(--muted);
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .segmented input:checked + span {
+        background: var(--panel-2);
+        color: var(--text);
+        box-shadow:
+          inset 0 0 0 1px var(--line-2),
+          0 1px 0 rgba(255, 255, 255, 0.03);
+      }
+      .segmented input:checked:not([value="none"]) + span {
+        color: var(--accent);
+      }
+      .segmented input:disabled + span {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      .segmented input:focus-visible + span {
+        outline: 2px solid var(--accent);
+      }
 
-      .led { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
-      .led + .led { border-top: 1px solid var(--line); }
-      .led .name { width: 52px; flex: none; font-size: 14px; }
-      .led .ch { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); }
-      .empty { margin: 0; color: var(--mute); font-size: 14px; }
-
-      .vib-top { display: flex; gap: 10px; flex-wrap: wrap; }
-      select {
-        flex: 1;
-        min-width: 140px;
+      /* ---------- readouts & plots ---------- */
+      .readouts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .readout {
+        background: var(--bg);
         border: 1px solid var(--line);
         border-radius: 10px;
-        padding: 9px 10px;
-        background: var(--soft);
+        padding: 8px 10px;
+      }
+      .readout .k {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .readout .k i {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+      }
+      .readout .v {
+        font-family: var(--mono);
+        font-size: 16px;
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+      .readout .v small {
+        font-size: 11px;
+        color: var(--faint);
+        margin-left: 2px;
+      }
+      canvas.plot {
+        display: block;
+        width: 100%;
+        height: 90px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+      }
+      details.raw {
+        margin-top: 8px;
+      }
+      details.raw summary {
+        font-size: 11px;
+        color: var(--faint);
+        cursor: pointer;
+        user-select: none;
+      }
+      details.raw pre {
+        margin: 6px 0 0;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        max-height: 140px;
+        overflow: auto;
+      }
+
+      /* ---------- switch ---------- */
+      .switch {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .switch input {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+      .switch .track {
+        width: 34px;
+        height: 20px;
+        border-radius: 999px;
+        background: var(--line-2);
+        position: relative;
+        transition: background 0.15s;
+      }
+      .switch .track::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #cfd6df;
+        transition: transform 0.18s;
+      }
+      .switch input:checked + .track {
+        background: var(--accent);
+      }
+      .switch input:checked + .track::after {
+        transform: translateX(14px);
+        background: #06221a;
+      }
+      .switch input:disabled {
+        cursor: not-allowed;
+      }
+      .switch input:disabled + .track {
+        opacity: 0.35;
+      }
+      .switch input:focus-visible + .track {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* ---------- pads ---------- */
+      .pads {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+        gap: 8px;
+        min-height: 72px;
+      }
+      .pads .empty {
+        grid-column: 1 / -1;
+        align-self: center;
+        text-align: center;
+        font-size: 12px;
+        color: var(--faint);
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        padding: 22px 8px;
+      }
+      .pad {
+        --level: 0;
+        position: relative;
+        height: 72px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        transition:
+          border-color 0.12s,
+          box-shadow 0.12s;
+      }
+      .pad::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(var(--level) * 100%);
+        background: linear-gradient(
+          0deg,
+          rgba(124, 242, 200, 0.35),
+          rgba(124, 242, 200, 0.08)
+        );
+        transition: height 0.06s linear;
+      }
+      .pad.down {
+        border-color: var(--accent);
+        box-shadow:
+          0 0 0 1px var(--accent),
+          0 0 18px rgba(124, 242, 200, 0.35);
+      }
+      .pad .lbl,
+      .pad .val {
+        position: absolute;
+        left: 8px;
+        font-size: 11px;
+        z-index: 1;
+      }
+      .pad .lbl {
+        top: 6px;
+        color: var(--muted);
+      }
+      .pad .val {
+        bottom: 6px;
+        font-family: var(--mono);
+        color: var(--text);
+      }
+
+      /* ---------- tiles ---------- */
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      @media (max-width: 640px) {
+        .tiles {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .readouts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .tile {
+        position: relative;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-height: 128px;
+        transition: border-color 0.2s;
+      }
+      .tile.unsupported {
+        opacity: 0.45;
+      }
+      .tile.unsupported::after {
+        content: "not supported";
+        position: absolute;
+        right: 10px;
+        bottom: 8px;
+        font-size: 10px;
+        color: var(--faint);
+      }
+      .tile-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+      }
+      .tile-head span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .tile .big {
+        font-family: var(--mono);
+        font-size: 26px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+      .tile .note {
+        font-size: 11px;
+        color: var(--faint);
+        margin-top: auto;
+      }
+      .pulse {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--line-2);
+        margin-right: 6px;
+        vertical-align: middle;
+      }
+      .pulse.go {
+        animation: pulse 0.5s ease-out;
+      }
+      @keyframes pulse {
+        0% {
+          background: var(--accent);
+          box-shadow: 0 0 0 0 rgba(124, 242, 200, 0.7);
+        }
+        100% {
+          background: var(--line-2);
+          box-shadow: 0 0 0 14px rgba(124, 242, 200, 0);
+        }
+      }
+      .tile.flash {
+        border-color: var(--accent);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        align-self: flex-start;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--panel-2);
+        border: 1px solid var(--line-2);
+        color: var(--muted);
+      }
+      .badge.still {
+        color: var(--z);
+        border-color: rgba(107, 182, 255, 0.4);
+        background: rgba(107, 182, 255, 0.08);
+      }
+      .badge.moving {
+        color: var(--warn);
+        border-color: rgba(255, 181, 71, 0.4);
+        background: rgba(255, 181, 71, 0.08);
+      }
+      .orient-icon {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      }
+      .orient-icon svg {
+        width: 46px;
+        height: 46px;
+      }
+      .orient-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .orient-label {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .meter {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .meter > div {
+        height: 100%;
+        width: 0%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #ffd27a, #fff6d8);
+        transition: width 0.1s linear;
+      }
+      .tile canvas.plot {
+        height: 36px;
+      }
+
+      /* ---------- reactions ---------- */
+      .reactions {
+        display: grid;
+        gap: 8px;
+      }
+      .reaction {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+      }
+      .reaction b {
+        display: block;
+        font-weight: 500;
+        font-size: 13px;
+      }
+      .reaction small {
+        color: var(--faint);
+        font-size: 11px;
+      }
+      .reaction.stack {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .reaction-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .reaction-options {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tilt-readout {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .tilt-readout i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid var(--line-2);
+      }
+
+      /* ---------- leds ---------- */
+      .effects {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .color-well {
+        position: relative;
+        width: 34px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid var(--line-2);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .color-well input {
+        position: absolute;
+        inset: -8px;
+        width: calc(100% + 16px);
+        height: calc(100% + 16px);
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        background: none;
+      }
+      .led-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 8px;
+      }
+      .led-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        transition: border-color 0.15s;
+      }
+      .led-row:hover {
+        border-color: var(--line-2);
+      }
+      .led-swatch {
+        --c: #000;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--c);
+        border: 1px solid var(--line-2);
+        box-shadow: 0 0 12px var(--c);
+        flex-shrink: 0;
+      }
+      .led-name {
+        font-size: 12px;
+        line-height: 1.2;
+      }
+      .led-name small {
+        display: block;
+        color: var(--faint);
+        font-size: 10px;
+      }
+      .led-control {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .led-control input[type="range"] {
+        width: 84px;
+      }
+      .rgb-toggle {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        border: 1px solid var(--line-2);
+        background: var(--panel-2);
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        color: var(--faint);
+        padding: 0;
+      }
+      .rgb-toggle.on[data-ch="r"] {
+        background: #ff4d4d;
+        color: #fff;
+        border-color: #ff4d4d;
+      }
+      .rgb-toggle.on[data-ch="g"] {
+        background: #3ddc6a;
+        color: #04220e;
+        border-color: #3ddc6a;
+      }
+      .rgb-toggle.on[data-ch="b"] {
+        background: #4d8dff;
+        color: #fff;
+        border-color: #4d8dff;
+      }
+      .led-control .color-well {
+        width: 30px;
+        height: 26px;
+      }
+
+      input[type="range"] {
+        appearance: none;
+        -webkit-appearance: none;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--line-2);
+        outline: none;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 0;
+        cursor: pointer;
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 0;
+        cursor: pointer;
+      }
+      input[type="number"] {
+        width: 76px;
+        padding: 5px 8px;
+        border-radius: 8px;
+        border: 1px solid var(--line-2);
+        background: var(--bg);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      /* ---------- haptics ---------- */
+      .presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
       }
       .wave {
+        position: relative;
         display: flex;
         align-items: flex-end;
         gap: 2px;
-        height: 64px;
-        margin: 14px 0;
+        height: 76px;
         padding: 8px;
-        border-radius: 12px;
-        background: #0d1017;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .wave .seg {
+        position: relative;
+        height: 100%;
+        min-width: 4px;
+        display: flex;
+        align-items: flex-end;
+        cursor: pointer;
+      }
+      .wave .seg > div {
+        width: 100%;
+        border-radius: 4px 4px 2px 2px;
+        background: linear-gradient(
+          0deg,
+          rgba(124, 242, 200, 0.5),
+          rgba(124, 242, 200, 0.95)
+        );
+        min-height: 2px;
+      }
+      .wave .seg.zero > div {
+        background: var(--line-2);
+      }
+      .wave .seg.sel > div {
+        outline: 2px solid #fff;
+        outline-offset: 1px;
+      }
+      .wave .empty {
+        margin: auto;
+        font-size: 12px;
+        color: var(--faint);
+      }
+      .playhead {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 8px;
+        width: 2px;
+        background: #fff;
+        box-shadow: 0 0 10px #fff;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .wave-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--faint);
+        margin: 6px 2px 12px;
+        font-family: var(--mono);
+      }
+      .segments {
+        display: grid;
+        gap: 6px;
+      }
+      .segment {
+        display: grid;
+        grid-template-columns: 26px 1fr auto auto;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: var(--bg);
         border: 1px solid var(--line);
       }
-      .wave i { background: linear-gradient(var(--accent2), var(--accent)); border-radius: 3px; min-width: 3px; box-shadow: 0 0 12px #7a86ff55; }
-      .wave .empty { align-self: center; margin: 0 auto; }
-      .vseg { display: grid; grid-template-columns: 22px 1fr 108px 32px; align-items: end; gap: 12px; padding: 8px 0; }
-      .vseg + .vseg { border-top: 1px solid var(--line); }
-      .vseg .idx { color: var(--mute); font-size: 13px; padding-bottom: 7px; }
-      .vseg label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--mute); position: relative; }
-      .vseg output { position: absolute; right: 0; top: 0; font-family: "Geist Mono", monospace; }
-      .vseg .unit { display: flex; align-items: center; gap: 6px; }
-      .vseg input[type="number"] { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; background: var(--soft); }
-      .vseg em { font-style: normal; color: var(--mute); }
-      .icon { width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; font-size: 20px; line-height: 1; color: var(--mute); cursor: pointer; }
-      .icon:hover { background: #3a1d24; color: #ff7b8a; }
-      .vib-actions { display: flex; gap: 10px; margin-top: 12px; }
-
-      @media (max-width: 900px) {
-        .app { grid-template-columns: 1fr; padding: 0 14px 32px; }
-        header { padding: 14px; flex-wrap: wrap; }
-        .stage { position: relative; top: 0; height: 72vw; min-height: 320px; }
-        .vseg { grid-template-columns: 22px 1fr 96px 32px; gap: 8px; }
+      .segment.sel {
+        border-color: var(--line-2);
+        background: #0f1318;
       }
-      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+      .segment .idx {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--faint);
+      }
+      .segment .amp {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .segment .amp input {
+        flex: 1;
+      }
+      .segment .amp output {
+        font-family: var(--mono);
+        font-size: 12px;
+        width: 34px;
+        text-align: right;
+      }
+      .segment .dur {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        color: var(--faint);
+      }
+      .icon-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        border: 1px solid transparent;
+        background: none;
+        color: var(--faint);
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1;
+      }
+      .icon-btn:hover {
+        color: var(--danger);
+        border-color: var(--line-2);
+      }
+      .haptic-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .haptic-actions .btn.primary {
+        margin-left: auto;
+      }
+
+      /* ---------- log ---------- */
+      .log {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 240px;
+        overflow-y: auto;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .log li {
+        display: grid;
+        grid-template-columns: 70px 120px 1fr;
+        gap: 10px;
+        padding: 5px 4px;
+        border-bottom: 1px solid var(--line);
+        animation: logIn 0.25s ease;
+      }
+      @keyframes logIn {
+        from {
+          background: var(--accent-dim);
+        }
+      }
+      .log time {
+        color: var(--faint);
+      }
+      .log b {
+        font-weight: 500;
+        color: var(--text);
+      }
+      .log span {
+        color: var(--muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .log li.good b {
+        color: var(--accent);
+      }
+      .log li.warn b {
+        color: var(--warn);
+      }
+      .log-empty {
+        font-size: 12px;
+        color: var(--faint);
+        text-align: center;
+        padding: 18px;
+      }
+
+      .requires-device {
+        transition: opacity 0.2s;
+      }
+      body:not(.connected) .requires-device {
+        opacity: 0.55;
+      }
     </style>
   </head>
   <body>
-    <header>
-      <h1>BrilliantWear × PMSG<span>IMU</span></h1>
-      <a
-        class="gh"
-        href="https://github.com/brilliantsole/brilliantwear-pmsg"
-        target="_blank"
-        rel="noopener"
-        >GitHub</a
-      >
-      <div class="spacer"></div>
-      <div class="status" role="status"><i></i><span id="statusText">Not connected</span></div>
-      <button id="addDevice" class="btn primary" disabled>Connect glasses</button>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>PMSG Studio</h1>
+          <p>BrilliantWear × PMSG · sensors, lights &amp; haptics</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="status" id="status" data-state="disconnected">
+          <span class="dot"></span><span id="statusText">Not connected</span>
+        </div>
+        <button id="connectButton" class="btn primary">Connect glasses</button>
+        <a
+          class="icon-link"
+          href="https://github.com/brilliantsole/brilliantwear-pmsg"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </div>
     </header>
 
-    <main class="app">
-      <div class="stage">
-        <div class="hint">Drag to orbit, scroll to zoom</div>
-        <a-scene
-          embedded
-          xr-mode-ui="enabled: false;"
-          device-orientation-permission-ui="enabled: false"
-          renderer="colorManagement: true;"
-        >
-          <a-assets>
-            <a-asset-item id="glassesModel" src="./assets/3d/glasses.glb"></a-asset-item>
-          </a-assets>
+    <div id="bleWarning" class="banner" hidden>
+      This browser can't connect over Bluetooth. Try a Chromium-based browser
+      (Chrome, Edge) on desktop or Android. You can still preview LEDs on the 3D
+      model below.
+    </div>
 
-          <a-light type="directional" position="2 2 -2" target=".target"></a-light>
-          <a-light type="directional" position="-2 2 2" target=".target"></a-light>
-          <a-light type="directional" position="2 -2 2" target=".target"></a-light>
-          <a-entity light="color: #BBB; type: ambient;"></a-entity>
+    <main class="layout">
+      <!-- ================= LEFT: 3D + MOTION ================= -->
+      <section class="stage">
+        <div class="viewer" id="viewer">
+          <a-scene
+            embedded
+            xr-mode-ui="enabled: false;"
+            device-orientation-permission-ui="enabled: false"
+            renderer="colorManagement: true; antialias: true;"
+            vr-mode-ui="enabled: false"
+          >
+            <a-assets>
+              <a-asset-item
+                id="glassesModel"
+                src="./assets/3d/glasses.glb"
+              ></a-asset-item>
+            </a-assets>
 
-          <a-camera
-            class="camera"
-            camera="fov: 50; zoom: 3.2;"
-            position="0 0 1"
-            orbit-controls="
-              enableZoom: true;
-              autoRotate: false;
-              target: .target;
-              enableDamping: true;
-              dampingFactor: 0.125;
-              rotateSpeed:0.25;
-              minDistance:0.75;
-              maxDistance:2;
-            "
-          ></a-camera>
+            <a-light
+              type="directional"
+              position="2 2 -2"
+              target=".target"
+            ></a-light>
+            <a-light
+              type="directional"
+              position="-2 2 2"
+              target=".target"
+            ></a-light>
+            <a-light
+              type="directional"
+              position="2 -2 2"
+              target=".target"
+            ></a-light>
+            <a-entity light="color: #BBB; type: ambient;"></a-entity>
 
-          <a-sky color="#05060a"></a-sky>
+            <a-camera
+              class="camera"
+              camera="fov: 50; zoom: 3.2;"
+              position="0 0 1"
+              look-controls="enabled: false"
+              wasd-controls="enabled: false"
+              orbit-controls="
+                enableZoom: true;
+                autoRotate: false;
+                target: .target;
+                enableDamping: true;
+                dampingFactor: 0.125;
+                rotateSpeed: 0.25;
+                minDistance: 0.75;
+                maxDistance: 2;
+              "
+            ></a-camera>
 
-          <a-entity class="target">
-            <a-entity class="rotation">
-              <a-entity class="position" position="0 0 0.005">
-                <a-entity gltf-model="#glassesModel"></a-entity>
+            <a-sky color="#050608"></a-sky>
+
+            <a-entity class="target">
+              <a-entity class="rotation">
+                <a-entity class="position" position="0 0 0.005">
+                  <a-entity gltf-model="#glassesModel"></a-entity>
+                </a-entity>
               </a-entity>
             </a-entity>
-          </a-entity>
-        </a-scene>
-      </div>
+          </a-scene>
 
-      <div class="side">
-        <section class="panel">
-          <h2>Motion</h2>
-          <div id="motion"></div>
-        </section>
-
-        <section class="panel">
-          <h2>Sensors</h2>
-          <div id="toggles"></div>
-        </section>
-
-        <section class="panel">
-          <h2>LEDs</h2>
-          <div id="leds"><p class="empty">Connect your glasses to control their LEDs.</p></div>
-        </section>
-
-        <section class="panel">
-          <h2>Vibration</h2>
-          <div class="vib-top">
-            <select id="vibrationSequenceSelect" aria-label="Vibration preset">
-              <option value="custom" selected>Custom sequence</option>
-              <option value="1,1000">Long buzz</option>
-              <option value="1,80,0,80,1,80">Double click</option>
-            </select>
+          <div class="overlay top">
+            <span class="chip" id="orientationChip">rotation · off</span>
+            <span class="chip" id="positionChip">vector · off</span>
           </div>
-          <div class="wave" id="wave"></div>
-          <div id="vibrationSegments"></div>
-          <div class="vib-actions">
-            <button id="addVibrationSegment" class="btn">Add segment</button>
-            <button id="triggerVibration" class="btn primary" disabled>Vibrate</button>
+          <div class="toast-stack" id="toasts"></div>
+          <div class="tap-ripple" id="tapRipple"></div>
+          <div class="overlay bottom">
+            <button class="btn ghost small" id="recenterButton" disabled>
+              ⟲ Recenter
+            </button>
+            <span class="hint"
+              >Drag to orbit · scroll to zoom · hover an LED below to find
+              it</span
+            >
           </div>
-        </section>
-      </div>
+        </div>
+
+        <div class="card requires-device">
+          <div class="card-head">
+            <h2>Motion</h2>
+            <span class="meta">50 Hz</span>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h3>Rotation</h3>
+              <div
+                class="segmented"
+                id="orientationSeg"
+                role="radiogroup"
+                aria-label="Rotation source"
+              >
+                <label
+                  ><input
+                    type="radio"
+                    name="orientation"
+                    value="none"
+                    checked
+                    disabled
+                  /><span>Off</span></label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="orientation"
+                    value="gameRotation"
+                    disabled
+                  /><span>Game rotation</span></label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="orientation"
+                    value="orientation"
+                    disabled
+                  /><span>Orientation</span></label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="orientation"
+                    value="gyroscope"
+                    disabled
+                  /><span>Gyroscope</span></label
+                >
+              </div>
+            </div>
+            <div class="readouts">
+              <div class="readout">
+                <div class="k"><i style="background: var(--x)"></i>heading</div>
+                <div class="v" id="rHeading">—</div>
+              </div>
+              <div class="readout">
+                <div class="k"><i style="background: var(--y)"></i>pitch</div>
+                <div class="v" id="rPitch">—</div>
+              </div>
+              <div class="readout">
+                <div class="k"><i style="background: var(--z)"></i>roll</div>
+                <div class="v" id="rRoll">—</div>
+              </div>
+              <div class="readout">
+                <div class="k">source</div>
+                <div class="v" id="rSource" style="font-size: 13px">off</div>
+              </div>
+            </div>
+            <canvas class="plot" id="orientationPlot"></canvas>
+            <details class="raw">
+              <summary>raw data</summary>
+              <pre id="orientationRaw">—</pre>
+            </details>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h3>Motion vector</h3>
+              <div
+                class="segmented"
+                id="positionSeg"
+                role="radiogroup"
+                aria-label="Motion vector source"
+              >
+                <label
+                  ><input
+                    type="radio"
+                    name="position"
+                    value="none"
+                    checked
+                    disabled
+                  /><span>Off</span></label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="position"
+                    value="linearAcceleration"
+                    disabled
+                  /><span>Linear accel</span></label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="position"
+                    value="acceleration"
+                    disabled
+                  /><span>Acceleration</span></label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="position"
+                    value="gravity"
+                    disabled
+                  /><span>Gravity</span></label
+                >
+              </div>
+            </div>
+            <div class="readouts">
+              <div class="readout">
+                <div class="k"><i style="background: var(--x)"></i>x</div>
+                <div class="v" id="pX">—</div>
+              </div>
+              <div class="readout">
+                <div class="k"><i style="background: var(--y)"></i>y</div>
+                <div class="v" id="pY">—</div>
+              </div>
+              <div class="readout">
+                <div class="k"><i style="background: var(--z)"></i>z</div>
+                <div class="v" id="pZ">—</div>
+              </div>
+              <div class="readout">
+                <div class="k">magnitude</div>
+                <div class="v" id="pMag">—</div>
+              </div>
+            </div>
+            <canvas class="plot" id="positionPlot"></canvas>
+            <details class="raw">
+              <summary>raw data</summary>
+              <pre id="positionRaw">—</pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RIGHT: PANELS ================= -->
+      <section class="panels">
+        <!-- INPUTS -->
+        <div class="card requires-device">
+          <div class="card-head">
+            <h2>Inputs</h2>
+            <span class="meta">pressure 0–255</span>
+          </div>
+          <div class="section">
+            <div class="section-head">
+              <h3>Buttons</h3>
+              <label class="switch" title="Stream buttons"
+                ><input type="checkbox" data-sensor="buttons" disabled /><span
+                  class="track"
+                ></span
+              ></label>
+            </div>
+            <div class="pads" id="buttonPads">
+              <div class="empty">Enable to see button presses</div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-head">
+              <h3>Touch</h3>
+              <label class="switch" title="Stream touches"
+                ><input type="checkbox" data-sensor="touches" disabled /><span
+                  class="track"
+                ></span
+              ></label>
+            </div>
+            <div class="pads" id="touchPads">
+              <div class="empty">Enable to see touch input</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETECTORS -->
+        <div class="card requires-device">
+          <div class="card-head">
+            <h2>Detectors</h2>
+            <span class="meta">on-device recognition</span>
+          </div>
+          <div class="tiles">
+            <div class="tile" data-tile="tapDetector">
+              <div class="tile-head">
+                <span>Tap</span
+                ><label class="switch"
+                  ><input
+                    type="checkbox"
+                    data-sensor="tapDetector"
+                    disabled /><span class="track"></span
+                ></label>
+              </div>
+              <div class="big">
+                <span class="pulse" id="tapPulse"></span
+                ><span id="tapCount">0</span>
+              </div>
+              <div class="note">taps this session</div>
+            </div>
+            <div class="tile" data-tile="stepDetector">
+              <div class="tile-head">
+                <span>Step detector</span
+                ><label class="switch"
+                  ><input
+                    type="checkbox"
+                    data-sensor="stepDetector"
+                    disabled /><span class="track"></span
+                ></label>
+              </div>
+              <div class="big">
+                <span class="pulse" id="stepPulse"></span
+                ><span id="stepCount">0</span>
+              </div>
+              <div class="note">steps detected</div>
+            </div>
+            <div class="tile" data-tile="stepCounter">
+              <div class="tile-head">
+                <span>Step counter</span
+                ><label class="switch"
+                  ><input
+                    type="checkbox"
+                    data-sensor="stepCounter"
+                    disabled /><span class="track"></span
+                ></label>
+              </div>
+              <div class="big" id="stepCounterValue">—</div>
+              <div class="note">device total</div>
+            </div>
+            <div class="tile" data-tile="activity">
+              <div class="tile-head">
+                <span>Activity</span
+                ><label class="switch"
+                  ><input
+                    type="checkbox"
+                    data-sensor="activity"
+                    disabled /><span class="track"></span
+                ></label>
+              </div>
+              <span class="badge" id="activityBadge">—</span>
+              <div class="note" id="activityNote">waiting for data</div>
+            </div>
+            <div class="tile" data-tile="deviceOrientation">
+              <div class="tile-head">
+                <span>Orientation</span
+                ><label class="switch"
+                  ><input
+                    type="checkbox"
+                    data-sensor="deviceOrientation"
+                    disabled /><span class="track"></span
+                ></label>
+              </div>
+              <div class="orient-row">
+                <div class="orient-icon" id="orientIcon">
+                  <svg
+                    viewBox="0 0 48 48"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  >
+                    <circle cx="14" cy="24" r="8" />
+                    <circle cx="34" cy="24" r="8" />
+                    <path d="M22 22 q2 -2 4 0" />
+                    <path d="M6 22 L2 18 M42 22 L46 18" />
+                    <circle
+                      cx="24"
+                      cy="8"
+                      r="2"
+                      fill="currentColor"
+                      stroke="none"
+                    />
+                  </svg>
+                </div>
+                <div class="orient-label" id="orientLabel">—</div>
+              </div>
+              <div class="note">coarse device pose</div>
+            </div>
+            <div class="tile" data-tile="light">
+              <div class="tile-head">
+                <span>Light</span
+                ><label class="switch"
+                  ><input type="checkbox" data-sensor="light" disabled /><span
+                    class="track"
+                  ></span
+                ></label>
+              </div>
+              <div class="big" id="lightValue" style="font-size: 20px">—</div>
+              <div class="meter"><div id="lightMeter"></div></div>
+              <canvas class="plot" id="lightPlot"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- REACTIONS -->
+        <div class="card requires-device">
+          <div class="card-head">
+            <h2>Reactions</h2>
+            <span class="meta">wire inputs to outputs</span>
+          </div>
+          <div class="reactions">
+            <div class="reaction">
+              <div>
+                <b>Flash LEDs on tap</b
+                ><small>Turns on the tap detector · brief white flash</small>
+              </div>
+              <label class="switch"
+                ><input type="checkbox" id="reactTapFlash" disabled /><span
+                  class="track"
+                ></span
+              ></label>
+            </div>
+            <div class="reaction">
+              <div>
+                <b>Haptic click on press</b
+                ><small
+                  >Turns on buttons &amp; touches · short buzz on each
+                  press</small
+                >
+              </div>
+              <label class="switch"
+                ><input type="checkbox" id="reactPressBuzz" disabled /><span
+                  class="track"
+                ></span
+              ></label>
+            </div>
+            <div class="reaction stack">
+              <div class="reaction-row">
+                <div>
+                  <b>Tilt paints the LEDs</b
+                  ><small id="tiltDesc"
+                    >Heading sets hue · pitch sets brightness</small
+                  >
+                </div>
+                <label class="switch"
+                  ><input type="checkbox" id="reactTiltColor" /><span
+                    class="track"
+                  ></span
+                ></label>
+              </div>
+              <div class="reaction-options">
+                <div
+                  class="segmented"
+                  role="radiogroup"
+                  aria-label="Tilt source"
+                >
+                  <label
+                    title="Needs game rotation or orientation (has heading)"
+                    ><input
+                      type="radio"
+                      name="tiltMode"
+                      value="heading"
+                      checked
+                    /><span>Heading + pitch</span></label
+                  >
+                  <label title="Works with just an accelerometer (no heading)"
+                    ><input type="radio" name="tiltMode" value="gravity" /><span
+                      >Pitch + roll · accelerometer</span
+                    ></label
+                  >
+                </div>
+                <button
+                  class="btn small"
+                  id="tiltLevel"
+                  hidden
+                  title="Use the current pose as level"
+                >
+                  Set level
+                </button>
+                <span class="tilt-readout" id="tiltReadout">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEDS -->
+        <div class="card">
+          <div class="card-head">
+            <h2>LEDs</h2>
+            <span class="meta" id="ledMeta">loading model…</span>
+          </div>
+          <div class="section">
+            <div class="section-head">
+              <h3>Effects</h3>
+              <div class="effects" id="effects">
+                <div class="color-well" title="Effect color">
+                  <input type="color" id="effectColor" value="#7cf2c8" />
+                </div>
+                <button class="btn small" data-effect="off">Off</button>
+                <button class="btn small" data-effect="solid">Solid</button>
+                <button class="btn small" data-effect="breathe">Breathe</button>
+                <button class="btn small" data-effect="chase">Chase</button>
+                <button class="btn small" data-effect="rainbow">Rainbow</button>
+                <button class="btn small" data-effect="sparkle">Sparkle</button>
+              </div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-head">
+              <h3>Individual</h3>
+              <span class="sub" style="margin: 0" id="ledHint"
+                >Preview mode: changes show on the 3D model only</span
+              >
+            </div>
+            <div class="led-list" id="ledList"></div>
+          </div>
+        </div>
+
+        <!-- HAPTICS -->
+        <div class="card requires-device">
+          <div class="card-head">
+            <h2>Haptics</h2>
+            <span class="meta" id="hapticMeta"></span>
+          </div>
+          <p class="sub">
+            Presets play immediately. Edit the waveform below to design your
+            own.
+          </p>
+          <div class="presets" id="presets">
+            <button class="btn small" data-pattern="1,40">Tick</button>
+            <button class="btn small" data-pattern="1,80,0,80,1,80">
+              Double click
+            </button>
+            <button class="btn small" data-pattern="1,60,0,120,0.6,60">
+              Heartbeat
+            </button>
+            <button
+              class="btn small"
+              data-pattern="0.2,120,0.4,120,0.6,120,0.8,120,1,120"
+            >
+              Ramp up
+            </button>
+            <button
+              class="btn small"
+              data-pattern="1,150,0,100,1,150,0,100,1,150"
+            >
+              Pulse ×3
+            </button>
+            <button class="btn small" data-pattern="1,1000">Long buzz</button>
+          </div>
+          <div class="wave" id="wave">
+            <div class="playhead" id="playhead"></div>
+          </div>
+          <div class="wave-meta">
+            <span id="waveCount">0 segments</span
+            ><span id="waveTotal">0 ms</span>
+          </div>
+          <div class="segments" id="segments"></div>
+          <div class="haptic-actions">
+            <button class="btn small" id="addSegment">+ Add segment</button>
+            <button class="btn small" id="clearSegments">Clear</button>
+            <button class="btn primary" id="vibrateButton" disabled>
+              ▶ Vibrate
+            </button>
+          </div>
+        </div>
+
+        <!-- LOG -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Event log</h2>
+            <button class="btn small" id="clearLog">Clear</button>
+          </div>
+          <ul class="log" id="logList"></ul>
+          <div class="log-empty" id="logEmpty">
+            Connect your glasses, then tap, press or move them. Events appear
+            here.
+          </div>
+        </div>
+      </section>
     </main>
 
     <script type="module">
       import * as BW from "./src/brilliantwear/brilliantwear.module.min.js";
       window.BW = BW;
 
-      const $ = (s, r = document) => r.querySelector(s);
-      const RATE = 20;
+      const SENSOR_RATE = 20;
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) =>
+        Array.from(root.querySelectorAll(sel));
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      const fmt = (n, d = 1) =>
+        typeof n === "number" && isFinite(n) ? n.toFixed(d) : "—";
+      const rad2deg = THREE.MathUtils.radToDeg;
+      const deg2rad = THREE.MathUtils.degToRad;
 
+      // =====================================================================
       // DEVICE HELPERS
-      const isDevicePMSG = (device) => device.deviceInformation.modelNumber == "PMSG";
-      const getPMSGDevice = () => BW.DeviceManager.connectedDevices.find(isDevicePMSG);
-      /** @param {(device: BW.Device, isConnected: boolean) => void} callback */
-      const onConnectionChange = (callback) => {
-        BW.DeviceManager.addEventListener("deviceConnected", (event) => {
-          const { device } = event.message;
-          if (isDevicePMSG(device)) callback(device, true);
-        });
-        BW.DeviceManager.addEventListener("deviceNotConnected", (event) => {
-          const { device } = event.message;
-          if (isDevicePMSG(device) && !getPMSGDevice()) callback(device, false);
-        });
-      };
+      // =====================================================================
+      /** @param {BW.Device} device */
+      const isDevicePMSG = (device) =>
+        device?.deviceInformation?.modelNumber == "PMSG";
+      const getPMSGDevice = () =>
+        BW.DeviceManager.connectedDevices.find((d) => isDevicePMSG(d));
 
+      /** @type {((device: BW.Device, isConnected: boolean) => void)[]} */
+      const connectionCallbacks = [];
+      const onConnectionChange = (cb) => connectionCallbacks.push(cb);
+      BW.DeviceManager.addEventListener("deviceConnected", (event) => {
+        const { device } = event.message;
+        if (isDevicePMSG(device))
+          connectionCallbacks.forEach((cb) => cb(device, true));
+      });
+      BW.DeviceManager.addEventListener("deviceNotConnected", (event) => {
+        const { device } = event.message;
+        if (isDevicePMSG(device) && !getPMSGDevice())
+          connectionCallbacks.forEach((cb) => cb(device, false));
+      });
+      /** Listen on the device for the lifetime of the connection */
+      const listen = (device, type, handler) =>
+        device.addEventListener(
+          type,
+          handler,
+          device.connectionAbortSignalObject,
+        );
+      const hasSensor = (device, type) =>
+        Boolean(device?.isConnected && device.hasSensorType(type));
+
+      // =====================================================================
+      // EVENT LOG + TOASTS
+      // =====================================================================
+      const logList = $("#logList");
+      const logEmpty = $("#logEmpty");
+      function log(title, detail = "", tone = "") {
+        const li = document.createElement("li");
+        if (tone) li.className = tone;
+        const time = document.createElement("time");
+        time.textContent = new Date().toLocaleTimeString([], { hour12: false });
+        const b = document.createElement("b");
+        b.textContent = title;
+        const span = document.createElement("span");
+        span.textContent = detail;
+        li.append(time, b, span);
+        logList.prepend(li);
+        while (logList.children.length > 100) logList.lastChild.remove();
+        logEmpty.hidden = true;
+      }
+      $("#clearLog").addEventListener("click", () => {
+        logList.innerHTML = "";
+        logEmpty.hidden = false;
+      });
+
+      const toasts = $("#toasts");
+      function toast(text) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = text;
+        toasts.prepend(el);
+        while (toasts.children.length > 4) toasts.lastChild.remove();
+        setTimeout(() => el.remove(), 1500);
+      }
+      /** restart a CSS animation class */
+      function replay(el, cls = "go") {
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      // =====================================================================
       // CONNECTION
-      const addDeviceButton = $("#addDevice");
+      // =====================================================================
+      const connectButton = $("#connectButton");
+      const statusEl = $("#status");
       const statusText = $("#statusText");
-      const setButton = (text, disabled) => {
-        addDeviceButton.textContent = text;
-        addDeviceButton.disabled = disabled;
+      const setStatus = (state, text) => {
+        statusEl.dataset.state = state;
+        statusText.textContent = text;
       };
-      const canConnect = await BW.Device.CanConnect;
-      addDeviceButton.disabled = !canConnect;
-      if (!canConnect) statusText.textContent = "Bluetooth isn't available in this browser";
 
-      addDeviceButton.addEventListener("click", async () => {
+      const canConnect = await BW.Device.CanConnect;
+      if (!canConnect) {
+        connectButton.disabled = true;
+        $("#bleWarning").hidden = false;
+      }
+
+      connectButton.addEventListener("click", async () => {
         let device = getPMSGDevice();
         if (device) {
-          setButton("Disconnecting…", true);
+          connectButton.disabled = true;
+          setStatus("busy", "Disconnecting…");
           await device.disconnect();
           return;
         }
-        setButton("Connecting…", true);
-        device = await BW.Device.Connect();
+        connectButton.disabled = true;
+        setStatus("busy", "Pairing…");
+        try {
+          device = await BW.Device.Connect();
+        } catch (error) {
+          console.error(error);
+          device = null;
+        }
         if (device && !isDevicePMSG(device)) {
-          window.alert("device isn't PMSG - disconnecting now");
+          log("Rejected", "Device isn't a PMSG, disconnecting", "warn");
+          window.alert("That device isn't a PMSG. Disconnecting now.");
           await device.disconnect();
         }
-        if (!getPMSGDevice()) setButton("Connect glasses", false);
+        if (!getPMSGDevice() && !(device && isDevicePMSG(device))) {
+          setStatus("disconnected", "Not connected");
+        }
+        connectButton.disabled = false;
       });
 
       onConnectionChange((device, isConnected) => {
         document.body.classList.toggle("connected", isConnected);
-        statusText.textContent = isConnected ? "Connected" : "Not connected";
-        addDeviceButton.classList.toggle("primary", !isConnected);
-        setButton(isConnected ? "Disconnect" : "Connect glasses", false);
+        connectButton.textContent = isConnected
+          ? "Disconnect"
+          : "Connect glasses";
+        connectButton.classList.toggle("primary", !isConnected);
+        connectButton.disabled = !canConnect;
+        const name = device.name || "PMSG";
+        if (isConnected) {
+          setStatus("connected", `Connected · ${name}`);
+          log("Connected", name, "good");
+          toast("Glasses connected");
+        } else {
+          setStatus("disconnected", "Not connected");
+          log("Disconnected", name, "warn");
+        }
       });
 
-      // A-FRAME
-      const scene = $("a-scene");
-      const targetEntity = scene.querySelector(".target");
-      const targetPositionEntity = targetEntity.querySelector(".position");
-      const modelEntity = targetEntity.querySelector("[gltf-model]");
+      // =====================================================================
+      // PLOTS
+      // =====================================================================
+      const AXIS_COLORS = ["#ff6b81", "#7cf29a", "#6bb6ff"];
+      const plots = [];
+      class Plot {
+        constructor(
+          canvas,
+          {
+            colors = AXIS_COLORS,
+            length = 220,
+            symmetric = true,
+            minSpan = 1,
+          } = {},
+        ) {
+          this.canvas = canvas;
+          this.ctx = canvas.getContext("2d");
+          this.colors = colors;
+          this.length = length;
+          this.symmetric = symmetric;
+          this.minSpan = minSpan;
+          this.data = colors.map(() => []);
+          this.dirty = true;
+          new ResizeObserver(() => (this.dirty = true)).observe(canvas);
+          plots.push(this);
+        }
+        push(values) {
+          values.forEach((v, i) => {
+            const arr = this.data[i];
+            arr.push(v);
+            if (arr.length > this.length) arr.shift();
+          });
+          this.dirty = true;
+        }
+        clear() {
+          this.data.forEach((a) => (a.length = 0));
+          this.dirty = true;
+        }
+        draw() {
+          if (!this.dirty) return;
+          this.dirty = false;
+          const { canvas, ctx } = this;
+          const dpr = window.devicePixelRatio || 1;
+          const w = canvas.clientWidth;
+          const h = canvas.clientHeight;
+          if (!w || !h) return;
+          if (
+            canvas.width !== Math.round(w * dpr) ||
+            canvas.height !== Math.round(h * dpr)
+          ) {
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
 
-      const ledEntityLights = [];
+          let lo = Infinity;
+          let hi = -Infinity;
+          this.data.forEach((arr) =>
+            arr.forEach((v) => {
+              if (v < lo) lo = v;
+              if (v > hi) hi = v;
+            }),
+          );
+          if (!isFinite(lo)) {
+            lo = -1;
+            hi = 1;
+          }
+          if (this.symmetric) {
+            const m = Math.max(Math.abs(lo), Math.abs(hi), this.minSpan / 2);
+            lo = -m;
+            hi = m;
+          } else if (hi - lo < this.minSpan) {
+            const mid = (hi + lo) / 2;
+            lo = mid - this.minSpan / 2;
+            hi = mid + this.minSpan / 2;
+          }
+          const pad = 6;
+          const y = (v) => pad + (1 - (v - lo) / (hi - lo)) * (h - pad * 2);
+
+          // grid
+          ctx.strokeStyle = "rgba(255,255,255,0.06)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          [0.25, 0.5, 0.75].forEach((f) => {
+            const gy = Math.round(pad + f * (h - pad * 2)) + 0.5;
+            ctx.moveTo(0, gy);
+            ctx.lineTo(w, gy);
+          });
+          ctx.stroke();
+          if (lo < 0 && hi > 0) {
+            ctx.strokeStyle = "rgba(255,255,255,0.14)";
+            ctx.beginPath();
+            const zy = Math.round(y(0)) + 0.5;
+            ctx.moveTo(0, zy);
+            ctx.lineTo(w, zy);
+            ctx.stroke();
+          }
+
+          // series
+          const step = w / (this.length - 1);
+          ctx.lineWidth = 1.6;
+          ctx.lineJoin = "round";
+          this.data.forEach((arr, i) => {
+            if (arr.length < 2) return;
+            ctx.strokeStyle = this.colors[i];
+            ctx.beginPath();
+            const x0 = w - (arr.length - 1) * step;
+            arr.forEach((v, j) => {
+              const px = x0 + j * step;
+              j ? ctx.lineTo(px, y(v)) : ctx.moveTo(px, y(v));
+            });
+            ctx.stroke();
+          });
+
+          // scale label
+          ctx.fillStyle = "rgba(139,149,165,0.7)";
+          ctx.font = "10px JetBrains Mono, monospace";
+          ctx.fillText(fmt(hi, 1), 6, 12);
+          ctx.fillText(fmt(lo, 1), 6, h - 4);
+        }
+      }
+
+      const orientationPlot = new Plot($("#orientationPlot"), { minSpan: 20 });
+      const positionPlot = new Plot($("#positionPlot"), { minSpan: 2 });
+      const lightPlot = new Plot($("#lightPlot"), {
+        colors: ["#ffd27a"],
+        length: 120,
+        symmetric: false,
+        minSpan: 1,
+      });
+
+      // =====================================================================
+      // 3D SCENE
+      // =====================================================================
+      const scene = $("a-scene");
+      const rotationEntity = $(".rotation", scene);
+      const positionEntity = $(".position", scene);
+      const modelEntity = $("[gltf-model]", scene);
+      const BASE_POSITION = new THREE.Vector3(0, 0, 0.005);
+
+      const targetQuat = new THREE.Quaternion();
+      const targetPos = BASE_POSITION.clone();
+
+      // motion vector arrow
+      const arrow = new THREE.ArrowHelper(
+        new THREE.Vector3(0, 1, 0),
+        new THREE.Vector3(0, 0, 0),
+        0.05,
+        0x7cf2c8,
+        0.012,
+        0.008,
+      );
+      arrow.visible = false;
+      [arrow.line, arrow.cone].forEach((m) => {
+        m.material.depthTest = false;
+        m.material.transparent = true;
+        m.material.opacity = 0.9;
+        m.renderOrder = 999;
+      });
+      const attachArrow = () => rotationEntity.object3D.add(arrow);
+      rotationEntity.object3D
+        ? attachArrow()
+        : rotationEntity.addEventListener("loaded", attachArrow);
+
+      // LEDs on the model
       const ledMeshes = [];
       const ledMaterials = [];
+      const ledLights = [];
+      const ledBaseScales = [];
+      /** current LED colors as hex strings */
+      const ledState = [];
+
       modelEntity.addEventListener("model-loaded", () => {
         const model = modelEntity.getObject3D("mesh");
         if (!model) return;
-        model.traverse((_model) => {
-          if (_model.name.startsWith("LED_")) ledMeshes.push(_model);
+        model.traverse((child) => {
+          if (child.name.startsWith("LED_")) ledMeshes.push(child);
         });
         ledMeshes.sort((a, b) => +a.name.split("_")[1] - +b.name.split("_")[1]);
+
         ledMeshes.forEach((ledMesh, index) => {
-          ledMaterials[index] = new THREE.MeshBasicMaterial({ color: 0x000000 });
+          ledMaterials[index] = new THREE.MeshBasicMaterial({
+            color: 0x000000,
+          });
           ledMesh.material = ledMaterials[index];
+          ledBaseScales[index] = ledMesh.scale.clone();
+          ledState[index] = ledState[index] ?? "#000000";
 
           const ledEntity = document.createElement("a-light");
-          const ledPosition = new THREE.Vector3(-0.002, 0, 0).add(ledMesh.position);
+          const ledPosition = new THREE.Vector3(-0.002, 0, 0).add(
+            ledMesh.position,
+          );
           ledEntity.setAttribute("position", ledPosition.toArray().join(" "));
           ledEntity.setAttribute("type", "point");
           ledEntity.setAttribute("color", "black");
@@ -446,344 +2163,1252 @@
           ledEntity.setAttribute("intensity", "0.1");
           ledEntity.setAttribute("distance", "0.1");
           ledEntity.addEventListener("loaded", () => {
-            ledEntityLights[index] = ledEntity.getObject3D("light");
+            ledLights[index] = ledEntity.getObject3D("light");
+            ledLights[index]?.color.set(ledState[index]);
           });
           modelEntity.appendChild(ledEntity);
         });
+
+        if (!getPMSGDevice()) buildLedControls(null);
       });
 
-      const updateLed = (index, color) => {
-        if (!ledMaterials[index]) {
-          console.error(`invalid ledMaterials index ${index}`);
-          return;
-        }
-        ledMaterials[index].color.set(color);
-        ledEntityLights[index]?.color.set(color);
+      function renderLed3D(index, hex) {
+        ledMaterials[index]?.color.set(hex);
+        ledLights[index]?.color.set(hex);
+      }
+      function highlightLed3D(index, on) {
+        const mesh = ledMeshes[index];
+        if (!mesh) return;
+        mesh.scale.copy(ledBaseScales[index]).multiplyScalar(on ? 2.2 : 1);
+      }
+
+      // render loop: smooth model motion + draw plots
+      function frame() {
+        const o = rotationEntity.object3D;
+        if (o) o.quaternion.slerp(targetQuat, 0.35);
+        const p = positionEntity.object3D;
+        if (p) p.position.lerp(targetPos, 0.25);
+        plots.forEach((plot) => plot.draw());
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      // =====================================================================
+      // MOTION: ROTATION
+      // =====================================================================
+      const motion = {
+        orientationMode: "none",
+        positionMode: "none",
+        rawQuat: new THREE.Quaternion(),
+        offset: new THREE.Quaternion(),
+        gyroQuat: new THREE.Quaternion(),
+        lastGyroTimestamp: null,
+        heading: 0,
       };
-      const updateTargetPositionEntityPosition = (acceleration) => {
-        const { x, y, z } = acceleration ?? { x: 0, y: 0, z: 0 };
-        targetPositionEntity.object3D.position.set(x, y, z).multiplyScalar(0.05);
+      /** tilt-paint reaction state */
+      const tilt = {
+        mode: "heading", // "heading" | "gravity"
+        gravity: null, // low-passed gravity vector (THREE.Vector3)
+        level: null, // reference "level" gravity direction
+        u: new THREE.Vector3(),
+        v: new THREE.Vector3(),
+        needsLevel: true,
       };
-      const updateTargetRotationEntityEuler = (orientation) => {
-        const { pitch, heading, roll } = orientation ?? { pitch: 0, heading: 0, roll: 0 };
-        targetPositionEntity.object3D.rotation.set(
-          THREE.MathUtils.degToRad(pitch),
-          THREE.MathUtils.degToRad(heading),
-          THREE.MathUtils.degToRad(roll),
-          "YXZ",
+      const tmpEuler = new THREE.Euler();
+      const tmpQuat = new THREE.Quaternion();
+      const orientationRadios = $$('input[name="orientation"]');
+      const positionRadios = $$('input[name="position"]');
+      const recenterButton = $("#recenterButton");
+      const orientationChip = $("#orientationChip");
+      const positionChip = $("#positionChip");
+      const orientationRaw = $("#orientationRaw");
+      const positionRaw = $("#positionRaw");
+
+      const MODE_LABELS = {
+        none: "off",
+        gameRotation: "game rotation",
+        orientation: "orientation",
+        gyroscope: "gyroscope (integrated)",
+        linearAcceleration: "linear acceleration",
+        acceleration: "acceleration",
+        gravity: "gravity",
+      };
+
+      function applyRawQuat(q) {
+        motion.rawQuat.copy(q);
+        targetQuat.copy(motion.offset).multiply(motion.rawQuat);
+        tmpEuler.setFromQuaternion(targetQuat, "YXZ");
+        const pitch = rad2deg(tmpEuler.x);
+        const heading = rad2deg(tmpEuler.y);
+        const roll = rad2deg(tmpEuler.z);
+        motion.heading = heading;
+        $("#rHeading").innerHTML = `${fmt(heading)}<small>°</small>`;
+        $("#rPitch").innerHTML = `${fmt(pitch)}<small>°</small>`;
+        $("#rRoll").innerHTML = `${fmt(roll)}<small>°</small>`;
+        orientationPlot.push([heading, pitch, roll]);
+        if ($("#reactTiltColor").checked && tilt.mode === "heading")
+          tiltPaint(heading, pitch);
+      }
+
+      function resetOrientation() {
+        motion.offset.identity();
+        motion.rawQuat.identity();
+        motion.gyroQuat.identity();
+        motion.lastGyroTimestamp = null;
+        targetQuat.identity();
+        ["#rHeading", "#rPitch", "#rRoll"].forEach(
+          (s) => ($(s).textContent = "—"),
         );
-      };
-      const updateTargetRotationEntityQuaternion = ({ x, y, z, w }) => {
-        targetPositionEntity.object3D.quaternion.set(x, y, z, w);
-      };
+        orientationRaw.textContent = "—";
+        orientationPlot.clear();
+      }
 
-      // MOTION (rotation + position sources)
-      const fmtNum = (n) => (Number.isInteger(n) ? n : n.toFixed(2));
-      const renderValues = (v) =>
-        v && typeof v == "object"
-          ? Object.entries(v)
-              .map(([k, x]) => `<div><small>${k}</small><b>${typeof x == "number" ? fmtNum(x) : x}</b></div>`)
-              .join("")
-          : `<div><b>${v}</b></div>`;
-      const idleValues = `<span class="idle">No data</span>`;
+      recenterButton.addEventListener("click", () => {
+        if (motion.orientationMode === "gyroscope") {
+          motion.gyroQuat.identity();
+          motion.offset.identity();
+        } else {
+          motion.offset.copy(motion.rawQuat).invert();
+        }
+        applyRawQuat(
+          motion.orientationMode === "gyroscope"
+            ? motion.gyroQuat
+            : motion.rawQuat,
+        );
+        log("Recentered", MODE_LABELS[motion.orientationMode]);
+      });
 
-      const motionGroups = [
-        {
-          id: "rotation",
-          title: "Rotation",
-          types: { gameRotation: "Game rotation", orientation: "Orientation", gyroscope: "Gyroscope" },
-          apply: {
-            gameRotation: (v) => updateTargetRotationEntityQuaternion(v),
-            orientation: (v) => updateTargetRotationEntityEuler(v),
-            gyroscope: (g) => updateTargetRotationEntityEuler({ pitch: g.x, heading: g.y, roll: g.z }),
-          },
-          reset: () => updateTargetRotationEntityEuler(),
-        },
-        {
-          id: "position",
-          title: "Position",
-          types: { linearAcceleration: "Linear", acceleration: "Acceleration", gravity: "Gravity" },
-          apply: Object.fromEntries(
-            ["linearAcceleration", "acceleration", "gravity"].map((t) => [t, (v) => updateTargetPositionEntityPosition(v)]),
-          ),
-          reset: () => updateTargetPositionEntityPosition(),
-        },
-      ];
+      orientationRadios.forEach((radio) =>
+        radio.addEventListener("change", () => {
+          const device = getPMSGDevice();
+          if (!device) return;
+          const v = radio.value;
+          device.setSensorConfiguration({
+            gameRotation: v == "gameRotation" ? SENSOR_RATE : 0,
+            orientation: v == "orientation" ? SENSOR_RATE : 0,
+            gyroscope: v == "gyroscope" ? SENSOR_RATE : 0,
+          });
+        }),
+      );
+      positionRadios.forEach((radio) =>
+        radio.addEventListener("change", () => {
+          const device = getPMSGDevice();
+          if (!device) return;
+          const v = radio.value;
+          device.setSensorConfiguration({
+            linearAcceleration: v == "linearAcceleration" ? SENSOR_RATE : 0,
+            acceleration: v == "acceleration" ? SENSOR_RATE : 0,
+            gravity: v == "gravity" ? SENSOR_RATE : 0,
+          });
+        }),
+      );
 
-      motionGroups.forEach((group) => {
-        const el = document.createElement("div");
-        el.className = "group";
-        const options = ["none", ...Object.keys(group.types)];
-        el.innerHTML = `
-          <span>${group.title}</span>
-          <div class="seg" role="radiogroup" aria-label="${group.title} source">
-            ${options
-              .map(
-                (t) => `<label><input type="radio" name="${group.id}" value="${t}" disabled ${t == "none" ? "checked" : ""}><span>${
-                  t == "none" ? "Off" : group.types[t]
-                }</span></label>`,
-              )
-              .join("")}
-          </div>
-          <div class="vals">${idleValues}</div>`;
-        $("#motion").append(el);
-        group.vals = $(".vals", el);
-        group.radios = [...el.querySelectorAll("input")];
-        group.radios.forEach((radio) =>
-          radio.addEventListener("change", () => {
-            getPMSGDevice()?.setSensorConfiguration(
-              Object.fromEntries(Object.keys(group.types).map((t) => [t, t == radio.value ? RATE : 0])),
-            );
+      function syncMotionModes(device) {
+        const connected = Boolean(device?.isConnected);
+        const pick = (radios) =>
+          radios.find(
+            (r) =>
+              r.value !== "none" &&
+              connected &&
+              device.sensorConfiguration[r.value] > 0,
+          )?.value ?? "none";
+
+        [orientationRadios, positionRadios].forEach((radios) =>
+          radios.forEach((r) => {
+            r.disabled =
+              !connected ||
+              (r.value !== "none" && !device.hasSensorType(r.value));
           }),
         );
-      });
 
-      onConnectionChange((device, isConnected) => {
-        motionGroups.forEach((group) => {
-          group.radios.forEach((radio) => {
-            radio.disabled = !isConnected || (radio.value != "none" && !device.hasSensorType(radio.value));
-          });
-          if (!isConnected) {
-            group.radios[0].checked = true;
-            group.vals.innerHTML = idleValues;
-          }
-        });
-        if (!isConnected) return;
+        const oMode = pick(orientationRadios);
+        if (oMode !== motion.orientationMode) {
+          motion.orientationMode = oMode;
+          resetOrientation();
+          if (connected) log("Rotation source", MODE_LABELS[oMode]);
+        }
+        orientationRadios.forEach((r) => (r.checked = r.value === oMode));
+        orientationChip.textContent = `rotation · ${MODE_LABELS[oMode]}`;
+        orientationChip.classList.toggle("live", oMode !== "none");
+        $("#rSource").textContent = MODE_LABELS[oMode];
+        recenterButton.disabled = oMode === "none";
 
-        motionGroups.forEach((group) => {
-          Object.keys(group.types).forEach((type) => {
-            device.addEventListener(
-              type,
-              (event) => {
-                const value = event.message[type];
-                group.vals.innerHTML = renderValues(value);
-                group.apply[type](value, event.message.timestamp);
-              },
-              device.connectionAbortSignalObject,
-            );
-          });
-        });
-        device.addEventListener(
-          "getSensorConfiguration",
-          () => {
-            motionGroups.forEach((group) => {
-              group.reset();
-              const active = Object.keys(group.types).find((t) => device.sensorConfiguration[t] > 0) ?? "none";
-              group.radios.forEach((radio) => (radio.checked = radio.value == active));
-              if (active == "none") group.vals.innerHTML = idleValues;
-            });
-          },
-          device.connectionAbortSignalObject,
+        const pMode = pick(positionRadios);
+        if (pMode !== motion.positionMode) {
+          motion.positionMode = pMode;
+          resetVector();
+          if (connected) log("Vector source", MODE_LABELS[pMode]);
+        }
+        positionRadios.forEach((r) => (r.checked = r.value === pMode));
+        positionChip.textContent = `vector · ${MODE_LABELS[pMode]}`;
+        positionChip.classList.toggle("live", pMode !== "none");
+      }
+
+      // =====================================================================
+      // MOTION: VECTOR (acceleration / gravity)
+      // =====================================================================
+      const tmpVec = new THREE.Vector3();
+      function applyVector(v, mode) {
+        tmpVec.set(v.x, v.y, v.z);
+        const mag = tmpVec.length();
+        $("#pX").textContent = fmt(v.x, 2);
+        $("#pY").textContent = fmt(v.y, 2);
+        $("#pZ").textContent = fmt(v.z, 2);
+        $("#pMag").innerHTML = `${fmt(mag, 2)}<small>m/s²</small>`;
+        positionPlot.push([v.x, v.y, v.z]);
+
+        const scale = mode === "linearAcceleration" ? 0.03 : 0.009;
+        if (mag > 1e-3) {
+          arrow.visible = true;
+          arrow.setDirection(tmpVec.clone().normalize());
+          const len = clamp(mag * scale, 0.012, 0.14);
+          arrow.setLength(
+            len,
+            Math.min(0.016, len * 0.35),
+            Math.min(0.01, len * 0.25),
+          );
+        } else {
+          arrow.visible = false;
+        }
+
+        // subtle bob of the model for linear acceleration only
+        targetPos.copy(BASE_POSITION);
+        if (mode === "linearAcceleration") {
+          const offset = tmpVec.clone().multiplyScalar(0.004);
+          if (offset.length() > 0.03) offset.setLength(0.03);
+          targetPos.add(offset);
+        }
+      }
+      function resetVector() {
+        arrow.visible = false;
+        targetPos.copy(BASE_POSITION);
+        ["#pX", "#pY", "#pZ", "#pMag"].forEach((s) => ($(s).textContent = "—"));
+        positionRaw.textContent = "—";
+        positionPlot.clear();
+      }
+
+      const compact = (obj) =>
+        JSON.stringify(
+          obj,
+          (k, v) => (typeof v === "number" ? +v.toFixed(4) : v),
+          2,
         );
-      });
-
-      // TOGGLE SENSORS
-      let counts = {};
-      const humanize = (s) => s.replace(/([A-Z])/g, " $1").toLowerCase();
-      const toggleSensors = [
-        ["tapDetector", "Tap detector", (_, key) => `tap ×${(counts[key] = (counts[key] ?? 0) + 1)}`],
-        ["deviceOrientation", "Device orientation", (v) => humanize(v)],
-        ["stepDetector", "Step detector", (_, key) => `step ×${(counts[key] = (counts[key] ?? 0) + 1)}`],
-        ["stepCounter", "Step counter", (v) => `${v} steps`],
-        ["activity", "Activity recognition", (v) => (v.still ? "still" : "moving")],
-        ["light", "Light sensor", (v) => fmtNum(v)],
-      ];
-      const toggleRows = toggleSensors.map(([key, label, format]) => {
-        const row = document.createElement("div");
-        row.className = "row";
-        row.innerHTML = `<button class="switch" role="switch" aria-checked="false" aria-label="${label}" disabled></button><span>${label}</span><span class="val">—</span>`;
-        $("#toggles").append(row);
-        const button = $("button", row);
-        const val = $(".val", row);
-        button.addEventListener("click", () => getPMSGDevice()?.toggleSensor(key, RATE));
-        return { key, format, button, val };
-      });
 
       onConnectionChange((device, isConnected) => {
-        const update = () => {
-          toggleRows.forEach(({ key, button, val }) => {
-            const supported = isConnected && device.hasSensorType(key);
-            const on = supported && device.sensorConfiguration[key] > 0;
-            button.disabled = !supported;
-            button.title = isConnected && !supported ? "Not supported on this device" : "";
-            button.setAttribute("aria-checked", on);
-            if (!on) {
-              val.textContent = "—";
-              val.classList.remove("live");
-              counts[key] = 0;
+        if (!isConnected) {
+          syncMotionModes(null);
+          return;
+        }
+        listen(device, "gameRotation", (event) => {
+          const { gameRotation, timestamp } = event.message;
+          orientationRaw.textContent = compact({ gameRotation, timestamp });
+          tmpQuat.set(
+            gameRotation.x,
+            gameRotation.y,
+            gameRotation.z,
+            gameRotation.w,
+          );
+          applyRawQuat(tmpQuat);
+        });
+        listen(device, "orientation", (event) => {
+          const { orientation, timestamp } = event.message;
+          orientationRaw.textContent = compact({ orientation, timestamp });
+          const { pitch, heading, roll } = orientation;
+          tmpEuler.set(deg2rad(pitch), deg2rad(heading), deg2rad(roll), "YXZ");
+          tmpQuat.setFromEuler(tmpEuler);
+          applyRawQuat(tmpQuat);
+        });
+        listen(device, "gyroscope", (event) => {
+          const { gyroscope, timestamp } = event.message;
+          orientationRaw.textContent = compact({ gyroscope, timestamp });
+          let dt =
+            motion.lastGyroTimestamp == null
+              ? 0
+              : (timestamp - motion.lastGyroTimestamp) / 1000;
+          motion.lastGyroTimestamp = timestamp;
+          if (!(dt > 0 && dt < 0.5)) dt = SENSOR_RATE / 1000;
+          tmpEuler.set(
+            deg2rad(gyroscope.x * dt),
+            deg2rad(gyroscope.y * dt),
+            deg2rad(gyroscope.z * dt),
+            "YXZ",
+          );
+          tmpQuat.setFromEuler(tmpEuler);
+          motion.gyroQuat.multiply(tmpQuat).normalize();
+          applyRawQuat(motion.gyroQuat);
+        });
+        ["linearAcceleration", "acceleration", "gravity"].forEach((type) =>
+          listen(device, type, (event) => {
+            const { timestamp } = event.message;
+            const vector = event.message[type];
+            positionRaw.textContent = compact({ [type]: vector, timestamp });
+            applyVector(vector, type);
+            if (type !== "linearAcceleration") onTiltGravity(vector, type);
+          }),
+        );
+        listen(device, "getSensorConfiguration", () => syncMotionModes(device));
+        syncMotionModes(device);
+      });
+
+      // =====================================================================
+      // SENSOR SWITCHES (generic)
+      // =====================================================================
+      const sensorSwitches = $$("[data-sensor]");
+      sensorSwitches.forEach((input) =>
+        input.addEventListener("change", () => {
+          const device = getPMSGDevice();
+          if (!device) {
+            input.checked = false;
+            return;
+          }
+          device.setSensorConfiguration({
+            [input.dataset.sensor]: input.checked ? SENSOR_RATE : 0,
+          });
+        }),
+      );
+      const lastSensorState = {};
+      function syncSwitches(device) {
+        const connected = Boolean(device?.isConnected);
+        sensorSwitches.forEach((input) => {
+          const type = input.dataset.sensor;
+          const supported = hasSensor(device, type);
+          const on = Boolean(supported && device.sensorConfiguration[type] > 0);
+          input.disabled = !supported;
+          input.checked = on;
+          const tile = input.closest(".tile");
+          tile?.classList.toggle("unsupported", connected && !supported);
+          if (
+            connected &&
+            lastSensorState[type] !== undefined &&
+            lastSensorState[type] !== on
+          ) {
+            log(on ? "Enabled" : "Disabled", type);
+          }
+          lastSensorState[type] = connected ? on : undefined;
+        });
+      }
+      onConnectionChange((device, isConnected) => {
+        if (isConnected) {
+          listen(device, "getSensorConfiguration", () => syncSwitches(device));
+          syncSwitches(device);
+        } else {
+          syncSwitches(null);
+        }
+      });
+
+      /** Make sure a sensor is streaming (used by reactions) */
+      function ensureSensor(type) {
+        const device = getPMSGDevice();
+        if (
+          hasSensor(device, type) &&
+          !(device.sensorConfiguration[type] > 0)
+        ) {
+          device.setSensorConfiguration({ [type]: SENSOR_RATE });
+        }
+      }
+
+      // =====================================================================
+      // INPUTS: BUTTONS & TOUCHES
+      // =====================================================================
+      function makePadGroup(container, kind, label, emptyText) {
+        const pads = new Map();
+        const wasDown = new Map();
+        const reset = () => {
+          pads.clear();
+          wasDown.clear();
+          container.innerHTML = `<div class="empty">${emptyText}</div>`;
+        };
+        const update = (items) => {
+          if (pads.size === 0 && items.length) container.innerHTML = "";
+          items.forEach(({ index, value, isDown }) => {
+            let pad = pads.get(index);
+            if (!pad) {
+              pad = document.createElement("div");
+              pad.className = "pad";
+              pad.innerHTML = `<span class="lbl">${label} ${index + 1}</span><span class="val">0</span>`;
+              pads.set(index, pad);
+              // keep pads sorted by index
+              const sorted = [...pads.keys()].sort((a, b) => a - b);
+              const next = sorted[sorted.indexOf(index) + 1];
+              container.insertBefore(
+                pad,
+                next !== undefined ? pads.get(next) : null,
+              );
             }
+            pad.style.setProperty("--level", clamp(value / 255, 0, 1));
+            pad.classList.toggle("down", isDown);
+            pad.querySelector(".val").textContent = value;
+            const prev = wasDown.get(index) ?? false;
+            if (prev !== isDown) onPadEdge(kind, index, isDown);
+            wasDown.set(index, isDown);
           });
         };
-        update();
-        if (!isConnected) return;
-        device.addEventListener("getSensorConfiguration", update, device.connectionAbortSignalObject);
-        toggleRows.forEach(({ key, format, val }) => {
-          device.addEventListener(
-            key,
-            (event) => {
-              val.textContent = format(event.message[key], key);
-              val.classList.add("live");
-            },
-            device.connectionAbortSignalObject,
-          );
-        });
-      });
+        return { update, reset };
+      }
+      const buttonPads = makePadGroup(
+        $("#buttonPads"),
+        "buttons",
+        "Button",
+        "Enable to see button presses",
+      );
+      const touchPads = makePadGroup(
+        $("#touchPads"),
+        "touches",
+        "Touch",
+        "Enable to see touch input",
+      );
 
-      // LEDS
-      const setLedInterval = 20;
-      const ledsContainer = $("#leds");
-      const ledEmpty = `<p class="empty">Connect your glasses to control their LEDs.</p>`;
-      const colorInput = `<input type="color" disabled aria-label="LED color" />`;
-      const ledControls = {
-        analogSingle: `${colorInput}<input type="range" min="0" max="255" step="1" value="0" aria-label="Brightness" />`,
-        digitalSingle: `${colorInput}<input type="checkbox" aria-label="On" />`,
-        digitalRGB: `${colorInput}${["r", "g", "b"]
-          .map((c) => `<label class="ch">${c}<input type="checkbox" class="${c}" /></label>`)
-          .join("")}`,
-        analogRGB: `<input type="color" aria-label="LED color" />`,
-      };
-      /** @type {{range?: HTMLInputElement, colorInput?: HTMLInputElement, checkbox?: HTMLInputElement}[]} */
-      let setLedContainers = [];
+      function onPadEdge(kind, index, isDown) {
+        const name = `${kind === "buttons" ? "Button" : "Touch"} ${index + 1}`;
+        log(name, isDown ? "pressed" : "released");
+        if (isDown) {
+          toast(`${name}`);
+          if ($("#reactPressBuzz").checked)
+            vibrate([{ amplitude: 1, duration: 30 }], { quiet: true });
+        }
+      }
 
       onConnectionChange((device, isConnected) => {
-        ledsContainer.innerHTML = ledEmpty;
-        setLedContainers = [];
+        buttonPads.reset();
+        touchPads.reset();
         if (!isConnected) return;
-        ledsContainer.innerHTML = "";
-
-        device.leds.forEach((led, index) => {
-          const el = document.createElement("div");
-          el.className = "led";
-          el.innerHTML = `<span class="name">LED ${index}</span>${ledControls[led.type]}`;
-          const range = el.querySelector(`input[type="range"]`);
-          const color = el.querySelector(`input[type="color"]`);
-          const checkbox = el.querySelector(`input[type="checkbox"]`);
-
-          const throttled = (fn) => BW.ThrottleUtils.throttle(fn, setLedInterval, true);
-          range?.addEventListener(
-            "input",
-            throttled(() => range.isChanging && device.setLed({ index, brightness: +range.value })),
-          );
-          color?.addEventListener(
-            "input",
-            throttled(() => color.isChanging && device.setLed({ index, color: color.value })),
-          );
-          checkbox?.addEventListener(
-            "input",
-            throttled(() => checkbox.isChanging && device.setLed({ index, brightness: checkbox.checked ? 255 : 0 })),
-          );
-          if (color?.disabled) color.value = BW.rgbToHex(led.maxColor);
-
-          [range, color, checkbox].forEach((input) => {
-            if (!input) return;
-            input.addEventListener("focusin", () => (input.isChanging = true));
-            input.addEventListener("focusout", () => (input.isChanging = false));
-            input.addEventListener("mousedown", () => (input.isChanging = true));
-            if (input.type != "color") input.addEventListener("change", () => (input.isChanging = false));
-          });
-
-          setLedContainers[index] = { range, colorInput: color, checkbox };
-          ledsContainer.appendChild(el);
-        });
-
-        device.addEventListener(
-          "setLed",
-          (event) => {
-            const { ledIndex, led } = event.message;
-            updateLed(ledIndex, BW.rgbToHex(led.color));
-            const { range, checkbox, colorInput: color } = setLedContainers[ledIndex] ?? {};
-            if (color && !color.disabled && !color.isChanging) color.value = BW.rgbToHex(led.color);
-            if (checkbox && !checkbox.isChanging) checkbox.checked = BW.projectColor(led.color, led.maxColor) > 0;
-            if (range && !range.isChanging) range.value = BW.projectColor(led.color, led.maxColor) * 255;
-          },
-          device.connectionAbortSignalObject,
+        listen(device, "buttons", (event) =>
+          buttonPads.update(event.message.buttons ?? []),
+        );
+        listen(device, "touches", (event) =>
+          touchPads.update(event.message.touches ?? []),
         );
       });
 
-      // HAPTICS
-      /** @type {BW.VibrationWaveformSegment[]} */
-      const vibrationSegments = [];
-      const segmentsContainer = $("#vibrationSegments");
-      const waveEl = $("#wave");
-      const addSegmentButton = $("#addVibrationSegment");
-      const triggerButton = $("#triggerVibration");
-      const presetSelect = $("#vibrationSequenceSelect");
-
-      const updateTriggerButton = () => {
-        triggerButton.disabled = !getPMSGDevice() || !vibrationSegments.length;
+      // =====================================================================
+      // DETECTORS
+      // =====================================================================
+      const detector = {
+        taps: 0,
+        steps: 0,
+        activity: undefined,
+        orientation: undefined,
+        lightMax: 1,
       };
-      const markCustom = () => (presetSelect.value = "custom");
-
-      const renderWave = () => {
-        waveEl.innerHTML = vibrationSegments.length
-          ? vibrationSegments
-              .map((s) => `<i style="flex:${Math.max(s.duration, 10)};height:${Math.max(s.amplitude * 100, 4)}%"></i>`)
-              .join("")
-          : `<p class="empty">Add a segment or pick a preset.</p>`;
-        updateTriggerButton();
+      const ORIENTATION_VIEW = {
+        portraitUpright: { label: "Upright", rot: 0 },
+        landscapeLeft: { label: "Tilted left", rot: -90 },
+        portraitUpsideDown: { label: "Upside down", rot: 180 },
+        landscapeRight: { label: "Tilted right", rot: 90 },
+        faceUp: { label: "Face up", rot: 0, flat: true },
+        faceDown: { label: "Face down", rot: 0, flat: true },
+        unknown: { label: "Unknown", rot: 0 },
       };
 
-      const renderSegments = () => {
-        addSegmentButton.disabled = vibrationSegments.length >= BW.MaxNumberOfVibrationWaveformSegments;
-        segmentsContainer.innerHTML = "";
-        vibrationSegments.forEach((segment, i) => {
+      function resetDetectors() {
+        detector.taps = 0;
+        detector.steps = 0;
+        detector.activity = undefined;
+        detector.orientation = undefined;
+        detector.lightMax = 1;
+        $("#tapCount").textContent = "0";
+        $("#stepCount").textContent = "0";
+        $("#stepCounterValue").textContent = "—";
+        $("#activityBadge").textContent = "—";
+        $("#activityBadge").className = "badge";
+        $("#activityNote").textContent = "waiting for data";
+        $("#orientLabel").textContent = "—";
+        $("#orientIcon").style.transform = "";
+        $("#lightValue").textContent = "—";
+        $("#lightMeter").style.width = "0%";
+        lightPlot.clear();
+      }
+
+      onConnectionChange((device, isConnected) => {
+        resetDetectors();
+        if (!isConnected) return;
+
+        listen(device, "tapDetector", () => {
+          detector.taps++;
+          $("#tapCount").textContent = detector.taps;
+          replay($("#tapPulse"));
+          replay($("#tapRipple"));
+          toast("Tap");
+          log("Tap", `#${detector.taps}`, "good");
+          if ($("#reactTapFlash").checked) flashLeds();
+        });
+
+        listen(device, "stepDetector", () => {
+          detector.steps++;
+          $("#stepCount").textContent = detector.steps;
+          replay($("#stepPulse"));
+          log("Step", `#${detector.steps}`);
+        });
+
+        listen(device, "stepCounter", (event) => {
+          $("#stepCounterValue").textContent =
+            event.message.stepCounter.toLocaleString();
+        });
+
+        listen(device, "activity", (event) => {
+          const still = Boolean(event.message.activity?.still);
+          const badge = $("#activityBadge");
+          badge.textContent = still ? "● Still" : "● Moving";
+          badge.className = `badge ${still ? "still" : "moving"}`;
+          $("#activityNote").textContent =
+            `since ${new Date().toLocaleTimeString([], { hour12: false })}`;
+          if (detector.activity !== still)
+            log("Activity", still ? "still" : "moving");
+          detector.activity = still;
+        });
+
+        listen(device, "deviceOrientation", (event) => {
+          const value = event.message.deviceOrientation;
+          const view = ORIENTATION_VIEW[value] ?? ORIENTATION_VIEW.unknown;
+          $("#orientLabel").textContent = view.label;
+          $("#orientIcon").style.transform = view.flat
+            ? `perspective(120px) rotateX(${value === "faceUp" ? 60 : -60}deg)`
+            : `rotate(${view.rot}deg)`;
+          if (detector.orientation !== value) log("Orientation", value);
+          detector.orientation = value;
+        });
+
+        listen(device, "light", (event) => {
+          const light = event.message.light;
+          const value =
+            typeof light === "number"
+              ? light
+              : (light?.value ?? light?.lux ?? NaN);
+          if (isFinite(value)) {
+            detector.lightMax = Math.max(detector.lightMax, value);
+            $("#lightValue").textContent = Number.isInteger(value)
+              ? value.toLocaleString()
+              : value.toFixed(2);
+            $("#lightMeter").style.width =
+              `${clamp((value / detector.lightMax) * 100, 0, 100)}%`;
+            lightPlot.push([value]);
+          } else {
+            $("#lightValue").textContent = JSON.stringify(light);
+          }
+        });
+      });
+
+      // =====================================================================
+      // LEDS
+      // =====================================================================
+      const ledList = $("#ledList");
+      const ledMeta = $("#ledMeta");
+      const ledHint = $("#ledHint");
+      const BLACK = "#000000";
+      /** @type {{row: HTMLElement, swatch: HTMLElement, type: string, led?: any, setUI: (led:any)=>void}[]} */
+      let ledRows = [];
+      const lastEdit = [];
+
+      const hexToRgb = (hex) => {
+        const n = parseInt(hex.slice(1), 16);
+        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+      };
+      const rgbToHexLocal = ({ r, g, b }) =>
+        "#" +
+        [r, g, b]
+          .map((v) =>
+            clamp(Math.round(v), 0, 255).toString(16).padStart(2, "0"),
+          )
+          .join("");
+      const toHex = (c) =>
+        typeof c === "string" ? c : (BW.rgbToHex?.(c) ?? rgbToHexLocal(c));
+      const scaleHex = (hex, f) => {
+        const { r, g, b } = hexToRgb(hex);
+        return rgbToHexLocal({ r: r * f, g: g * f, b: b * f });
+      };
+      const hslToHex = (h, s, l) => {
+        const a = s * Math.min(l, 1 - l);
+        const f = (n) => {
+          const k = (n + h * 12) % 12;
+          return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+        };
+        return rgbToHexLocal({ r: f(0) * 255, g: f(8) * 255, b: f(4) * 255 });
+      };
+
+      const ledCount = () => getPMSGDevice()?.leds?.length ?? ledMeshes.length;
+
+      function setLedLocal(index, hex) {
+        ledState[index] = hex;
+        renderLed3D(index, hex);
+        const r = ledRows[index];
+        if (r) r.swatch.style.setProperty("--c", hex);
+      }
+
+      // throttled device writes
+      const setLedInterval = 20;
+      const throttledSetDeviceLeds = BW.ThrottleUtils.throttle(
+        (device, configurations) => device.setLeds(configurations),
+        setLedInterval,
+        true,
+      );
+      const perLedSenders = new Map();
+      function sendLed(index, config) {
+        const device = getPMSGDevice();
+        if (!device) return;
+        if (!perLedSenders.has(index)) {
+          perLedSenders.set(
+            index,
+            BW.ThrottleUtils.throttle(
+              (d, c) => d.setLed(c),
+              setLedInterval,
+              true,
+            ),
+          );
+        }
+        perLedSenders.get(index)(device, { index, ...config });
+      }
+
+      /** Set every LED to the given colors (array of hex) */
+      function setAllLeds(colors) {
+        const device = getPMSGDevice();
+        if (device) {
+          throttledSetDeviceLeds(
+            device,
+            colors.map((color, index) => ({ index, color })),
+          );
+        } else {
+          colors.forEach((c, i) => setLedLocal(i, c));
+        }
+      }
+
+      /** User edited a single LED */
+      function userSetLed(index, config, previewHex) {
+        lastEdit[index] = performance.now();
+        stopEffect();
+        if (getPMSGDevice()) sendLed(index, config);
+        else setLedLocal(index, previewHex);
+      }
+
+      function buildLedControls(device) {
+        ledList.innerHTML = "";
+        ledRows = [];
+        const leds =
+          device?.leds ?? ledMeshes.map(() => ({ type: "analogRGB" }));
+        ledMeta.textContent = device
+          ? `${leds.length} on device`
+          : `${leds.length} · preview`;
+        ledHint.textContent = device
+          ? "Hover a row to locate the LED on the model"
+          : "Preview mode: changes show on the 3D model only";
+
+        const TYPE_LABEL = {
+          analogRGB: "RGB",
+          digitalRGB: "RGB · on/off",
+          analogSingle: "dimmable",
+          digitalSingle: "on/off",
+        };
+
+        leds.forEach((led, index) => {
           const row = document.createElement("div");
-          row.className = "vseg";
-          row.innerHTML = `
-            <span class="idx">${i + 1}</span>
-            <label>Amplitude
-              <output>${segment.amplitude}</output>
-              <input class="amplitude" type="range" min="0" max="1" step="0.1" value="${segment.amplitude}" />
-            </label>
-            <label>Duration
-              <span class="unit"><input class="duration" type="number" min="10" max="${BW.MaxVibrationWaveformSegmentDuration}" step="10" value="${segment.duration}" /><em>ms</em></span>
-            </label>
-            <button class="icon" aria-label="Delete segment ${i + 1}">×</button>`;
-          const output = $("output", row);
-          $(".amplitude", row).addEventListener("input", (event) => {
-            segment.amplitude = +event.target.value;
-            output.textContent = segment.amplitude;
-            markCustom();
-            renderWave();
-          });
-          $(".duration", row).addEventListener("input", (event) => {
-            segment.duration = +event.target.value;
-            markCustom();
-            renderWave();
-          });
-          $(".icon", row).addEventListener("click", () => {
-            vibrationSegments.splice(vibrationSegments.indexOf(segment), 1);
-            markCustom();
-            renderSegments();
-          });
-          segmentsContainer.appendChild(row);
+          row.className = "led-row";
+          const swatch = document.createElement("span");
+          swatch.className = "led-swatch";
+          swatch.style.setProperty("--c", ledState[index] ?? BLACK);
+          const name = document.createElement("span");
+          name.className = "led-name";
+          name.innerHTML = `LED ${index + 1}<small>${TYPE_LABEL[led.type] ?? led.type}</small>`;
+          const control = document.createElement("div");
+          control.className = "led-control";
+          row.append(swatch, name, control);
+
+          const maxHex = led.maxColor ? toHex(led.maxColor) : "#ffffff";
+          let setUI = () => {};
+
+          if (led.type === "analogRGB") {
+            const well = document.createElement("div");
+            well.className = "color-well";
+            const input = document.createElement("input");
+            input.type = "color";
+            input.value =
+              ledState[index] && ledState[index] !== BLACK
+                ? ledState[index]
+                : "#000000";
+            well.append(input);
+            control.append(well);
+            input.addEventListener("input", () =>
+              userSetLed(index, { color: input.value }, input.value),
+            );
+            setUI = (l) => (input.value = toHex(l.color));
+          } else if (led.type === "digitalRGB") {
+            const channels = ["r", "g", "b"].map((ch) => {
+              const b = document.createElement("button");
+              b.className = "rgb-toggle";
+              b.dataset.ch = ch;
+              b.textContent = ch.toUpperCase();
+              b.setAttribute("aria-pressed", "false");
+              control.append(b);
+              return b;
+            });
+            const current = () =>
+              rgbToHexLocal({
+                r: channels[0].classList.contains("on") ? 255 : 0,
+                g: channels[1].classList.contains("on") ? 255 : 0,
+                b: channels[2].classList.contains("on") ? 255 : 0,
+              });
+            channels.forEach((b) =>
+              b.addEventListener("click", () => {
+                b.classList.toggle("on");
+                b.setAttribute("aria-pressed", b.classList.contains("on"));
+                const hex = current();
+                userSetLed(index, { color: hex }, hex);
+              }),
+            );
+            setUI = (l) => {
+              const { r, g, b } =
+                typeof l.color === "string" ? hexToRgb(l.color) : l.color;
+              [r, g, b].forEach((v, i) =>
+                channels[i].classList.toggle("on", v > 0),
+              );
+            };
+          } else if (led.type === "analogSingle") {
+            const range = document.createElement("input");
+            range.type = "range";
+            range.min = 0;
+            range.max = 255;
+            range.step = 1;
+            range.value = 0;
+            range.setAttribute("aria-label", `LED ${index + 1} brightness`);
+            control.append(range);
+            range.addEventListener("input", () =>
+              userSetLed(
+                index,
+                { brightness: +range.value },
+                scaleHex(maxHex, +range.value / 255),
+              ),
+            );
+            setUI = (l) =>
+              (range.value = BW.projectColor(l.color, l.maxColor) * 255);
+          } else {
+            // digitalSingle
+            const sw = document.createElement("label");
+            sw.className = "switch";
+            sw.innerHTML = `<input type="checkbox" aria-label="LED ${index + 1}"><span class="track"></span>`;
+            const cb = sw.querySelector("input");
+            control.append(sw);
+            cb.addEventListener("change", () =>
+              userSetLed(
+                index,
+                { brightness: cb.checked ? 255 : 0 },
+                cb.checked ? maxHex : BLACK,
+              ),
+            );
+            setUI = (l) =>
+              (cb.checked = BW.projectColor(l.color, l.maxColor) > 0);
+          }
+
+          row.addEventListener("mouseenter", () => highlightLed3D(index, true));
+          row.addEventListener("mouseleave", () =>
+            highlightLed3D(index, false),
+          );
+
+          ledList.append(row);
+          ledRows[index] = { row, swatch, type: led.type, setUI };
         });
-        renderWave();
+      }
+
+      onConnectionChange((device, isConnected) => {
+        stopEffect();
+        perLedSenders.clear();
+        if (isConnected) {
+          buildLedControls(device);
+          device.leds?.forEach((led, index) => {
+            if (led.color) setLedLocal(index, toHex(led.color));
+          });
+          listen(device, "setLed", (event) => {
+            const { ledIndex, led } = event.message;
+            const hex = toHex(led.color);
+            setLedLocal(ledIndex, hex);
+            const editedRecently =
+              performance.now() - (lastEdit[ledIndex] ?? 0) < 400;
+            if (!editedRecently) ledRows[ledIndex]?.setUI(led);
+          });
+        } else {
+          ledMeshes.forEach((_, i) => setLedLocal(i, BLACK));
+          buildLedControls(null);
+        }
+      });
+
+      // ---------- effects ----------
+      const effectColor = $("#effectColor");
+      const effectButtons = $$("[data-effect]");
+      const effect = { name: null, timer: null, t0: 0, chaseLast: -1 };
+
+      function stopEffect() {
+        if (effect.timer) clearInterval(effect.timer);
+        effect.timer = null;
+        effect.name = null;
+        effectButtons.forEach((b) => b.classList.remove("active"));
+      }
+      function startEffect(name) {
+        stopEffect();
+        effect.name = name;
+        effect.t0 = performance.now();
+        effectButtons.forEach((b) =>
+          b.classList.toggle("active", b.dataset.effect === name),
+        );
+        const n = ledCount();
+        if (name === "off") {
+          setAllLeds(Array(n).fill(BLACK));
+          log("LEDs", "off");
+          return;
+        }
+        if (name === "solid") {
+          setAllLeds(Array(n).fill(effectColor.value));
+          log("LEDs", `solid ${effectColor.value}`);
+          return;
+        }
+        log("LED effect", name);
+        const interval = getPMSGDevice() ? 70 : 33;
+        effect.timer = setInterval(effectTick, interval);
+        effectTick();
+      }
+      function effectTick() {
+        const n = ledCount();
+        if (!n) return;
+        const t = (performance.now() - effect.t0) / 1000;
+        const base = effectColor.value;
+        let colors;
+        switch (effect.name) {
+          case "breathe": {
+            const f =
+              0.08 + 0.92 * (0.5 - 0.5 * Math.cos((t * Math.PI * 2) / 2.6));
+            colors = Array(n).fill(scaleHex(base, f));
+            break;
+          }
+          case "chase": {
+            const head = (t * 9) % n;
+            colors = Array.from({ length: n }, (_, i) => {
+              const d = (head - i + n) % n;
+              const f = d < 1 ? 1 : d < 2 ? 0.35 : d < 3 ? 0.1 : 0;
+              return scaleHex(base, f);
+            });
+            break;
+          }
+          case "rainbow":
+            colors = Array.from({ length: n }, (_, i) =>
+              hslToHex((i / n + t * 0.2) % 1, 1, 0.5),
+            );
+            break;
+          case "sparkle":
+            colors = Array.from({ length: n }, (_, i) => {
+              const prev = ledState[i] ?? BLACK;
+              return Math.random() < 0.12 ? base : scaleHex(prev, 0.6);
+            });
+            break;
+          default:
+            return;
+        }
+        setAllLeds(colors);
+      }
+      effectButtons.forEach((b) =>
+        b.addEventListener("click", () => startEffect(b.dataset.effect)),
+      );
+      effectColor.addEventListener("input", () => {
+        if (effect.name === "solid")
+          setAllLeds(Array(ledCount()).fill(effectColor.value));
+      });
+
+      // ---------- flash (reaction) ----------
+      let flashTimer = null;
+      let flashSaved = [];
+      function flashLeds() {
+        const n = ledCount();
+        if (!n) return;
+        // only snapshot when not already mid-flash, so we restore the real state
+        if (!flashTimer) flashSaved = ledState.slice(0, n);
+        clearTimeout(flashTimer);
+        setAllLeds(Array(n).fill("#ffffff"));
+        flashTimer = setTimeout(() => {
+          flashTimer = null;
+          if (!effect.timer) setAllLeds(flashSaved.map((c) => c ?? BLACK));
+        }, 140);
+      }
+
+      // ---------- tilt paint (reaction) ----------
+      let lastTiltPaint = 0;
+      function tiltPaint(heading, pitch) {
+        const now = performance.now();
+        if (now - lastTiltPaint < (getPMSGDevice() ? 80 : 30)) return;
+        lastTiltPaint = now;
+        const n = ledCount();
+        const hue = (((heading % 360) + 360) % 360) / 360;
+        const light = clamp(0.5 + pitch / 180, 0.15, 0.6);
+        setAllLeds(
+          Array.from({ length: n }, (_, i) =>
+            hslToHex((hue + i / (n * 6)) % 1, 1, light),
+          ),
+        );
+        setTiltReadout(
+          `hue ${fmt(hue * 360, 0)}° · pitch ${fmt(pitch, 0)}°`,
+          hslToHex(hue, 1, light),
+        );
+      }
+
+      const tiltReadout = $("#tiltReadout");
+      function setTiltReadout(text, hex) {
+        tiltReadout.innerHTML = hex ? `<i style="background:${hex}"></i>` : "";
+        tiltReadout.append(text);
+      }
+
+      /** Capture the current gravity direction as "level" and build a perpendicular basis */
+      function setTiltLevel() {
+        if (!tilt.gravity || tilt.gravity.lengthSq() < 1e-6) {
+          tilt.needsLevel = true;
+          return;
+        }
+        tilt.level = tilt.gravity.clone().normalize();
+        const helper =
+          Math.abs(tilt.level.x) < 0.9
+            ? new THREE.Vector3(1, 0, 0)
+            : new THREE.Vector3(0, 1, 0);
+        tilt.u.crossVectors(tilt.level, helper).normalize();
+        tilt.v.crossVectors(tilt.level, tilt.u).normalize();
+        tilt.needsLevel = false;
+        log("Tilt level", "set from current pose");
+      }
+
+      /**
+       * Accelerometer-only tilt: works without heading.
+       * Direction of tilt (front/back/left/right) → hue, amount of tilt → brightness.
+       */
+      function onTiltGravity(vector, type) {
+        const sample = new THREE.Vector3(vector.x, vector.y, vector.z);
+        if (sample.lengthSq() < 1e-6) return;
+        // raw acceleration includes motion: low-pass it to approximate gravity
+        const alpha = type === "acceleration" ? 0.12 : 0.5;
+        tilt.gravity = tilt.gravity
+          ? tilt.gravity.lerp(sample, alpha)
+          : sample.clone();
+        if (!$("#reactTiltColor").checked || tilt.mode !== "gravity") return;
+        if (tilt.needsLevel) setTiltLevel();
+        if (!tilt.level) return;
+
+        const now = performance.now();
+        if (now - lastTiltPaint < (getPMSGDevice() ? 80 : 30)) return;
+        lastTiltPaint = now;
+
+        const g = tilt.gravity.clone().normalize();
+        const angle = rad2deg(Math.acos(clamp(g.dot(tilt.level), -1, 1))); // 0° = level
+        const direction = Math.atan2(g.dot(tilt.v), g.dot(tilt.u)); // -π..π
+        const hue = (direction / (Math.PI * 2) + 1) % 1;
+        const amount = clamp(angle / 45, 0, 1); // full color at 45° tilt
+        const n = ledCount();
+        // near level: soft dim white; tilting blends into the hue for that direction
+        const color =
+          amount < 0.06
+            ? "#141414"
+            : scaleHex(hslToHex(hue, 1, 0.5), 0.15 + 0.85 * amount);
+        setAllLeds(Array(n).fill(color));
+        setTiltReadout(
+          `tilt ${fmt(angle, 0)}° · dir ${fmt(hue * 360, 0)}°`,
+          color,
+        );
+      }
+
+      // =====================================================================
+      // REACTIONS
+      // =====================================================================
+      const reactTapFlash = $("#reactTapFlash");
+      const reactPressBuzz = $("#reactPressBuzz");
+      const reactTiltColor = $("#reactTiltColor");
+      reactTapFlash.addEventListener("change", () => {
+        if (reactTapFlash.checked) ensureSensor("tapDetector");
+        log("Reaction", `flash on tap ${reactTapFlash.checked ? "on" : "off"}`);
+      });
+      reactPressBuzz.addEventListener("change", () => {
+        if (reactPressBuzz.checked) {
+          ensureSensor("buttons");
+          ensureSensor("touches");
+        }
+        log(
+          "Reaction",
+          `haptic click ${reactPressBuzz.checked ? "on" : "off"}`,
+        );
+      });
+      const tiltRadios = $$('input[name="tiltMode"]');
+      const tiltLevelButton = $("#tiltLevel");
+      const TILT_DESC = {
+        heading: "Heading sets hue · pitch sets brightness",
+        gravity:
+          "Tilt direction sets hue · tilt amount sets brightness · no heading needed",
       };
 
-      addSegmentButton.addEventListener("click", () => {
-        vibrationSegments.push({ amplitude: 0.5, duration: 500 });
-        markCustom();
-        renderSegments();
+      /** Turn on whatever sensor the current tilt mode needs */
+      function ensureTiltSensor() {
+        const device = getPMSGDevice();
+        if (!device) return;
+        if (tilt.mode === "heading") {
+          if (motion.orientationMode === "none") {
+            const m = ["gameRotation", "orientation"].find((s) =>
+              hasSensor(device, s),
+            );
+            if (m) device.setSensorConfiguration({ [m]: SENSOR_RATE });
+          }
+        } else if (!["gravity", "acceleration"].includes(motion.positionMode)) {
+          const m = ["gravity", "acceleration"].find((s) =>
+            hasSensor(device, s),
+          );
+          if (m) {
+            device.setSensorConfiguration({
+              linearAcceleration: 0,
+              gravity: m === "gravity" ? SENSOR_RATE : 0,
+              acceleration: m === "acceleration" ? SENSOR_RATE : 0,
+            });
+          }
+        }
+      }
+
+      function setTiltMode(mode) {
+        tilt.mode = mode;
+        tiltRadios.forEach((r) => (r.checked = r.value === mode));
+        $("#tiltDesc").textContent = TILT_DESC[mode];
+        tiltLevelButton.hidden = mode !== "gravity";
+        tilt.needsLevel = true;
+        setTiltReadout("—");
+        if (reactTiltColor.checked) ensureTiltSensor();
+      }
+      tiltRadios.forEach((r) =>
+        r.addEventListener("change", () => setTiltMode(r.value)),
+      );
+      tiltLevelButton.addEventListener("click", () => {
+        tilt.needsLevel = true;
+        setTiltLevel();
       });
 
-      triggerButton.addEventListener("click", () => {
-        getPMSGDevice()?.triggerVibration({ type: "waveform", segments: vibrationSegments });
-      });
-      onConnectionChange(updateTriggerButton);
+      /** Enable/disable tilt modes based on which sensors the glasses have */
+      function syncTiltModes(device) {
+        const connected = Boolean(device?.isConnected);
+        const hasHeading =
+          !connected ||
+          ["gameRotation", "orientation"].some((s) => hasSensor(device, s));
+        const hasGravity =
+          !connected ||
+          ["gravity", "acceleration"].some((s) => hasSensor(device, s));
+        tiltRadios.find((r) => r.value === "heading").disabled = !hasHeading;
+        tiltRadios.find((r) => r.value === "gravity").disabled = !hasGravity;
+        if (tilt.mode === "heading" && !hasHeading && hasGravity)
+          setTiltMode("gravity");
+        else if (tilt.mode === "gravity" && !hasGravity && hasHeading)
+          setTiltMode("heading");
+        reactTiltColor.disabled = connected && !hasHeading && !hasGravity;
+      }
 
-      presetSelect.addEventListener("input", () => {
-        const value = presetSelect.value;
-        if (value == "custom") return;
-        vibrationSegments.length = 0;
-        value.split(",").forEach((amplitudeOrDuration, index) => {
-          if (index % 2) vibrationSegments.at(-1).duration = +amplitudeOrDuration;
-          else vibrationSegments.push({ amplitude: +amplitudeOrDuration, duration: 0 });
+      reactTiltColor.addEventListener("change", () => {
+        if (reactTiltColor.checked) {
+          stopEffect();
+          tilt.needsLevel = true;
+          ensureTiltSensor();
+        } else {
+          setTiltReadout("—");
+        }
+        log(
+          "Reaction",
+          `tilt paint (${tilt.mode}) ${reactTiltColor.checked ? "on" : "off"}`,
+        );
+      });
+      setTiltMode("heading");
+      onConnectionChange((device, isConnected) => {
+        reactTapFlash.disabled =
+          !isConnected || !hasSensor(device, "tapDetector");
+        reactPressBuzz.disabled =
+          !isConnected ||
+          !(hasSensor(device, "buttons") || hasSensor(device, "touches"));
+        tilt.gravity = null;
+        tilt.level = null;
+        tilt.needsLevel = true;
+        syncTiltModes(isConnected ? device : null);
+        if (!isConnected) {
+          reactTapFlash.checked = false;
+          reactPressBuzz.checked = false;
+        }
+      });
+
+      // =====================================================================
+      // HAPTICS
+      // =====================================================================
+      const MAX_SEGMENTS = BW.MaxNumberOfVibrationWaveformSegments ?? 8;
+      const MAX_DURATION = BW.MaxVibrationWaveformSegmentDuration ?? 2000;
+      $("#hapticMeta").textContent =
+        `up to ${MAX_SEGMENTS} segments · ${MAX_DURATION} ms each`;
+
+      /** @type {BW.VibrationWaveformSegment[]} */
+      let segments = [];
+      let selectedSegment = -1;
+      const wave = $("#wave");
+      const playhead = $("#playhead");
+      const segmentsEl = $("#segments");
+      const vibrateButton = $("#vibrateButton");
+      const presetButtons = $$("[data-pattern]");
+      const addSegmentButton = $("#addSegment");
+
+      const parsePattern = (str) => {
+        const parts = str.split(",").map(Number);
+        const segs = [];
+        for (let i = 0; i < parts.length; i += 2) {
+          segs.push({
+            amplitude: parts[i],
+            duration: clamp(parts[i + 1] ?? 100, 10, MAX_DURATION),
+          });
+        }
+        return segs.slice(0, MAX_SEGMENTS);
+      };
+
+      function renderWave() {
+        wave.querySelectorAll(".seg, .empty").forEach((el) => el.remove());
+        if (!segments.length) {
+          const e = document.createElement("div");
+          e.className = "empty";
+          e.textContent = "No segments yet: pick a preset or add one";
+          wave.append(e);
+        }
+        segments.forEach((s, i) => {
+          const seg = document.createElement("div");
+          seg.className =
+            "seg" +
+            (s.amplitude <= 0 ? " zero" : "") +
+            (i === selectedSegment ? " sel" : "");
+          seg.style.flexGrow = Math.max(1, s.duration);
+          seg.title = `#${i + 1} · amp ${s.amplitude} · ${s.duration} ms`;
+          const bar = document.createElement("div");
+          bar.style.height = `${Math.max(3, s.amplitude * 100)}%`;
+          seg.append(bar);
+          seg.addEventListener("click", () => {
+            selectedSegment = i;
+            renderWave();
+            renderSegmentRows();
+            segmentsEl.children[i]?.querySelector("input")?.focus();
+          });
+          wave.insertBefore(seg, playhead);
         });
-        renderSegments();
-      });
+        const total = segments.reduce((a, s) => a + s.duration, 0);
+        $("#waveCount").textContent =
+          `${segments.length} / ${MAX_SEGMENTS} segments`;
+        $("#waveTotal").textContent = `${total} ms`;
+        addSegmentButton.disabled = segments.length >= MAX_SEGMENTS;
+        vibrateButton.disabled = !getPMSGDevice() || !segments.length;
+      }
 
-      renderSegments();
+      function renderSegmentRows() {
+        segmentsEl.innerHTML = "";
+        segments.forEach((s, i) => {
+          const row = document.createElement("div");
+          row.className = "segment" + (i === selectedSegment ? " sel" : "");
+          row.innerHTML = `
+            <span class="idx">${String(i + 1).padStart(2, "0")}</span>
+            <label class="amp" title="amplitude">
+              <input type="range" min="0" max="1" step="0.05" aria-label="Segment ${i + 1} amplitude" />
+              <output></output>
+            </label>
+            <label class="dur"><input type="number" min="10" step="10" aria-label="Segment ${i + 1} duration" /> ms</label>
+            <button class="icon-btn" title="Delete segment" aria-label="Delete segment ${i + 1}">×</button>`;
+          const amp = row.querySelector('input[type="range"]');
+          const out = row.querySelector("output");
+          const dur = row.querySelector('input[type="number"]');
+          amp.value = s.amplitude;
+          out.textContent = s.amplitude.toFixed(2);
+          dur.value = s.duration;
+          dur.max = MAX_DURATION;
+          amp.addEventListener("input", () => {
+            s.amplitude = +amp.value;
+            out.textContent = s.amplitude.toFixed(2);
+            markCustom();
+            renderWave();
+          });
+          dur.addEventListener("input", () => {
+            s.duration = clamp(+dur.value || 10, 10, MAX_DURATION);
+            markCustom();
+            renderWave();
+          });
+          dur.addEventListener("change", () => (dur.value = s.duration));
+          [amp, dur].forEach((el) =>
+            el.addEventListener("focus", () => {
+              if (selectedSegment !== i) {
+                selectedSegment = i;
+                segmentsEl
+                  .querySelectorAll(".segment")
+                  .forEach((r, j) => r.classList.toggle("sel", j === i));
+                renderWave();
+              }
+            }),
+          );
+          row.querySelector(".icon-btn").addEventListener("click", () => {
+            segments.splice(i, 1);
+            selectedSegment = -1;
+            markCustom();
+            renderAll();
+          });
+          segmentsEl.append(row);
+        });
+      }
+      const renderAll = () => {
+        renderWave();
+        renderSegmentRows();
+      };
+      const markCustom = () =>
+        presetButtons.forEach((b) => b.classList.remove("active"));
+
+      function animatePlayhead(segs) {
+        const total = segs.reduce((a, s) => a + s.duration, 0);
+        if (!total || segs !== segments) return;
+        playhead.getAnimations().forEach((a) => a.cancel());
+        playhead.animate(
+          [
+            { left: "8px", opacity: 1 },
+            { left: "calc(100% - 10px)", opacity: 1, offset: 0.98 },
+            { left: "calc(100% - 10px)", opacity: 0 },
+          ],
+          { duration: total, easing: "linear" },
+        );
+      }
+
+      function vibrate(segs = segments, { quiet = false } = {}) {
+        const device = getPMSGDevice();
+        if (!segs.length) return;
+        animatePlayhead(segs);
+        if (!device) return;
+        device.triggerVibration({ type: "waveform", segments: segs });
+        if (!quiet) {
+          const total = segs.reduce((a, s) => a + s.duration, 0);
+          log(
+            "Vibrate",
+            `${segs.length} segment${segs.length > 1 ? "s" : ""} · ${total} ms`,
+          );
+        }
+      }
+
+      presetButtons.forEach((b) =>
+        b.addEventListener("click", () => {
+          segments = parsePattern(b.dataset.pattern);
+          selectedSegment = -1;
+          presetButtons.forEach((x) => x.classList.toggle("active", x === b));
+          renderAll();
+          vibrate();
+        }),
+      );
+      addSegmentButton.addEventListener("click", () => {
+        if (segments.length >= MAX_SEGMENTS) return;
+        const last = segments.at(-1);
+        segments.push({
+          amplitude: last ? (last.amplitude > 0 ? 0 : 0.8) : 0.8,
+          duration: 100,
+        });
+        selectedSegment = segments.length - 1;
+        markCustom();
+        renderAll();
+      });
+      $("#clearSegments").addEventListener("click", () => {
+        segments = [];
+        selectedSegment = -1;
+        markCustom();
+        renderAll();
+      });
+      vibrateButton.addEventListener("click", () => vibrate());
+      onConnectionChange(() => renderWave());
+
+      // initial editor content
+      segments = parsePattern("1,80,0,80,1,80");
+      presetButtons[1].classList.add("active");
+      renderAll();
     </script>
   </body>
 </html>

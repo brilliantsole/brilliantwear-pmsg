@@ -375,6 +375,118 @@ onPMSGDeviceIsConnected((device, isConnected) => {
   }
 });
 
+// BUTTONS
+/** @type {HTMLButtonElement} */
+const toggleButtonsButton = document.getElementById("toggleButtons");
+toggleButtonsButton.addEventListener("click", () => {
+  const device = getPMSGDevice();
+  device?.toggleSensor("buttons", 20);
+});
+
+/** @type {HTMLPreElement} */
+const buttonsDataPre = document.getElementById("buttonsData");
+
+const updateToggleButtonsButton = () => {
+  const device = getPMSGDevice();
+
+  let innerText = "enable buttons";
+  let disabled = true;
+
+  if (device?.isConnected) {
+    innerText =
+      device.sensorConfiguration.buttons > 0
+        ? "disable buttons"
+        : "enable buttons";
+    disabled = !device.hasSensorType("buttons");
+  }
+
+  toggleButtonsButton.innerText = innerText;
+  toggleButtonsButton.disabled = disabled;
+};
+onPMSGDeviceIsConnected((device, isConnected) => {
+  updateToggleButtonsButton();
+  if (isConnected) {
+    device.addEventListener(
+      "getSensorConfiguration",
+      () => {
+        updateToggleButtonsButton();
+      },
+      device.connectionAbortSignalObject,
+    );
+    device.addEventListener(
+      "buttons",
+      (event) => {
+        const { timestamp } = event.message;
+        // button value is ranged [0, 255]
+        /** @type {{index: number, value: number, isDown: boolean}[]} */
+        const buttons = event.message.buttons;
+        buttonsDataPre.textContent = JSON.stringify(
+          { timestamp, buttons },
+          null,
+          2,
+        );
+      },
+      device.connectionAbortSignalObject,
+    );
+  }
+});
+
+// TOUCHES
+/** @type {HTMLButtonElement} */
+const toggleTouchesButton = document.getElementById("toggleTouches");
+toggleTouchesButton.addEventListener("click", () => {
+  const device = getPMSGDevice();
+  device?.toggleSensor("touches", 20);
+});
+
+/** @type {HTMLPreElement} */
+const touchesDataPre = document.getElementById("touchesData");
+
+const updateToggleTouchesButton = () => {
+  const device = getPMSGDevice();
+
+  let innerText = "enable touches";
+  let disabled = true;
+
+  if (device?.isConnected) {
+    innerText =
+      device.sensorConfiguration.touches > 0
+        ? "disable touches"
+        : "enable touches";
+    disabled = !device.hasSensorType("touches");
+  }
+
+  toggleTouchesButton.innerText = innerText;
+  toggleTouchesButton.disabled = disabled;
+};
+onPMSGDeviceIsConnected((device, isConnected) => {
+  updateToggleTouchesButton();
+  if (isConnected) {
+    device.addEventListener(
+      "getSensorConfiguration",
+      () => {
+        updateToggleTouchesButton();
+      },
+      device.connectionAbortSignalObject,
+    );
+    device.addEventListener(
+      "touches",
+      (event) => {
+        const { timestamp } = event.message;
+        // touch value is ranged [0, 255]
+        /** @type {{index: number, value: number, isDown: boolean}[]} */
+        const touches = event.message.touches;
+        touchesDataPre.textContent = JSON.stringify(
+          { timestamp, touches },
+          null,
+          2,
+        );
+      },
+      device.connectionAbortSignalObject,
+    );
+  }
+});
+
 // TAP DETECTOR
 /** @type {HTMLButtonElement} */
 const toggleTapDetectorButton = document.getElementById("toggleTapDetector");
